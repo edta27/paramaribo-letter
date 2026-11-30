@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -327,6 +328,33 @@ def sitemap_entries() -> list[tuple[str, str | None]]:
     return entries
 
 
+AS_OF_RE = re.compile(r"\bAs of Issue (\d+)\b")
+ISSUE_NO_RE = re.compile(r"\bIssue (\d+)\b")
+
+
+def warn_stale_as_of(topics: list[dict], rows: list[dict]) -> None:
+    """Flag a hub whose "As of Issue NN" intro is older than the newest issue.
+
+    Refreshing that intro is a judgment call made at publish time, so it can be skipped.
+    A topic can set "levels_checked_through": NN when a newer issue left its map unchanged.
+    """
+    numbers = [int(m.group(1)) for r in rows if (m := ISSUE_NO_RE.search(r.get("kicker") or ""))]
+    if not numbers:
+        return
+    newest = max(numbers)
+    for topic in topics:
+        stated = [int(n) for p in topic.get("intro", []) for n in AS_OF_RE.findall(p)]
+        if not stated:
+            continue
+        checked = max(stated + [int(topic.get("levels_checked_through") or 0)])
+        if checked < newest:
+            print(
+                f"WARNING: /topics/{topic['slug']} says 'As of Issue {max(stated)}' but Issue {newest} is out. "
+                f"Refresh its intro in scripts/topics.json, or set \"levels_checked_through\": {newest} if the map did not move.",
+                file=sys.stderr,
+            )
+
+
 def main() -> int:
     topics = load_topics()
     rows = load_issues()
@@ -345,6 +373,7 @@ def main() -> int:
             stale.unlink()
             print(f"removed {stale.relative_to(ROOT)}")
     write_home_topics(topics, assigned)
+    warn_stale_as_of(topics, rows)
     return 0
 
 

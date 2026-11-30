@@ -175,7 +175,7 @@ The live site is github.com/edta27/paramaribo-letter (git remote `website`). It 
      public/issue-pages/{id}.html exists
      catalog.json[0] is the new id; sitemap.xml and feed.xml include it
      git status shows no unexpected changes to vercel.json, styles.css, shell.js or subscribe.js
-   If the issue moved the support/resistance map, update the "as of Issue NN" intro for bitcoin-support-resistance in scripts/topics.json and rerun the rebuild.
+   Every issue: check whether it moved the support/resistance map. If it did, rewrite the "As of Issue NN" intro for bitcoin-support-resistance in scripts/topics.json. If it did not, set "levels_checked_through": NN on that topic. Then rerun the rebuild. The rebuild prints a WARNING line while that intro is behind the newest issue; it should print none.
    git add -A && git commit -m "Publish Issue NN: <short headline>"
    git push website HEAD:main
    If rejected: git fetch website, git rebase website/main (this is your own fresh commit), rerun the rebuild, push. Never force-push.
