@@ -1,7 +1,7 @@
 {
   "ticker": "TSM",
-  "updated_at": "2026-11-28T03:03:56Z",
-  "price": 353.67,
+  "updated_at": "2026-11-30T21:56:44Z",
+  "price": 366.7,
   "filings": [
     {
       "form": "6-K",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 342.34,
-  "change": 11.33,
-  "change_pct": 3.31,
+  "prev_close": 365.01,
+  "change": 1.69,
+  "change_pct": 0.463,
   "currency": "USD",
   "exchange": "NYSE",
-  "volume": 9373415.191314,
+  "volume": 17187666.755745,
   "quote_source": "nasdaq-stocks"
 }
