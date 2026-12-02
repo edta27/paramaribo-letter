@@ -1,8 +1,14 @@
 {
   "ticker": "WMT",
-  "updated_at": "2026-11-30T21:56:47Z",
-  "price": 129.8122,
+  "updated_at": "2026-12-02T06:31:10Z",
+  "price": 127.35,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-01",
+      "accession": "0001781198-26-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000178119826000010/xslF345X06/wk-form4_1796160851.xml"
+    },
     {
       "form": "10-Q",
       "filing_date": "2026-11-30",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-23",
       "accession": "0001992808-26-000031",
       "url": "https://www.sec.gov/Archives/edgar/data/104169/000199280826000031/xslF345X06/wk-form4_1795469035.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-23",
-      "accession": "0001579299-26-000030",
-      "url": "https://www.sec.gov/Archives/edgar/data/104169/000157929926000030/xslF345X06/wk-form4_1795469027.xml"
     }
   ],
   "error": null,
   "prev_close": 130.03,
-  "change": -0.2178,
-  "change_pct": -0.167,
+  "change": -2.68,
+  "change_pct": -2.061,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 43991409.356143,
+  "volume": 27928343.559431,
   "quote_source": "nasdaq-stocks"
 }

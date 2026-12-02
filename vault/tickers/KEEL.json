@@ -1,7 +1,7 @@
 {
   "ticker": "KEEL",
-  "updated_at": "2026-11-30T21:56:46Z",
-  "price": 1.5285,
+  "updated_at": "2026-12-02T06:31:09Z",
+  "price": 1.69,
   "filings": [
     {
       "form": "4",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 1.52,
-  "change": 0.0085,
-  "change_pct": 0.559,
+  "change": 0.17,
+  "change_pct": 11.184,
   "currency": "USD",
   "exchange": "NASDAQ-GM",
-  "volume": 44381241.866849,
+  "volume": 36028317.30166,
   "quote_source": "nasdaq-stocks"
 }

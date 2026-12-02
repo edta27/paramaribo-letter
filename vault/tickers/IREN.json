@@ -1,8 +1,14 @@
 {
   "ticker": "IREN",
-  "updated_at": "2026-11-30T21:56:45Z",
-  "price": 14.94,
+  "updated_at": "2026-12-02T06:31:09Z",
+  "price": 15.78,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-01",
+      "accession": "0001140361-26-046374",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126046374/ef20086906_8k.htm"
+    },
     {
       "form": "10-Q",
       "filing_date": "2026-11-05",
@@ -26,20 +32,14 @@
       "filing_date": "2026-08-27",
       "accession": "0001878848-26-000051",
       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/iren-20260827.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-08-13",
-      "accession": "0001140361-26-032638",
-      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_8k.htm"
     }
   ],
   "error": null,
   "prev_close": 14.89,
-  "change": 0.05,
-  "change_pct": 0.336,
+  "change": 0.89,
+  "change_pct": 5.977,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 112953916.998593,
+  "volume": 99215328.057543,
   "quote_source": "nasdaq-stocks"
 }
