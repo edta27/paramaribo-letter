@@ -1,7 +1,7 @@
 {
   "ticker": "AMZN",
-  "updated_at": "2026-12-02T06:31:11Z",
-  "price": 262.48,
+  "updated_at": "2026-12-03T10:58:01Z",
+  "price": 259.0545,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 258.74,
-  "change": 3.74,
-  "change_pct": 1.445,
+  "prev_close": 262.47,
+  "change": -3.4155,
+  "change_pct": -1.301,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 56756432.753132,
+  "volume": 254791.865214,
   "quote_source": "nasdaq-stocks"
 }

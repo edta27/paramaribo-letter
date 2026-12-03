@@ -1,8 +1,14 @@
 {
   "ticker": "DE",
-  "updated_at": "2026-12-02T06:31:11Z",
-  "price": 653.25,
+  "updated_at": "2026-12-03T10:58:00Z",
+  "price": 654.4775,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-02",
+      "accession": "0001104659-26-133683",
+      "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926133683/de-20261202x8k.htm"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-11-25",
@@ -26,20 +32,14 @@
       "filing_date": "2026-09-02",
       "accession": "0001772144-26-000006",
       "url": "https://www.sec.gov/Archives/edgar/data/315189/000177214426000006/xslF345X06/form4-09022026_040946.xml"
-    },
-    {
-      "form": "10-Q",
-      "filing_date": "2026-08-27",
-      "accession": "0001104659-26-102213",
-      "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926102213/de-20260802x10q.htm"
     }
   ],
   "error": null,
-  "prev_close": 658.96,
-  "change": -5.71,
-  "change_pct": -0.867,
+  "prev_close": 645.51,
+  "change": 8.9675,
+  "change_pct": 1.389,
   "currency": "USD",
   "exchange": "NYSE",
-  "volume": 1699828.711258,
+  "volume": 65.647916,
   "quote_source": "nasdaq-stocks"
 }

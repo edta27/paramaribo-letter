@@ -1,7 +1,7 @@
 {
   "ticker": "CLSK",
-  "updated_at": "2026-12-02T06:31:09Z",
-  "price": 5.39,
+  "updated_at": "2026-12-03T10:57:58Z",
+  "price": 5.49,
   "filings": [
     {
       "form": "10-K",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 5.1,
-  "change": 0.29,
-  "change_pct": 5.686,
+  "prev_close": 5.81,
+  "change": -0.32,
+  "change_pct": -5.508,
   "currency": "USD",
   "exchange": "NASDAQ-CM",
-  "volume": 30882413.402459,
+  "volume": 485172.933209,
   "quote_source": "nasdaq-stocks"
 }

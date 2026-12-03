@@ -1,8 +1,14 @@
 {
   "ticker": "META",
-  "updated_at": "2026-12-02T06:31:12Z",
-  "price": 647.97,
+  "updated_at": "2026-12-03T10:58:02Z",
+  "price": 635.89,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-02",
+      "accession": "0000950103-26-018755",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-11-25",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-19",
       "accession": "0000950103-26-017902",
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017902/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-19",
-      "accession": "0000950103-26-017900",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017900/xslF345X06/ownership.xml"
     }
   ],
   "error": null,
-  "prev_close": 633.47,
-  "change": 14.5,
-  "change_pct": 2.289,
+  "prev_close": 646.3,
+  "change": -10.41,
+  "change_pct": -1.611,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 14918225.904343,
+  "volume": 67642.972521,
   "quote_source": "nasdaq-stocks"
 }
