@@ -682,14 +682,14 @@
   },
   {
     "active": 41,
-    "btc_dominance": 54.29,
-    "btc_price_usd": 54460.92999340664,
+    "btc_dominance": 53.66,
+    "btc_price_usd": 52258.142494132706,
     "equity_rates_divergence": 58,
     "forced_deleveraging_risk": 100,
-    "rotation": 77,
-    "treasury_top_holder_share_pct": 62.472885668390255,
-    "treasury_total_btc": 1364592.0,
-    "updated_at": "2026-12-03T16:48:46.260278Z",
+    "rotation": 80,
+    "treasury_top_holder_share_pct": 62.46858251641769,
+    "treasury_total_btc": 1364686.0,
+    "updated_at": "2026-12-03T20:35:55.882198Z",
     "vulnerability": 48
   }
 ]
