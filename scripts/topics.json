@@ -122,11 +122,11 @@
     "slug": "bitcoin-support-resistance",
     "name": "Price levels and the confirmation road",
     "title": "Bitcoin Support and Resistance Levels: The Map From $35k to $87k",
-    "description": "The Bitcoin support and resistance levels the letter watches: the failed $61,946 shelf, the 2 July close at $61,484, the 30 June close at $58,524, the 2026 low near $57.7k, and what a daily close through each means.",
+    "description": "The Bitcoin support and resistance levels the letter watches: the failed 30 June close at $58,524, the 1 July low near $57.7k that failed on the same close, the 2 July close at $61,484 still overhead, and what a daily close through each means.",
     "dek": "The letter maps Bitcoin as a ladder of levels. Each one is a door: a daily close through it changes the odds, a wick through it does not.",
     "intro": [
       "The letter reads Bitcoin price as a confirmation road: a ladder of support and resistance levels, each with a rule for what confirms it and what invalidates it. The core discipline is that a wick is not a daily close. A level only counts as broken when price closes through it and fails to reclaim it.",
-      "As of Issue 36 (27 November 2026), the 48-hour test of the 15 November low of $61,946 failed. 20 November closed at $58,815 and 21 November closed at $60,086, both under it. The 2 July close of $61,484 has been traded on five days since and has not been retaken on a completed close. The 30 June close of $58,524 is now the line that matters: it was traded through intraday, with a low of $55,106 on 21 November, but seven completed closes from 20 to 26 November held above it, the lowest $291 above. The next tests are a UTC close under $58,524 or a UTC close back above $61,484. The 1 July low near $57,718 is still the tail door; it has been traded and has not been a close. $60,000 was never a door the letter appointed, and it was closed through. $72,000 and $80,000 sit well overhead, and $86k still has no completed close above it since 4 October. Around $35k is kept only as an extreme wildcard that would need a major transmission event, not as a base case.",
+      "As of Issue 37 (4 December 2026), the 30 June close of $58,524 failed. Coinbase's 3 December UTC close was $52,753. That close is also under the 1 July low near $57,718, which Issue 36 had kept as a separate tail door. The same candle did both. No completed close from 20 November through 3 December got back above the 2 July close of $61,484. The 4 December candle is unfinished. It has traded $50,001 on Coinbase and $50,000 on Bitstamp, and neither print is a close. The next tests are a UTC close back above $58,524, or a completed close that stays under $57,718. $50,000 was not a door the letter appointed. $72,000 and $80,000 sit well overhead, and $86k still has no completed close above it since 4 October. Around $35k is kept only as an extreme wildcard that would need a major transmission event, not as a base case. High-yield OAS printed 3.48% on 2 December, and the 3 December print was not yet in the file.",
       "The rule for reading the ladder is sequence, with one caveat Issue 28 adds: these levels are gates, not scheduled stops. October 2025 showed that forced selling can cross several of them before a daily candle closes, so a fast break may not pause at each door. A bearish path still has to show failures with rising intensity, and a bullish path has to hold daily closes while leverage resets and spot demand returns. Skipping straight from $77k to $28k in the headlines is exactly what the letter tries not to do.",
       "The issues below show the map as it was drawn at each point in time, so you can check what was written down in advance against what happened."
     ],
@@ -139,9 +139,9 @@
     "pattern": "\\$\\d{2}(?:[.,]\\d+)?k\\b|\\$\\d{2},\\d{3}|daily close|weekly close|support|resistance|reclaim",
     "min_hits": 20,
     "pinned": [
+      "2026-12-04-the-june-close-failed",
       "2026-11-27-the-shelf-failed",
-      "2026-11-13-the-window-closed",
-      "2026-11-06-the-reclaim-lasted-one-close"
+      "2026-11-13-the-window-closed"
     ],
     "include": [
       "2026-08-24-second-probe",

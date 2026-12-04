@@ -1,5 +1,28 @@
 [
   {
+    "id": "2026-12-04-the-june-close-failed",
+    "date": "2026-12-04",
+    "kicker": "Chart Desk \u00b7 Issue 37",
+    "title": "June's close failed. Credit tightened.",
+    "dek": "3 December closed at $52,753, under the 30 June close and under the 1 July low. High-yield OAS printed 3.48% on 2 December.",
+    "asOf": "2026-12-04T14:04:36Z",
+    "cadence": "follow-up",
+    "thesis": "June's close failed. Credit tightened. The tail door failed on the same close.",
+    "stakes": "BTC ~$52.0k. 3 Dec close $52,753, under 30 June and under the 1 July low. HY OAS 3.48% on 2 Dec. 4 Dec is not a close. WAIT.",
+    "levels": [
+      "$61.5k",
+      "$58.5k",
+      "~$57.7k",
+      "$52.8k close"
+    ],
+    "letterId": "2026-12-04-the-june-close-failed",
+    "letterUrl": "/issue?id=2026-12-04-the-june-close-failed",
+    "letterLabel": "Vol. 1 \u00b7 Issue 37",
+    "subscribeHook": "A UTC close back above the 30 June close, or a completed close that stays under the 1 July low, updates the sequence. Charts stay free here; the call moves by email.",
+    "sourceNote": "Issue 37 charts use Coinbase Exchange UTC candles (daily 26 Nov\u20133 Dec 2026; hourly 3 Dec), the 2 December and 3 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and Farside Investors US-session ETF flows for 20 Nov\u20133 Dec. 26 November is absent. Weekend blanks are not zeroes. 4 December is a partial UTC day and an incomplete Farside row. Educational scenario research; no leverage.",
+    "packUrl": "/charts/packs/2026-12-04-the-june-close-failed.json"
+  },
+  {
     "id": "2026-11-27-the-shelf-failed",
     "date": "2026-11-27",
     "kicker": "Chart Desk \u00b7 Issue 36",
