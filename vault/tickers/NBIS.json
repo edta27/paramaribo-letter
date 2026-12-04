@@ -1,8 +1,20 @@
 {
   "ticker": "NBIS",
-  "updated_at": "2026-12-03T10:57:58Z",
-  "price": 102.2695,
+  "updated_at": "2026-12-04T08:14:42Z",
+  "price": 114.9,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-03",
+      "accession": "0001513845-26-000160",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000160/xslF345X06/form4.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-03",
+      "accession": "0001513845-26-000158",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000158/xslF345X06/form4.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-11-20",
@@ -20,26 +32,14 @@
       "filing_date": "2026-11-13",
       "accession": "0001513845-26-000149",
       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000149/xslF345X06/form4.xml"
-    },
-    {
-      "form": "6-K",
-      "filing_date": "2026-11-12",
-      "accession": "0001104659-26-126238",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm"
-    },
-    {
-      "form": "6-K",
-      "filing_date": "2026-11-12",
-      "accession": "0001104659-26-126008",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_6k.htm"
     }
   ],
   "error": null,
   "prev_close": 102.32,
-  "change": -0.0505,
-  "change_pct": -0.049,
+  "change": 12.58,
+  "change_pct": 12.295,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 645635.531772,
+  "volume": 30529740.850528,
   "quote_source": "nasdaq-stocks"
 }

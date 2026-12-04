@@ -1,7 +1,7 @@
 {
   "ticker": "AAOI",
-  "updated_at": "2026-12-03T10:57:59Z",
-  "price": 43.1022,
+  "updated_at": "2026-12-04T08:14:42Z",
+  "price": 43.73,
   "filings": [
     {
       "form": "4",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 43.0,
-  "change": 0.1022,
-  "change_pct": 0.238,
+  "change": 0.73,
+  "change_pct": 1.698,
   "currency": "USD",
   "exchange": "NASDAQ-GM",
-  "volume": 178808.252126,
+  "volume": 8299576.89219,
   "quote_source": "nasdaq-stocks"
 }
