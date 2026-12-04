@@ -1,0 +1,412 @@
+{
+  "id": "2026-12-04-the-june-close-failed",
+  "date": "2026-12-04",
+  "kicker": "Chart Desk \u00b7 Issue 37",
+  "title": "June's close failed. Credit tightened.",
+  "dek": "3 December closed at $52,753, under the 30 June close and under the 1 July low. High-yield OAS printed 3.48% on 2 December.",
+  "asOf": "2026-12-04T14:04:36Z",
+  "cadence": "follow-up",
+  "thesis": "June's close failed. Credit tightened. The tail door failed on the same close.",
+  "stakes": "BTC ~$52.0k. 3 Dec close $52,753, under 30 June and under the 1 July low. HY OAS 3.48% on 2 Dec. 4 Dec is not a close. WAIT.",
+  "levels": [
+    "$61.5k",
+    "$58.5k",
+    "~$57.7k",
+    "$52.8k close"
+  ],
+  "letterId": "2026-12-04-the-june-close-failed",
+  "letterUrl": "/issue?id=2026-12-04-the-june-close-failed",
+  "letterLabel": "Vol. 1 \u00b7 Issue 37",
+  "subscribeHook": "A UTC close back above the 30 June close, or a completed close that stays under the 1 July low, updates the sequence. Charts stay free here; the call moves by email.",
+  "sourceNote": "Issue 37 charts use Coinbase Exchange UTC candles (daily 26 Nov\u20133 Dec 2026; hourly 3 Dec), the 2 December and 3 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and Farside Investors US-session ETF flows for 20 Nov\u20133 Dec. 26 November is absent. Weekend blanks are not zeroes. 4 December is a partial UTC day and an incomplete Farside row. Educational scenario research; no leverage.",
+  "briefs": [
+    {
+      "id": "btc-june-path",
+      "asset": "BTC",
+      "headline": "June's close failed on 3 December.",
+      "lede": "2 December closed at $58,857, above the 30 June close. 3 December closed at $52,753, under it and under the 1 July low.",
+      "bodyHtml": "<p><strong>Fact.</strong> The close Issue 36 named as the next test failed. The tail door failed on the same candle.</p><p><strong>Read.</strong> 4 December has traded $50,001. That is not a close.</p>",
+      "charts": [
+        {
+          "title": "BTC daily range [USD] vs close",
+          "bars": {
+            "label": "Daily high\u2013low range [USD]",
+            "unsigned": true,
+            "data": [
+              [
+                1795651200000,
+                1681.99
+              ],
+              [
+                1795737600000,
+                3422.55
+              ],
+              [
+                1795824000000,
+                1349.27
+              ],
+              [
+                1795910400000,
+                2727.64
+              ],
+              [
+                1795996800000,
+                2789.77
+              ],
+              [
+                1796083200000,
+                2246.17
+              ],
+              [
+                1796169600000,
+                1957.2
+              ],
+              [
+                1796256000000,
+                8835.27
+              ]
+            ]
+          },
+          "line": {
+            "label": "BTC-USD close [USD]",
+            "data": [
+              [
+                1795651200000,
+                60495.57
+              ],
+              [
+                1795737600000,
+                59858.49
+              ],
+              [
+                1795824000000,
+                59315.85
+              ],
+              [
+                1795910400000,
+                59938.8
+              ],
+              [
+                1795996800000,
+                59539.5
+              ],
+              [
+                1796083200000,
+                59626.54
+              ],
+              [
+                1796169600000,
+                58856.59
+              ],
+              [
+                1796256000000,
+                52752.73
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-june-hours",
+      "asset": "BTC \u00b7 3 DEC 2026",
+      "headline": "The low was $50,730. The close was $52,753.",
+      "lede": "The 30 June close breaks in the 05:00 UTC hour. The UTC close stays under it.",
+      "bodyHtml": "<p><strong>Fact.</strong> The 1 July low was lost on the close, not only on a wick.</p><p><strong>Read.</strong> Acceptance, in the rule this letter inherited, is a UTC close. The close was $52,753.</p>",
+      "charts": [
+        {
+          "title": "BTC hourly range [USD] vs close \u00b7 3 Dec 2026",
+          "bars": {
+            "label": "Hourly high\u2013low range [USD]",
+            "unsigned": true,
+            "data": [
+              [
+                1796256000000,
+                352.62
+              ],
+              [
+                1796259600000,
+                502.04
+              ],
+              [
+                1796263200000,
+                356.37
+              ],
+              [
+                1796266800000,
+                196.63
+              ],
+              [
+                1796270400000,
+                797.41
+              ],
+              [
+                1796274000000,
+                1969.72
+              ],
+              [
+                1796277600000,
+                1521.8
+              ],
+              [
+                1796281200000,
+                1261.84
+              ],
+              [
+                1796284800000,
+                570.38
+              ],
+              [
+                1796288400000,
+                3849.33
+              ],
+              [
+                1796292000000,
+                1228.43
+              ],
+              [
+                1796295600000,
+                757.55
+              ],
+              [
+                1796299200000,
+                1740.3
+              ],
+              [
+                1796302800000,
+                1479.96
+              ],
+              [
+                1796306400000,
+                1575.52
+              ],
+              [
+                1796310000000,
+                2337.37
+              ],
+              [
+                1796313600000,
+                1067.63
+              ],
+              [
+                1796317200000,
+                1450.48
+              ],
+              [
+                1796320800000,
+                1385.08
+              ],
+              [
+                1796324400000,
+                1098.97
+              ],
+              [
+                1796328000000,
+                2318.51
+              ],
+              [
+                1796331600000,
+                2565.98
+              ],
+              [
+                1796335200000,
+                854.24
+              ],
+              [
+                1796338800000,
+                1112.62
+              ]
+            ]
+          },
+          "line": {
+            "label": "BTC-USD hourly close [USD]",
+            "data": [
+              [
+                1796256000000,
+                59188.26
+              ],
+              [
+                1796259600000,
+                59452.25
+              ],
+              [
+                1796263200000,
+                59233.4
+              ],
+              [
+                1796266800000,
+                59297.85
+              ],
+              [
+                1796270400000,
+                58616.48
+              ],
+              [
+                1796274000000,
+                56732.49
+              ],
+              [
+                1796277600000,
+                56888.68
+              ],
+              [
+                1796281200000,
+                56057.38
+              ],
+              [
+                1796284800000,
+                55785.92
+              ],
+              [
+                1796288400000,
+                52908.51
+              ],
+              [
+                1796292000000,
+                52798.5
+              ],
+              [
+                1796295600000,
+                52392.65
+              ],
+              [
+                1796299200000,
+                51294.88
+              ],
+              [
+                1796302800000,
+                52391.46
+              ],
+              [
+                1796306400000,
+                52712.81
+              ],
+              [
+                1796310000000,
+                54603.11
+              ],
+              [
+                1796313600000,
+                53991.08
+              ],
+              [
+                1796317200000,
+                52733.76
+              ],
+              [
+                1796320800000,
+                51768.79
+              ],
+              [
+                1796324400000,
+                51261.12
+              ],
+              [
+                1796328000000,
+                52449.77
+              ],
+              [
+                1796331600000,
+                53658.91
+              ],
+              [
+                1796335200000,
+                53629.11
+              ],
+              [
+                1796338800000,
+                52752.73
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-june-cross",
+      "asset": "CROSS-ASSET \u00b7 2\u20133 DEC",
+      "headline": "Bitcoin fell. The S&P 500 did not.",
+      "lede": "From the 2 December close to the 3 December close, Bitcoin fell 10.37% and the S&P 500 rose 0.06%.",
+      "bodyHtml": "<p><strong>Fact.</strong> HYG was unchanged on the day. The latest high-yield OAS print is 2 December, at 3.48%.</p><p><strong>Read.</strong> The 3 December OAS row is not in the file.</p>",
+      "charts": [
+        {
+          "title": "2 Dec close to 3 Dec close [%]",
+          "bars": {
+            "label": "Change from the 2 Dec close to the 3 Dec close [%]",
+            "data": [
+              [
+                1796256000000,
+                -10.37
+              ],
+              [
+                1796256000001,
+                0.06
+              ],
+              [
+                1796256000002,
+                0.34
+              ],
+              [
+                1796256000003,
+                0.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-june-flows",
+      "asset": "US SPOT BTC ETF",
+      "headline": "3 December is \u2212$715.6 million.",
+      "lede": "2 December was +$190.2 million. 3 December was \u2212$715.6 million. 4 December is dashes.",
+      "bodyHtml": "<p><strong>Fact.</strong> The table minimum for the total column is still a larger outflow on another day.</p><p><strong>Read.</strong> An unfinished zero is not a flow.</p>",
+      "charts": [
+        {
+          "title": "US spot Bitcoin ETF net flow [US$ millions]",
+          "bars": {
+            "label": "Net flow [US$ millions]",
+            "data": [
+              [
+                1795132800000,
+                -669.2
+              ],
+              [
+                1795392000000,
+                -569.7
+              ],
+              [
+                1795478400000,
+                -231.4
+              ],
+              [
+                1795564800000,
+                -453.0
+              ],
+              [
+                1795737600000,
+                -389.0
+              ],
+              [
+                1795996800000,
+                -423.5
+              ],
+              [
+                1796083200000,
+                -314.4
+              ],
+              [
+                1796169600000,
+                190.2
+              ],
+              [
+                1796256000000,
+                -715.6
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
