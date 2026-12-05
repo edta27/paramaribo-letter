@@ -1,8 +1,14 @@
 {
   "ticker": "AMZN",
-  "updated_at": "2026-12-04T17:42:24Z",
-  "price": 253.27,
+  "updated_at": "2026-12-05T02:45:53Z",
+  "price": 254.37,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-04",
+      "accession": "0001104659-26-134848",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-03",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-24",
       "accession": "0001936006-26-000032",
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-24",
-      "accession": "0001557979-26-000010",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000155797926000010/xslF345X06/wk-form4_1795562881.xml"
     }
   ],
   "error": null,
   "prev_close": 258.78,
-  "change": -5.51,
-  "change_pct": -2.129,
+  "change": -4.41,
+  "change_pct": -1.704,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 17943440.745884,
+  "volume": 37754853.07926,
   "quote_source": "nasdaq-stocks"
 }

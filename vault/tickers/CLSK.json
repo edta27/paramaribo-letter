@@ -1,45 +1,45 @@
 {
   "ticker": "CLSK",
-  "updated_at": "2026-12-04T17:42:21Z",
-  "price": 5.045,
+  "updated_at": "2026-12-05T02:45:50Z",
+  "price": 4.965,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-04",
+      "accession": "0001193125-26-488683",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488683/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-04",
+      "accession": "0001193125-26-488682",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488682/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-04",
+      "accession": "0001193125-26-488680",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488680/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-04",
+      "accession": "0001193125-26-488678",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488678/xslF345X06/ownership.xml"
+    },
     {
       "form": "10-K",
       "filing_date": "2026-11-24",
       "accession": "0001193125-26-476040",
       "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-11-24",
-      "accession": "0001193125-26-475677",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526475677/clsk-20261124.htm"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-01",
-      "accession": "0001193125-26-411086",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526411086/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-01",
-      "accession": "0001193125-26-411078",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526411078/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-01",
-      "accession": "0001193125-26-411073",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526411073/xslF345X06/ownership.xml"
     }
   ],
   "error": null,
   "prev_close": 5.61,
-  "change": -0.565,
-  "change_pct": -10.071,
+  "change": -0.645,
+  "change_pct": -11.497,
   "currency": "USD",
   "exchange": "NASDAQ-CM",
-  "volume": 8960401.558264,
+  "volume": 19337850.006076,
   "quote_source": "nasdaq-stocks"
 }

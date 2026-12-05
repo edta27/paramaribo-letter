@@ -1,8 +1,14 @@
 {
   "ticker": "NVDA",
-  "updated_at": "2026-12-04T17:42:20Z",
-  "price": 138.23,
+  "updated_at": "2026-12-05T02:45:49Z",
+  "price": 138.63,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-04",
+      "accession": "0001197647-26-000015",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-11-23",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-16",
       "accession": "0001045810-26-000084",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000084/xslForm13F_X02/primary_doc.xml"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-11-12",
-      "accession": "0001045810-26-000082",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
     }
   ],
   "error": null,
   "prev_close": 150.57,
-  "change": -12.34,
-  "change_pct": -8.196,
+  "change": -11.94,
+  "change_pct": -7.93,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 206445134.461927,
+  "volume": 345830793.016218,
   "quote_source": "nasdaq-stocks"
 }

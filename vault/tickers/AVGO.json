@@ -1,7 +1,7 @@
 {
   "ticker": "AVGO",
-  "updated_at": "2026-12-04T17:42:20Z",
-  "price": 314.84,
+  "updated_at": "2026-12-05T02:45:49Z",
+  "price": 316.91,
   "filings": [
     {
       "form": "8-K",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 344.08,
-  "change": -29.24,
-  "change_pct": -8.498,
+  "change": -27.17,
+  "change_pct": -7.896,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 12265155.493377,
+  "volume": 28288602.937199,
   "quote_source": "nasdaq-stocks"
 }
