@@ -1,7 +1,7 @@
 {
   "ticker": "MSFT",
-  "updated_at": "2026-12-07T22:28:12Z",
-  "price": 459.5,
+  "updated_at": "2026-12-08T21:08:05Z",
+  "price": 473.0,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 458.72,
-  "change": 0.78,
-  "change_pct": 0.17,
+  "prev_close": 476.82,
+  "change": -3.82,
+  "change_pct": -0.801,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 21998667.985716,
+  "volume": 26022665.062063,
   "quote_source": "nasdaq-stocks"
 }

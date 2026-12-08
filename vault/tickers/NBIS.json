@@ -1,7 +1,7 @@
 {
   "ticker": "NBIS",
-  "updated_at": "2026-12-07T22:28:09Z",
-  "price": 94.82,
+  "updated_at": "2026-12-08T21:08:01Z",
+  "price": 92.256,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 93.73,
-  "change": 1.09,
-  "change_pct": 1.163,
+  "prev_close": 92.52,
+  "change": -0.264,
+  "change_pct": -0.285,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 20745905.437372,
+  "volume": 16723671.696172,
   "quote_source": "nasdaq-stocks"
 }

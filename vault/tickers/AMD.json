@@ -1,7 +1,7 @@
 {
   "ticker": "AMD",
-  "updated_at": "2026-12-07T22:28:08Z",
-  "price": 430.1474,
+  "updated_at": "2026-12-08T21:07:59Z",
+  "price": 418.905,
   "filings": [
     {
       "form": "8-K",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 428.76,
-  "change": 1.3874,
-  "change_pct": 0.324,
+  "prev_close": 418.9023,
+  "change": 0.0027,
+  "change_pct": 0.001,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 21929078.954173,
+  "volume": 19437845.946426,
   "quote_source": "nasdaq-stocks"
 }
