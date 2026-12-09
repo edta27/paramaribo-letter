@@ -1,8 +1,14 @@
 {
   "ticker": "AVGO",
-  "updated_at": "2026-12-08T21:07:58Z",
-  "price": 312.56,
+  "updated_at": "2026-12-09T23:53:15Z",
+  "price": 329.7,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001730168-26-000089",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-10-27",
@@ -26,20 +32,14 @@
       "filing_date": "2026-09-17",
       "accession": "0001730168-26-000082",
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000082/xslF345X06/wk-form4_1789682754.xml"
-    },
-    {
-      "form": "10-Q",
-      "filing_date": "2026-09-10",
-      "accession": "0001730168-26-000080",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
     }
   ],
   "error": null,
-  "prev_close": 312.07,
-  "change": 0.49,
-  "change_pct": 0.157,
+  "prev_close": 316.41,
+  "change": 13.29,
+  "change_pct": 4.2,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 22472281.533739,
+  "volume": 37287680.803878,
   "quote_source": "nasdaq-stocks"
 }

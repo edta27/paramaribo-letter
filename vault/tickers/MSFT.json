@@ -1,45 +1,45 @@
 {
   "ticker": "MSFT",
-  "updated_at": "2026-12-08T21:08:05Z",
-  "price": 473.0,
+  "updated_at": "2026-12-09T23:53:21Z",
+  "price": 458.9,
   "filings": [
     {
-      "form": "4",
-      "filing_date": "2026-12-01",
-      "accession": "0000789019-26-000240",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000240/xslF345X06/form4.xml"
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001193125-26-492053",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
     },
     {
       "form": "4",
-      "filing_date": "2026-12-01",
-      "accession": "0000789019-26-000239",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000239/xslF345X06/form4.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0000789019-26-000264",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000264/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-11-16",
-      "accession": "0000789019-26-000236",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000236/xslF345X06/form4.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0000789019-26-000263",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000263/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-11-12",
-      "accession": "0000789019-26-000234",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000234/xslF345X06/form4.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0000789019-26-000262",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000262/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-11-10",
-      "accession": "0000789019-26-000232",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000232/xslF345X06/form4.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0000789019-26-000261",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000261/xslF345X06/form4.xml"
     }
   ],
   "error": null,
-  "prev_close": 476.82,
-  "change": -3.82,
-  "change_pct": -0.801,
+  "prev_close": 457.85,
+  "change": 1.05,
+  "change_pct": 0.229,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 26022665.062063,
+  "volume": 26856619.639331,
   "quote_source": "nasdaq-stocks"
 }

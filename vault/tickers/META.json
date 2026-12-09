@@ -1,8 +1,20 @@
 {
   "ticker": "META",
-  "updated_at": "2026-12-08T21:08:06Z",
-  "price": 660.281,
+  "updated_at": "2026-12-09T23:53:21Z",
+  "price": 654.0,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-09",
+      "accession": "0000950103-26-019066",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "accession": "0001628280-26-077948",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-02",
@@ -20,26 +32,14 @@
       "filing_date": "2026-11-23",
       "accession": "0001628280-26-075541",
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-19",
-      "accession": "0000950103-26-017904",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017904/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-19",
-      "accession": "0000950103-26-017902",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017902/xslF345X06/ownership.xml"
     }
   ],
   "error": null,
-  "prev_close": 660.37,
-  "change": -0.089,
-  "change_pct": -0.013,
+  "prev_close": 651.26,
+  "change": 2.74,
+  "change_pct": 0.421,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 16599173.6875,
+  "volume": 12430327.153557,
   "quote_source": "nasdaq-stocks"
 }

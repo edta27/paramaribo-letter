@@ -1,8 +1,26 @@
 {
   "ticker": "NVDA",
-  "updated_at": "2026-12-08T21:07:58Z",
-  "price": 130.1967,
+  "updated_at": "2026-12-09T23:53:15Z",
+  "price": 136.74,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-09",
+      "accession": "0001818224-26-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml"
+    },
+    {
+      "form": "10-Q",
+      "filing_date": "2026-12-09",
+      "accession": "0001045810-26-000101",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+    },
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001045810-26-000100",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-04",
@@ -14,32 +32,14 @@
       "filing_date": "2026-11-23",
       "accession": "0001696841-26-000016",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-11-23",
-      "accession": "0001045810-26-000090",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-11-17",
-      "accession": "0001045810-26-000088",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
-    },
-    {
-      "form": "13F-HR",
-      "filing_date": "2026-11-16",
-      "accession": "0001045810-26-000084",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000084/xslForm13F_X02/primary_doc.xml"
     }
   ],
   "error": null,
-  "prev_close": 129.72,
-  "change": 0.4767,
-  "change_pct": 0.367,
+  "prev_close": 132.91,
+  "change": 3.83,
+  "change_pct": 2.882,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 228162887.798897,
+  "volume": 271576462.18109,
   "quote_source": "nasdaq-stocks"
 }
