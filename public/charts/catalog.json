@@ -1,5 +1,28 @@
 [
   {
+    "id": "2026-12-11-the-july-low-was-not-reclaimed",
+    "date": "2026-12-11",
+    "kicker": "Chart Desk \u00b7 Issue 38",
+    "title": "The July low was not reclaimed. Credit widened.",
+    "dek": "Seven closes stayed under $57,717.55. 9 December closed at $50,439. 10 December closed at $46,884. High-yield OAS printed 3.65% on 9 December.",
+    "asOf": "2026-12-11T14:04:31Z",
+    "cadence": "follow-up",
+    "thesis": "The July low was not reclaimed. Credit widened. $50,000 lasted one close.",
+    "stakes": "BTC ~$46.5k. Seven closes under the 1 July low. 9 Dec close $50,439. 10 Dec close $46,884. HY OAS 3.65% on 9 Dec. 11 Dec is not a close. WAIT.",
+    "levels": [
+      "$58.5k",
+      "~$57.7k",
+      "$50.0k",
+      "$46.9k close"
+    ],
+    "letterId": "2026-12-11-the-july-low-was-not-reclaimed",
+    "letterUrl": "/issue?id=2026-12-11-the-july-low-was-not-reclaimed",
+    "letterLabel": "Vol. 1 \u00b7 Issue 38",
+    "subscribeHook": "A UTC close back above $50,000, or a completed close that stays under it, updates the sequence. A close above the 1 July low would reopen that door. Charts stay free here; the call moves by email.",
+    "sourceNote": "Issue 38 charts use Coinbase Exchange UTC candles (daily 3\u201310 Dec 2026; hourly 10 Dec), the 9 December and 10 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and Farside Investors US-session ETF flows for 3 Dec and 4 Dec plus 7\u201310 Dec. 5 and 6 December are absent. 11 December is a partial UTC day, and its Farside fund cells are dashes. The 0.0 in that row\u2019s total cell is not used. Educational scenario research; no leverage.",
+    "packUrl": "/charts/packs/2026-12-11-the-july-low-was-not-reclaimed.json"
+  },
+  {
     "id": "2026-12-04-the-june-close-failed",
     "date": "2026-12-04",
     "kicker": "Chart Desk \u00b7 Issue 37",
