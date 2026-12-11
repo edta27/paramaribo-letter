@@ -1,0 +1,51 @@
+{
+  "_note": "Previously documented scenarios preserved as historical hypotheses. They are not forecasts in the scored ledger, they are never counted as evidence, and none is treated as a predetermined conclusion.",
+  "hypotheses": [
+    {
+      "id": "PENGU-H-2026-09-02A",
+      "asset": "PENGU",
+      "type": "conditional_range",
+      "registered": "2026-09-02",
+      "source": "Issue 'Four-year cycle on trial' (forecast IR-2026-09-02A)",
+      "source_url": "/issue?id=2026-09-02-four-year-cycle-on-trial",
+      "condition": {"asset": "BTC", "level": 46000, "tolerance": 0.05, "text": "BTC near $46,000"},
+      "ranges": {
+        "most_likely": [0.0020, 0.0040],
+        "severe_panic": [0.0012, 0.0028],
+        "extreme_wick": [0.0010, 0.0015]
+      },
+      "scoreable": false,
+      "why_not_scoreable": "No probability or expiry was attached to the conditional ranges."
+    },
+    {
+      "id": "PENGU-H-2026-09-11A",
+      "asset": "PENGU",
+      "type": "binary_touch",
+      "registered": "2026-09-11",
+      "source": "Issue 22 'Twenty-five looked strong' (forecast IR-2026-09-11A)",
+      "source_url": "/issue?id=2026-09-11-twenty-five-looked-strong",
+      "level": 0.00168,
+      "deadline": "2026-12-31",
+      "probability": 0.15,
+      "probability_kind": "desk estimate (subjective)",
+      "text": "PENGU trades at or below $0.00168 through Q4 2026; wicks count.",
+      "scoreable": true,
+      "resolution_note": "Wicks count, but the automated check uses daily closes. A 'not met' on closes needs an intraday-low review before it is final."
+    },
+    {
+      "id": "PENGU-H-2026-12-11-SPEC",
+      "asset": "PENGU",
+      "type": "subjective_scenarios",
+      "registered": "2026-12-11",
+      "source": "Controller specification docs/forecast-intelligence-framework.md (commit 19a1145)",
+      "window_start": "2027-01-01",
+      "window_end": "2027-12-31",
+      "levels": {"central": 0.000900, "touch_threshold": 0.000300, "extreme": 0.000222},
+      "touch_threshold_weight": 0.20,
+      "text": "Illustrative prior 2027 subjective scenarios: central $0.000900, 20% cumulative touch threshold $0.000300, extreme $0.000222. Not live data or calibrated estimates.",
+      "interpretation_note": "Read here as a 20% subjective chance of trading at or below $0.000300 during 2027. The owner should confirm this reading before it is ever scored.",
+      "scoreable": false,
+      "why_not_scoreable": "Marked illustrative by its author; must be revalidated before publication."
+    }
+  ]
+}
