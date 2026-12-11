@@ -312,8 +312,10 @@ def analyze(fred: dict[str, list[tuple[date, float]]], emily: dict[str, Any] | N
         state = "Stress building: some realized stress, not yet synchronized"
     elif vul_max >= 60:
         state = "Vulnerable, not in active crisis"
+    elif vul_max >= 40:
+        state = "Moderately vulnerable; realized stress is limited"
     else:
-        state = "Neither structurally fragile nor actively stressed on available evidence"
+        state = "Low vulnerability and little realized stress on available evidence"
 
     return {
         "indicators": indicators,

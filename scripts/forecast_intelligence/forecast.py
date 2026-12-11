@@ -321,7 +321,8 @@ def forecast_asset(series: Sequence[tuple[date, float]], asset: str, fhs_start: 
         "timing": timing, "scenarios": bands, "monotonicity_adjustments": notes,
         "models": {
             "FI-LN-1": "Driftless lognormal, blended realized volatility, daily-monitoring barrier correction.",
-            "FI-FHS-1": "Filtered historical simulation on EWMA-scaled windows, mirrored to zero drift.",
+            "FI-FHS-1": ("Filtered historical simulation on EWMA-scaled windows, mirrored to zero drift. Its history starts in 2011 "
+                         "and includes the thin early market, which widens its 90-day tails; see the backtest coverage."),
             "ensemble": "Equal-weight average (probabilities) and geometric average (price quantiles).",
         },
     }

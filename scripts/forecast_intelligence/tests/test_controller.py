@@ -126,6 +126,15 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(out["ledger"]["written"]["issued"], 0)
         self.assertEqual(out["executive"]["confidence_grade"], "D")
 
+    def test_future_dated_observations_are_ignored(self):
+        env = Env()
+        rows = [(NOW.date() - timedelta(days=i), 3.9) for i in range(400, 0, -1)] + [(NOW.date() + timedelta(days=3), 9.9)]
+        fx.write_data_dir(env.root, env.btc, env.pengu, NOW, fred_overrides={"IORB": rows})
+        out = env.run(skip_backtest=True)
+        iorb = next(i for i in out["liquidity"]["indicators"] if i["id"] == "iorb")
+        self.assertLessEqual(iorb["date"], NOW.date().isoformat())
+        self.assertEqual(iorb["latest"], 3.9)
+
     def test_missing_emily_fails_closed(self):
         env = Env()
         (env.pub / "emily-live.js").unlink()

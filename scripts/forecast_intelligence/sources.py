@@ -28,6 +28,8 @@ FRED_SERIES = {
     "BAMLH0A0HYM2": "2015-01-01", "BAMLH0A3HYC": "2015-01-01",
     "VIXCLS": "2015-01-01", "SP500": "2015-01-01", "NASDAQCOM": "2015-01-01", "M2SL": "2015-01-01",
 }
+# Public Solana RPC endpoints, tried in order. Both rate-limit shared IPs; a failure leaves the field unavailable.
+SOLANA_RPC = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"]
 Fetcher = Callable[[str, dict[str, str] | None, bytes | None], bytes]
 
 
@@ -315,17 +317,21 @@ def refresh(assets: dict[str, Any], now: datetime, data_dir: Path = DATA_DIR, fe
     for sym, cfg in assets.items():
         if cfg.get("chain") != "solana" or not cfg.get("mint"):
             continue
-        url = "https://api.mainnet-beta.solana.com"
-        try:
-            def rpc(method: str) -> dict[str, Any]:
-                body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": [cfg["mint"]]}).encode()
-                return json.loads(_fetch_with_retry(fetch, url, {"Content-Type": "application/json"}, body))
-            parsed = parse_solana_holders(rpc("getTokenLargestAccounts"), rpc("getTokenSupply"))
-            holders[sym] = {"mint": cfg["mint"], "as_of": iso(now), **parsed}
-            record(f"solana:{sym}", True, url, parsed["accounts_returned"])
-        except Exception as exc:
-            holders.setdefault(sym, {})["error"] = str(exc)[:200]
-            record(f"solana:{sym}", False, url, error=str(exc)[:200])
+        errors = []
+        for url in SOLANA_RPC:
+            try:
+                def rpc(method: str, endpoint: str = url) -> dict[str, Any]:
+                    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": [cfg["mint"]]}).encode()
+                    return json.loads(_fetch_with_retry(fetch, endpoint, {"Content-Type": "application/json"}, body))
+                parsed = parse_solana_holders(rpc("getTokenLargestAccounts"), rpc("getTokenSupply"))
+                holders[sym] = {"mint": cfg["mint"], "as_of": iso(now), "endpoint": url, **parsed}
+                record(f"solana:{sym}", True, url, parsed["accounts_returned"])
+                break
+            except Exception as exc:
+                errors.append(f"{url}: {str(exc)[:120]}")
+        else:
+            holders.setdefault(sym, {})["error"] = "; ".join(errors)[:300]
+            record(f"solana:{sym}", False, SOLANA_RPC[0], error="; ".join(errors)[:300])
     holders_path.write_text(json.dumps(holders, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
     save_manifest(manifest, data_dir)

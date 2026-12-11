@@ -155,9 +155,18 @@ def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
     ln_b, fhs_b = hold["FI-LN-1"]["brier"], hold["FI-FHS-1"]["brier"]
     if ln_b is not None and fhs_b is not None:
         better = "FI-FHS-1" if fhs_b < ln_b else "FI-LN-1"
+        cov = hold["interval_coverage"]
+        diagnosis = []
+        for name, key in (("FI-LN-1", "ln"), ("FI-FHS-1", "fhs"), ("ensemble", "ens")):
+            c90 = (cov.get(key) or {}).get("inside_90")
+            if c90 is None:
+                continue
+            verdict = "too narrow" if c90 < 0.85 else "too wide" if c90 > 0.95 else "close to nominal"
+            diagnosis.append(f"{name} 90% ranges held {c90:.0%} of holdout outcomes: {verdict}.")
         out["model_review"] = {
             "holdout_better_model": better,
             "holdout_brier_gap": abs(ln_b - fhs_b),
+            "interval_diagnosis": diagnosis,
             "action": ("Recorded as a candidate for the next model version. The published ensemble is not re-weighted "
                        "automatically: weights change only with a version bump and a fresh holdout."),
         }

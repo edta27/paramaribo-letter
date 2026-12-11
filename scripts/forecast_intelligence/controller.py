@@ -176,7 +176,8 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
     institutions = _load_json(INSTITUTIONS_PATH, {}).get("entries", [])
 
     manifest = sources.load_manifest(data_dir) if offline else sources.refresh(assets_cfg, now, data_dir, fetch=fetch)
-    fred = sources.load_fred(data_dir)
+    # Policy-rate series such as IORB carry values dated ahead of today; nothing dated after the run is used.
+    fred = {sid: [(d, v) for d, v in rows if d <= now.date()] for sid, rows in sources.load_fred(data_dir).items()}
     btc, mvrv = sources.load_btc(data_dir)
     markets = {m.get("id"): m for m in (sources.load_json("coingecko/markets.json", data_dir) or [])}
     depth = sources.load_json("okx-depth.json", data_dir) or {}
@@ -218,10 +219,11 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
                     e_at, e_at, kind="derived", cadence="crypto_24x7", family="emily_meters", required=True,
                     derived_from=["emily:btc_price", "emily:liquidations"]),
     ]
-    for key, metric, label in (("oil", "wti", "WTI oil (Emily)"), ("dollar", "dollar_broad", "Broad dollar index (Emily)")):
+    for key, metric, label, cadence in (("oil", "wti", "WTI oil (Emily)", "daily_trading"),
+                                         ("dollar", "dollar_broad", "Broad dollar index (Emily; H.10 weekly release)", "daily_lagged")):
         m = macro.get(key) or {}
         obs.append(Observation(f"emily:{key}", metric, label, m.get("value"), "index" if key == "dollar" else "USD", "fred",
-                               m.get("date"), e_at, cadence="daily_trading", family="macro"))
+                               m.get("date"), e_at, cadence=cadence, family="macro"))
     if btc:
         last_day, last_px = btc[-1]
         obs.append(Observation("coinmetrics:btc_close", "btc_price_usd", "BTC daily close (Coin Metrics reference rate)", last_px, "USD",

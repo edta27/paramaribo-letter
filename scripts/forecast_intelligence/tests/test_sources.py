@@ -58,6 +58,32 @@ class ParserTests(unittest.TestCase):
         self.assertIn("not holders", h["caveat"])
 
 
+class SolanaFallbackTests(unittest.TestCase):
+    def test_second_endpoint_used_when_first_is_rate_limited(self):
+        data = Path(tempfile.mkdtemp())
+
+        def fake(url, headers, body):
+            if url == sources.SOLANA_RPC[0]:
+                raise RuntimeError("HTTP Error 429: Too Many Requests")
+            if url == sources.SOLANA_RPC[1]:
+                method = json.loads(body)["method"]
+                if method == "getTokenSupply":
+                    return json.dumps({"result": {"value": {"uiAmountString": "100"}}}).encode()
+                return json.dumps({"result": {"value": [{"uiAmountString": "25"}]}}).encode()
+            raise RuntimeError("offline")
+
+        orig = sources.time.sleep
+        sources.time.sleep = lambda s: None
+        try:
+            m = sources.refresh({"PENGU": {"chain": "solana", "mint": "x"}}, NOW, data, fetch=fake, pause=0)
+        finally:
+            sources.time.sleep = orig
+        self.assertEqual(m["solana:PENGU"]["status"], "ok")
+        h = json.loads((data / "solana-holders.json").read_text())["PENGU"]
+        self.assertEqual(h["endpoint"], sources.SOLANA_RPC[1])
+        self.assertEqual(h["top1_share"], 0.25)
+
+
 class RefreshTests(unittest.TestCase):
     def test_api_failure_keeps_cache_and_records_error(self):
         data = Path(tempfile.mkdtemp())

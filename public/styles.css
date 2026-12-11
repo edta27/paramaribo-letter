@@ -1890,7 +1890,8 @@ pre.note {
 .fi-waiting { color: var(--mute); font-style: italic; }
 .fi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fi-regime-label { margin-bottom: 10px; }
-.fi-bar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin: 6px 0; font-size: 12px; }
+.fi-bar { display: grid; grid-template-columns: 11.5em minmax(0, 1fr) 7.2em; gap: 8px; align-items: center; margin: 6px 0; font-size: 12px; }
+.emily-panel p.fi-note { color: var(--mute); font-size: 12px; line-height: 1.45; margin: 10px 0 0; }
 .fi-bar--thin { opacity: 0.5; }
 .fi-bar-label { color: var(--text-2); }
 .fi-bar-track { height: 6px; border-radius: 999px; background: var(--sunken); overflow: hidden; }

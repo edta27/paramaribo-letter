@@ -11,8 +11,13 @@
   var isNum = function (v) { return typeof v === "number" && isFinite(v); };
   var num = function (v, d) { return isNum(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : "—"; };
   var pct = function (v, d) { return isNum(v) ? (v * 100).toFixed(d == null ? 0 : d) + "%" : "—"; };
-  var pctPts = function (v, d) { return isNum(v) ? (v > 0 ? "+" : "") + v.toFixed(d == null ? 1 : d) + "%" : "—"; };
-  var signed = function (v, unit, d) { return isNum(v) ? (v > 0 ? "+" : "") + v.toFixed(d == null ? 1 : d) + (unit || "") : "—"; };
+  var signed = function (v, unit, d) {
+    if (!isNum(v)) return "—";
+    var t = v.toFixed(d == null ? 1 : d);
+    if (Number(t) === 0) return t.replace("-", "") + (unit || "");
+    return (v > 0 ? "+" : "") + t + (unit || "");
+  };
+  var pctPts = function (v, d) { return signed(v, "%", d == null ? 1 : d); };
   var ord = function (n) {
     if (!isNum(n)) return "—";
     n = Math.round(n);
@@ -192,7 +197,7 @@
       return '<article class="emily-panel"><div class="feed-kicker">' + esc(m.label) + "</div><h2>" + esc(m.verdict) + "</h2>" +
         '<p class="fi-regime-label">' + chip(m.state, m.state === "clear" ? "good" : m.state === "mixed" ? "watch" : "neutral") +
         (m.in_active_crisis_regime ? " " + chip("active-crisis regime", "risk") : m.in_stress_regime ? " " + chip("stress regime", "watch") : "") + "</p>" +
-        bars + '<p class="emily-updated">Bars show the share of each regime\'s observed evidence that is met; faded bars have under 50% coverage and are not ranked.</p>' +
+        bars + '<p class="fi-note">Bar = share of the regime\'s observed evidence that is met. Faded = under 50% coverage, not ranked.</p>' +
         '<details class="fi-details"><summary>All eight regimes and their conditions</summary>' + detail + "</details></article>";
     });
     var body = '<div class="emily-grid fi-grid-3">' + cards.join("") + "</div>" +
@@ -480,7 +485,8 @@
     var body = '<div class="emily-grid">' + panel("Live ledger", "Published forecasts", reliabilityChart(L.calibration, "Live ledger") + "<p>" + esc((L.calibration_status || {}).statement) + "</p>") +
       panel("Walk-forward backtest", "Simulated with the same rules", bt.available ? reliabilityChart(((seg.holdout || {}).calibration_ensemble), "Holdout backtest (ensemble)") : waiting(bt, "Backtest")) +
       (bt.available ? panel("Backtest scores", "Brier score by model (lower is better)", table(["Segment", "Origins", "Forecasts", "Brier LN / FHS / ensemble", "Range coverage 50% / 90%"], rows, "emily-table--compact") +
-        (bt.model_review ? "<p><strong>Model review:</strong> " + esc(bt.model_review.holdout_better_model) + " scored better on the holdout by " + bt.model_review.holdout_brier_gap.toFixed(4) + ". " + esc(bt.model_review.action) + "</p>" : "") +
+        (bt.model_review ? "<p><strong>Model review:</strong> " + esc(bt.model_review.holdout_better_model) + " scored better on the holdout by " + bt.model_review.holdout_brier_gap.toFixed(4) + ". " +
+          esc((bt.model_review.interval_diagnosis || []).join(" ")) + " " + esc(bt.model_review.action) + "</p>" : "") +
         "<ul>" + (bt.caveats || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul><p class=\"emily-updated\">Origins " + esc(bt.first_origin) + " to " + esc(bt.last_origin) + "; holdout from " + esc(bt.holdout_start) + ".</p>", true) : "") + "</div>";
     return section("fi-calibration", "12", "CALIBRATION", "Probability calibration", "A well-calibrated 30% happens about 30% of the time. Small samples prove nothing.", body);
   }

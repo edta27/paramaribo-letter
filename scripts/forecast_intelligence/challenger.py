@@ -94,7 +94,7 @@ def contrary_signals(direction: str, ind: dict[str, Any]) -> list[dict[str, Any]
         if has("funding_pct") and ind["funding_pct"] < 0:
             out.append({"id": "emily:funding", "text": f"Cross-venue funding is negative ({ind['funding_pct']:+.4f}%/8h): shorts pay longs, which raises squeeze risk."})
         if has("oi_change_7d_pct") and ind["oi_change_7d_pct"] <= -15:
-            out.append({"id": "emily:oi", "text": f"Open interest fell {ind['oi_change_7d_pct']:.0f}% in 7 days: much of the forced selling may already be done."})
+            out.append({"id": "emily:oi", "text": f"Open interest fell {abs(ind['oi_change_7d_pct']):.0f}% in 7 days: much of the forced selling may already be done."})
         if has("stablecoin_7d_pct") and ind["stablecoin_7d_pct"] > 0:
             out.append({"id": "emily:stablecoins", "text": f"Stablecoin supply grew {ind['stablecoin_7d_pct']:+.2f}% in 7 days: dry powder is not leaving the system."})
         if has("rsi14") and ind["rsi14"] <= 30:
