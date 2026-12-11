@@ -111,6 +111,27 @@ All engines are standard-library Python (the Actions runner installs nothing). T
 | PENGU exchange reserves | Arkham/Nansen, paid | Unavailable |
 | PENGU ecosystem revenue | not verifiable from free sources | Unavailable |
 
-## 6. Status at delivery
+## 6. Status at delivery (11 December 2026)
 
-See the pull request description for the final module-by-module status, test results and deployment readiness.
+| Module | Status |
+|---|---|
+| A. Evidence verification | Functional. Live run: data quality A, no conflicts, BTC price corroborated across Coin Metrics, CoinPaprika, CoinGecko and OKX. |
+| B. Regime detection | Functional on live data for BTC, equities and credit. Thresholds are v1 judgment settings, not calibrated. |
+| C. Liquidity and credit | Functional for 16 FRED series plus Emily inputs. Global M2, MOVE, bank CDS and private credit are unavailable by design (no free source). |
+| D. Price and timing | Functional for BTC and PENGU. Probabilities are model-implied and uncalibrated. |
+| E. Challenger | Functional; import isolation and "never simply agree" are enforced by tests. |
+| F. Crypto valuation and stress | Functional. PENGU holder concentration is unavailable: both public Solana RPC endpoints refuse GitHub Actions (429/403). Exchange reserves and ecosystem revenue are unavailable. |
+| G. Ledger and learning | Ledger, resolution and scoring are functional and tested; nothing is recorded until the first run on `main`. The walk-forward backtest runs on the full Coin Metrics history. |
+| Page | `/forecast-intelligence`, linked from Emily. |
+
+Tests: 103 Python (`python3 -m unittest discover -s scripts/forecast_intelligence/tests -t scripts`) and 7 Node (`node --test scripts/forecast_intelligence/tests_js/*.test.js`), all passing locally and in Actions.
+
+## 7. Running it
+
+```bash
+python3 scripts/build_forecast_intelligence.py            # fetch + preview (no ledger writes)
+python3 scripts/build_forecast_intelligence.py --offline  # cached data only
+python3 scripts/build_forecast_intelligence.py --publish  # main only: record forecasts and resolutions
+```
+
+The **Forecast Intelligence** workflow runs at 15:13 and 20:53 UTC on `main` (after Emily) and on every push to this branch that touches the engines. Before merging, remove the `push:` trigger for this branch from `.github/workflows/forecast-intelligence.yml` or leave it; it is inert once the branch is gone.
