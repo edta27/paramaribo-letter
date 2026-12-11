@@ -1,0 +1,5 @@
+{
+ "PENGU": {
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+ }
+}
