@@ -1,7 +1,7 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-09T23:53:21Z",
-  "price": 285.33,
+  "updated_at": "2026-12-11T02:19:18Z",
+  "price": 269.5345,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 282.64,
-  "change": 2.69,
-  "change_pct": 0.952,
+  "prev_close": 271.98,
+  "change": -2.4455,
+  "change_pct": -0.899,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 31274052.896933,
+  "volume": 72531.745825,
   "quote_source": "nasdaq-stocks"
 }

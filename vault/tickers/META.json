@@ -1,7 +1,7 @@
 {
   "ticker": "META",
-  "updated_at": "2026-12-09T23:53:21Z",
-  "price": 654.0,
+  "updated_at": "2026-12-11T02:19:18Z",
+  "price": 640.58,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 651.26,
-  "change": 2.74,
-  "change_pct": 0.421,
+  "prev_close": 649.34,
+  "change": -8.76,
+  "change_pct": -1.349,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 12430327.153557,
+  "volume": 7166.166277,
   "quote_source": "nasdaq-stocks"
 }

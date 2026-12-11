@@ -1,7 +1,7 @@
 {
   "ticker": "WYFI",
-  "updated_at": "2026-12-09T23:53:17Z",
-  "price": 9.1,
+  "updated_at": "2026-12-11T02:19:12Z",
+  "price": 8.7118,
   "filings": [
     {
       "form": "8-K",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 8.81,
-  "change": 0.29,
-  "change_pct": 3.292,
+  "prev_close": 8.34,
+  "change": 0.3718,
+  "change_pct": 4.458,
   "currency": "USD",
   "exchange": "NASDAQ-CM",
-  "volume": 2131411.474475,
+  "volume": 3.0,
   "quote_source": "nasdaq-stocks"
 }
