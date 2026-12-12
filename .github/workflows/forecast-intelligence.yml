@@ -1,0 +1,75 @@
+name: Forecast Intelligence
+
+# Runs after Emily's daily snapshots. On main it records the weekly forecast batch and any
+# resolutions in the permanent ledger (--publish). On the development branch it only builds a
+# preview: forecasts are shown on the Vercel preview but nothing is written to the ledger.
+# Pushes made with GITHUB_TOKEN do not trigger other workflows, so the data commit cannot loop.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 15:13 and 20:53 UTC, after Emily's 14:37 and 20:23 UTC runs.
+    - cron: "13 15 * * *"
+    - cron: "53 20 * * *"
+  push:
+    branches: ["controller/forecast-intelligence"]
+    paths:
+      - "scripts/forecast_intelligence/**"
+      - "scripts/build_forecast_intelligence.py"
+      - "research/forecast-intelligence/*.json"
+      - "public/forecast-intelligence.js"
+      - "public/fi-stress.js"
+      - ".github/workflows/forecast-intelligence.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-intelligence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Forecast Intelligence tests
+        run: |
+          python3 -m unittest discover -s scripts/forecast_intelligence/tests -t scripts
+          node --test scripts/forecast_intelligence/tests_js/*.test.js
+
+      - name: Build (publish on main, preview elsewhere)
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            python3 scripts/build_forecast_intelligence.py --publish
+          else
+            python3 scripts/build_forecast_intelligence.py
+          fi
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name "forecast-intelligence-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/forecast-intelligence.json public/forecast-ledger.json research/forecast-intelligence
+          if git diff --staged --quiet; then
+            echo "No Forecast Intelligence changes"
+            exit 0
+          fi
+          git commit -m "Refresh Forecast Intelligence data"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

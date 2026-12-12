@@ -1,0 +1,48 @@
+{
+  "_note": "Asset registry for the Forecast Intelligence valuation and stress engine. Add an asset by adding an entry; no code change is needed. Every fact here carries a source.",
+  "assets": {
+    "BTC": {
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "role": "driver",
+      "coingecko_id": "bitcoin",
+      "coinmetrics_asset": "btc",
+      "okx_spot": "BTC-USDT",
+      "price_source": "coinmetrics:PriceUSD",
+      "price_source_label": "Coin Metrics community reference rate (daily, UTC)"
+    },
+    "PENGU": {
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "role": "stress_tested",
+      "coingecko_id": "pudgy-penguins",
+      "okx_spot": "PENGU-USDT",
+      "chain": "solana",
+      "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "mint_sources": [
+        "https://phantom.com/learn/crypto-101/how-to-buy-pengu",
+        "https://cryptonews.com/news/pudgy-penguins-launch-pengu-token-on-solana-88-day-claim-window-set-before-burn/"
+      ],
+      "price_source": "coingecko:market_chart",
+      "price_source_label": "CoinGecko daily price (UTC)",
+      "tokenomics": {
+        "tge_date": "2024-12-17",
+        "tge_total_supply": 88888888888,
+        "vesting": [
+          {"label": "Current and future team", "share_of_tge_supply": 0.178, "cliff_end": "2025-12-17", "vest_end": "2028-12-17", "schedule": "1-year cliff, then linear over 3 years"},
+          {"label": "Company (Igloo Inc.)", "share_of_tge_supply": 0.1148, "cliff_end": "2025-12-17", "vest_end": "2028-12-17", "schedule": "1-year cliff, then linear over 3 years"}
+        ],
+        "notes": [
+          "Allocations and the one-year cliff with three-year vesting are from The Block and Decrypt launch coverage; DefiLlama's unlock page shows linear vesting from 17 December 2025.",
+          "Unclaimed airdrop tokens were reported burned after the claim window, so live total and circulating supply come from CoinGecko each run rather than from this schedule."
+        ],
+        "sources": [
+          "https://www.theblock.co/post/331180/pudgy-penguins-pengu-token-launch-solana",
+          "https://decrypt.co/296507",
+          "https://defillama.com/unlocks/pudgy-penguins"
+        ]
+      },
+      "comparables": ["dogecoin", "shiba-inu", "pepe", "bonk", "dogwifcoin", "floki"]
+    }
+  }
+}

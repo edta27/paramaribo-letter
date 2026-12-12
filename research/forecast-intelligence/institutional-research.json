@@ -1,0 +1,16 @@
+{
+  "_note": "Institutional research register. Only entries with status 'reviewed' have an Emily review behind them. Listing a publication here is not a claim about its contents.",
+  "entries": [
+    {"id": "wef-grr-2026", "publisher": "World Economic Forum", "title": "Global Risks Report 2026", "published": "2026-01-14",
+     "url": "https://www.weforum.org/publications/global-risks-report-2026/", "status": "reviewed",
+     "review": "/case?id=2026-wef-global-risks-map", "use": "Widens the wildcard search; no direct score effect."},
+    {"id": "imf-gfsr", "publisher": "International Monetary Fund", "title": "Global Financial Stability Report",
+     "url": "https://www.imf.org/en/Publications/GFSR", "status": "not reviewed", "use": "No Emily research on file yet."},
+    {"id": "bis-aer", "publisher": "Bank for International Settlements", "title": "Annual Economic Report",
+     "url": "https://www.bis.org/publ/arpdf/", "status": "not reviewed", "use": "No Emily research on file yet."},
+    {"id": "wb-gep", "publisher": "World Bank", "title": "Global Economic Prospects",
+     "url": "https://www.worldbank.org/en/publication/global-economic-prospects", "status": "not reviewed", "use": "No Emily research on file yet."},
+    {"id": "esrb-rd", "publisher": "European Systemic Risk Board", "title": "Risk Dashboard",
+     "url": "https://www.esrb.europa.eu/pub/rd/html/index.en.html", "status": "not reviewed", "use": "No Emily research on file yet."}
+  ]
+}

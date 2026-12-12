@@ -153,6 +153,7 @@
       <a href="#emily-research">Research protocol</a>
       <a href="#emily-rules">Decision rules</a>
       <a href="#emily-method">Method</a>
+      <a href="/forecast-intelligence">Forecast Intelligence →</a>
     </nav>
 
     <section class="emily-hero" id="emily-summary">
@@ -167,6 +168,11 @@
       ${metric("Panic vulnerability", s.vulnerability, `${s.vulnerability_band}. Can a future shock travel quickly?`, s.vulnerability_slug, `Panic vulnerability ${s.vulnerability} out of 100`)}
       ${metric("Active panic", s.active, `${s.active_band}. Is synchronized panic visible now?`, s.active_slug, `Active panic ${s.active} out of 100`)}
     </section>
+
+    <a class="emily-fi-link" href="/forecast-intelligence">
+      <span>New · Forecast Intelligence</span>
+      <strong>Regimes, liquidity and credit, conditional forecasts, an independent Challenger and a ledger that keeps the misses.</strong>
+    </a>
 
     <section class="emily-change" aria-labelledby="emily-change-title">
       <div class="emily-change-head">
