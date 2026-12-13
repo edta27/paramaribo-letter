@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">The July low was not reclaimed.</title>
+<desc id="desc">Daily Coinbase BTC-USD candles from 3 December through 10 December 2026. Every close is under the 1 July low. 9 December closes above $50,000. 10 December closes under it.</desc>
+<rect width="1200" height="740" fill="#0e1721"/>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:28px;font-weight:700;fill:#e6edf3}.sub{font-size:15px;fill:#9eb0c1}.axis{font-size:13px;fill:#9eb0c1}.note{font-size:12px;fill:#9eb0c1}.label{font-size:13px;font-weight:600;fill:#e6edf3}</style>
+<text x="56" y="48" class="title">The July low was not reclaimed.</text>
+<text x="56" y="76" class="sub">Coinbase daily UTC candles · 3–10 Dec 2026 · 11 Dec is partial and is not plotted</text>
+<rect x="94.0" y="108.0" width="980.0" height="510.0" rx="8" fill="#122131" stroke="#2a3b4d"/>
+<line x1="94.0" y1="581.6" x2="1074.0" y2="581.6" stroke="#2a3b4d"/>
+<text x="82.0" y="585.6" class="axis" text-anchor="end">$40k</text>
+<line x1="94.0" y1="472.3" x2="1074.0" y2="472.3" stroke="#2a3b4d"/>
+<text x="82.0" y="476.3" class="axis" text-anchor="end">$46k</text>
+<line x1="94.0" y1="399.4" x2="1074.0" y2="399.4" stroke="#2a3b4d"/>
+<text x="82.0" y="403.4" class="axis" text-anchor="end">$50k</text>
+<line x1="94.0" y1="253.7" x2="1074.0" y2="253.7" stroke="#2a3b4d"/>
+<text x="82.0" y="257.7" class="axis" text-anchor="end">$58k</text>
+<line x1="94.0" y1="180.9" x2="1074.0" y2="180.9" stroke="#2a3b4d"/>
+<text x="82.0" y="184.9" class="axis" text-anchor="end">$62k</text>
+<line x1="94.0" y1="190.3" x2="1074.0" y2="190.3" stroke="#e8d36c" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="194.3" class="label" fill="#e8d36c">2 Jul close</text>
+<line x1="94.0" y1="244.2" x2="1074.0" y2="244.2" stroke="#f1b56f" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="248.2" class="label" fill="#f1b56f">30 Jun close</text>
+<line x1="94.0" y1="258.9" x2="1074.0" y2="258.9" stroke="#ef8d8d" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="262.9" class="label" fill="#ef8d8d">1 Jul low</text>
+<line x1="94.0" y1="399.4" x2="1074.0" y2="399.4" stroke="#7ac7d4" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="403.4" class="label" fill="#7ac7d4">$50,000</text>
+<line x1="144.0" y1="225.2" x2="144.0" y2="386.1" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="126.0" y="238.1" width="36" height="111.2" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="144.0" y="646.0" class="axis" text-anchor="middle">12-03</text>
+<line x1="261.1" y1="335.2" x2="261.1" y2="551.0" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="243.1" y="349.3" width="36" height="133.2" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="261.1" y="646.0" class="axis" text-anchor="middle">12-04</text>
+<text x="261.1" y="470.4" class="label" text-anchor="middle">45.4k</text>
+<line x1="378.3" y1="474.6" x2="378.3" y2="566.8" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="360.3" y="482.7" width="36" height="43.8" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="378.3" y="646.0" class="axis" text-anchor="middle">12-05</text>
+<line x1="495.4" y1="449.2" x2="495.4" y2="529.0" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="477.4" y="465.2" width="36" height="61.4" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="495.4" y="646.0" class="axis" text-anchor="middle">12-06</text>
+<line x1="612.6" y1="422.4" x2="612.6" y2="475.4" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="594.6" y="446.8" width="36" height="18.4" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="612.6" y="646.0" class="axis" text-anchor="middle">12-07</text>
+<line x1="729.7" y1="433.2" x2="729.7" y2="469.4" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="711.7" y="446.8" width="36" height="2.5" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="729.7" y="646.0" class="axis" text-anchor="middle">12-08</text>
+<line x1="846.9" y1="379.7" x2="846.9" y2="457.7" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="828.9" y="391.4" width="36" height="57.5" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="846.9" y="646.0" class="axis" text-anchor="middle">12-09</text>
+<text x="846.9" y="379.4" class="label" text-anchor="middle">50.4k</text>
+<line x1="964.0" y1="391.5" x2="964.0" y2="460.4" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="946.0" y="391.5" width="36" height="64.7" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="964.0" y="646.0" class="axis" text-anchor="middle">12-10</text>
+<text x="964.0" y="444.2" class="label" text-anchor="middle">46.9k</text>
+<text x="104.0" y="693" class="note">4 Dec close $45,443. 9 Dec close $50,439. 10 Dec close $46,884. 11 Dec is not plotted.</text>
+<text x="1074.0" y="718" class="note" text-anchor="end">Source: Coinbase Exchange · retrieved 11 Dec 2026 · 8:04 a.m. CT / 14:04 UTC</text>
+</svg>
