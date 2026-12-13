@@ -387,12 +387,13 @@
       <article class="emily-panel">
         <div class="feed-kicker">Competing models</div>
         <h2>Two questions, not one answer</h2>
-        <p>The trend can be repairing while the cycle low remains unresolved. Emily keeps those questions separate.</p>
+        <p>${esc(research.models_intro || "The trend can be repairing while the cycle low remains unresolved. Emily keeps those questions separate.")}</p>
         <div class="emily-model-stack">
           ${(research.competing_models || []).map((item) => `
-            <section class="emily-model-card">
+            <section class="emily-model-card${item.tone ? ` emily-model-card--${esc(item.tone)}` : ""}">
               <div class="emily-model-card-head"><span>${esc(item.label)}</span><strong>${esc(item.state)}</strong></div>
               <h3>${esc(item.title)}</h3>
+              ${item.outcome ? `<p class="emily-model-outcome"><strong>Outcome:</strong> ${esc(item.outcome)}</p>` : ""}
               <p><strong>Confirmation:</strong> ${esc(item.confirmation)}</p>
               <p><strong>Failure:</strong> ${esc(item.failure)}</p>
             </section>`).join("")}
