@@ -1780,6 +1780,17 @@ pre.note {
   font-weight: 700;
   padding: 3px 8px;
 }
+.emily-model-card--failed .emily-model-card-head strong {
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+  border-color: color-mix(in srgb, #ef4444 35%, var(--stroke));
+  color: color-mix(in srgb, #ef4444 75%, var(--text));
+}
+.emily-model-card--done .emily-model-card-head strong {
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+  border-color: color-mix(in srgb, #3b82f6 35%, var(--stroke));
+  color: color-mix(in srgb, #3b82f6 75%, var(--text));
+}
+.emily-model-outcome { border-left: 2px solid var(--stroke); padding-left: 8px; }
 .emily-model-card h3 { font-family: var(--serif); font-size: 18px; margin: 8px 0; }
 .emily-model-card p { font-size: 13px; margin-bottom: 7px; }
 .emily-table-wrap { overflow-x: auto; }
