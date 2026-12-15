@@ -1,8 +1,14 @@
 {
   "ticker": "AAOI",
-  "updated_at": "2026-12-12T02:07:49Z",
-  "price": 34.97,
+  "updated_at": "2026-12-15T06:05:09Z",
+  "price": 33.59,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-14",
+      "accession": "0001683168-26-009499",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826009499/xslF345X06/ownership.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-11-24",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-12",
       "accession": "0001683168-26-008611",
       "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008611/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "10-Q",
-      "filing_date": "2026-11-05",
-      "accession": "0001437749-26-035282",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm"
     }
   ],
   "error": null,
-  "prev_close": 34.46,
-  "change": 0.51,
-  "change_pct": 1.48,
+  "prev_close": 32.97,
+  "change": 0.62,
+  "change_pct": 1.88,
   "currency": "USD",
   "exchange": "NASDAQ-GM",
-  "volume": 6698678.881186,
+  "volume": 67633.172822,
   "quote_source": "nasdaq-stocks"
 }
