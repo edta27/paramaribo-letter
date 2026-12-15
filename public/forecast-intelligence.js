@@ -465,7 +465,10 @@
         'Skill vs base rate|' + (isNum(o.brier_skill) ? o.brier_skill.toFixed(2) : "—"), 'Ledger entries|' + num(L.entries)].map(function (k) {
         var p = k.split("|"); return '<article class="emily-change-card emily-change-card--neutral"><span>' + esc(p[0]) + "</span><strong>" + esc(p[1]) + "</strong></article>";
       }).join("") + "</div>";
-    var body = summary + '<div class="note"><strong>' + esc(cs.statement) + "</strong> " + esc(cs.rule) + " " + esc(L.policy) + "</div>" +
+    var audit = '<a class="emily-fi-link" href="/btc-pengu-forecast-audit">' +
+      '<span>Weekly low audit · December 15, 2026</span>' +
+      '<strong>How close were the BTC and PENGU estimates? Compare three methods across 48 weeks. This backtest is separate from the live record. →</strong></a>';
+    var body = audit + summary + '<div class="note"><strong>' + esc(cs.statement) + "</strong> " + esc(cs.rule) + " " + esc(L.policy) + "</div>" +
       (L.head_hash ? '<p class="emily-updated">Ledger head hash <code>' + esc(L.head_hash.slice(0, 16)) + '…</code> · <a href="/forecast-ledger.json">full ledger (JSON)</a></p>' : "") +
       '<div class="emily-grid">' + panel("Recorded forecasts", "Most recent first", table(["Forecast", "Event", "Probability", "Regime at issue", "Outcome"], recent, "emily-table--compact"), true) +
       (pending.length ? panel("Preview batch", "What would be recorded on main (" + num(L.pending_batch_size) + " forecasts)", table(["ID", "Type", "Probability", "Definition"], pending, "emily-table--compact"), true) : "") +

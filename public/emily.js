@@ -174,6 +174,11 @@
       <strong>Regimes, liquidity and credit, conditional forecasts, an independent Challenger and a ledger that keeps the misses.</strong>
     </a>
 
+    <a class="emily-fi-link" href="/btc-pengu-forecast-audit">
+      <span>Forecast audit · December 15, 2026</span>
+      <strong>BTC and PENGU weekly lows · Explore the 48-week backtest →</strong>
+    </a>
+
     <section class="emily-change" aria-labelledby="emily-change-title">
       <div class="emily-change-head">
         <div>
