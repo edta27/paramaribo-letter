@@ -650,8 +650,14 @@
   if (!el) return;
   fetch("/forecast-intelligence.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { el.innerHTML = render(d); bindCalculator(el, d);
-      if (root.location && root.location.hash === "#fi-systemic") document.getElementById("fi-systemic").scrollIntoView(); })
+    .then(function (d) {
+      el.innerHTML = render(d);
+      bindCalculator(el, d);
+      // Links from Agents can arrive before the forecast sections exist.
+      var id = root.location && root.location.hash.slice(1);
+      var target = id && document.getElementById(id);
+      if (target && el.contains(target)) target.scrollIntoView();
+    })
     .catch(function (err) {
       el.innerHTML = '<section class="emily-hero"><div class="thesis-eyebrow">Emily · Forecast Intelligence</div><h1>The Forecast Intelligence data is unavailable.</h1><p class="lede">Nothing is shown rather than a stale or partial page. (' + esc(err.message) + ")</p></section>";
     });
