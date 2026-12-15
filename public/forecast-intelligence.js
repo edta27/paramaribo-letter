@@ -140,7 +140,7 @@
     var ex = d.executive || {};
     var mode = d.mode === "published" ? chip("Published · recorded in ledger", "good") : chip("Preview · not recorded", "watch");
     return '<nav class="chart-jump-nav emily-jump-nav" aria-label="Forecast Intelligence sections">' +
-      ["#fi-exec|Assessment", "#fi-regimes|Regimes", "#fi-crisis|Panic", "#fi-liquidity|Liquidity", "#fi-cycle|Cycle",
+      ["#fi-exec|Assessment", "#fi-regimes|Regimes", "#fi-crisis|Panic", "#fi-systemic|Systemic risk", "#fi-liquidity|Liquidity", "#fi-cycle|Cycle",
         "#fi-forecasts|Forecasts", "#fi-scenarios|Scenarios", "#fi-crypto|Stress test", "#fi-challenger|Challenger", "#fi-invalidation|Invalidation",
         "#fi-ledger|Record", "#fi-calibration|Calibration", "#fi-sources|Sources"].map(function (s) {
         var p = s.split("|"); return '<a href="' + p[0] + '">' + esc(p[1]) + "</a>";
@@ -204,6 +204,102 @@
       '<div class="note"><strong>System state:</strong> ' + esc(r.system_state) + ". " + esc(r.active_crisis_rule) + "</div>" +
       '<p class="emily-updated">' + esc(r.method) + "</p>";
     return section("fi-regimes", "02", "REGIME DETECTION", "Market regime dashboard", "Bitcoin, equities and credit are assessed separately. Mixed and uncertain are valid answers.", body);
+  }
+
+  // Separate market thresholds and independently sourced editorial decisions.
+  // This view cannot change Emily scores, issue predictions or write to the ledger.
+  function systemicState(d, clock) {
+    var pack = d.systemic_monitor || {}, cfg = pack.registry || {};
+    var levels = cfg.warning_severe || {}, eq = pack.equity || {};
+    var build = Date.parse(d.generated_at), now = clock == null ? Date.now() : clock;
+    var records = (d.evidence || {}).records || [];
+    function age(day) {
+      var t = Date.parse(day);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !isNum(t) || new Date(t).toISOString().slice(0,10) !== day ||
+          !isNum(build) || t > build || t > now || build > now + 300000) return Infinity;
+      return Math.floor(now / 86400000) - Math.floor(t / 86400000);
+    }
+    function reading(id) {
+      var r = records.find(function (x) { return x.id === id; }) || {};
+      var usable = ["fresh", "delayed"].includes(r.freshness) && r.corroboration !== "conflict";
+      return { value: usable ? r.value : null, day: r.observed_at, freshness: r.freshness };
+    }
+    function signal(label, r, limits, unit, fred) {
+      var days = age(r.day);
+      var valid = days <= 5 && isNum(r.value) && r.value >= 0 &&
+        Array.isArray(limits) && limits.length === 2 && limits.every(isNum) && limits[1] > limits[0];
+      var level = !valid ? -1 : r.value >= limits[1] ? 2 : r.value >= limits[0] ? 1 : 0;
+      return { label:label, day:r.day, unit:unit, fred:fred, level:level, limits:limits || [],
+        value:valid ? r.value : null, delayed:days > 1 || r.freshness === "delayed",
+        reason:days > 5 && days !== Infinity ? "Stale" : "Unavailable" };
+    }
+    var rows = [
+      signal("VIX close", reading("fred:VIXCLS"), levels.vix, "", "VIXCLS"),
+      signal("US high-yield spread", reading("fred:BAMLH0A0HYM2"), levels.hy_oas_pct, "%", "BAMLH0A0HYM2"),
+      signal("S&P 500 drawdown", {day:eq.date, value:eq.drawdown_pct}, levels.sp500_drawdown_pct, "%", "SP500")
+    ];
+    var usable = rows.filter(function (r) { return r.level >= 0; }).length;
+    var rank = Math.max.apply(null, rows.map(function (r) { return r.level; }));
+    if (rank <= 0 && usable < 3) rank = -1;
+    // The newest review supersedes earlier reviews. Never infer disruption from prices.
+    var review = (cfg.reviews || []).slice(-1)[0] || {};
+    var docs = (review.sources || []).filter(function (s) {
+      return s.publisher && s.title && /^https:\/\//.test(s.url) && age(s.date) <= 7;
+    });
+    var confirmed = age(review.date) <= 7 && review.status === "confirmed" &&
+      review.widespread_impairment === true && review.real_economy_threat === true &&
+      review.independent_sources_checked === true && !!review.finding &&
+      new Set(docs.map(function (s) { return s.publisher.trim().toLowerCase(); })).size >= 2 &&
+      docs.some(function (s) { return s.primary_official === true; });
+    var funding = reading("fi:sofr_iorb");
+    return {rows:rows, usable:usable, rank:rank, confirmed:confirmed, docs:docs, review:review,
+      funding:age(funding.day) <= 5 && isNum(funding.value) ? funding : null,
+      label:confirmed ? "Confirmed systemic crisis" : ["Incomplete coverage","Normal","Elevated risk","Severe stress"][rank + 1]};
+  }
+
+  function systemicSection(d) {
+    var pack = d.systemic_monitor || {}, cfg = pack.registry || {}, state = systemicState(d);
+    var tone = state.confirmed || state.rank === 2 ? "risk" : state.rank === 1 ? "watch" : "neutral";
+    var status = chip(state.label === "Normal" ? "Normal · market thresholds only" : state.label, tone) + " " + state.usable + "/3 market indicators available";
+    var rows = state.rows.map(function (r) {
+      var v = r.level < 0 ? esc(r.reason) : num(r.value, 2) + r.unit;
+      var date = r.day ? when(r.day) + (r.level >= 0 && r.delayed ? " · delayed" : "") : "No date";
+      return tr(['<a href="https://fred.stlouisfed.org/series/' + r.fred + '">' + esc(r.label) + '</a>',
+        v + "<small>" + date + "</small>", r.limits.length ? num(r.limits[0]) + r.unit : "—",
+        r.limits.length ? num(r.limits[1]) + r.unit : "—",
+        chip(["Unknown","Below warning","Warning","Severe"][r.level+1], ["neutral","neutral","watch","risk"][r.level+1])]);
+    });
+    var verdict = state.confirmed ? '<p>' + when(state.review.date) + " · " + esc(state.review.finding) + '</p><ul>' +
+      state.docs.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.publisher) + " · " + esc(s.title) + '</a> · ' + when(s.date) + '</li>'; }).join("") + '</ul>' :
+      '<p><strong>Systemic crisis unconfirmed.</strong> Market readings alone cannot establish a breakdown in essential financial services.</p>';
+    var criteria = '<details class="fi-details"><summary>How the monitor classifies stress</summary>' +
+      '<p>The highest threshold reached sets the market reading. Normal requires three usable readings below warning. Missing, conflicting or stale readings cannot count as normal. Daily observations expire after five calendar days.</p>' +
+      '<p>Confirmation requires a dated editorial review showing widespread disruption in lending, funding or payments and a serious threat to households or businesses. Two independent authoritative sources must support it, including one primary official source. Reviews and sources expire after seven days.</p>' +
+      '<p>These are desk thresholds. They do not change the Panic Meter, market regimes or forecast scores. <a href="https://www.fsb.org/uploads/r_091107c.pdf">FSB, IMF and BIS guidance on systemic risk</a></p></details>';
+    var screens = panel("Market thresholds · " + when(d.generated_at), "Market stress", '<p>' + status + '</p>' +
+      table(["Market","Reading","Warning","Severe","Signal"],rows,"emily-table--compact") +
+      '<p class="fi-note">Drawdown measures the decline from the highest close in 252 sessions.' +
+      (state.rows[2].level >= 0 ? " S&P 500 close " + num(pack.equity.close,2) + " · high " + num(pack.equity.peak,2) + " on " + when(pack.equity.peak_date) + "." : "") + '</p>' + verdict + criteria,true);
+    var channels = (cfg.channels || []).map(function (r) {
+      return tr(["<strong>" + esc(r[0]) + "</strong>",esc(r[1]), /^https:\/\//.test(r[3]) ? '<a href="' + esc(r[3]) + '">' + esc(r[2]) + '</a>' : "—"]);
+    });
+    var checks = panel("Evidence review", "Can borrowers still get credit?",
+      '<p>These checks require source review. A single bank failure or routine Fed operation cannot establish a systemic crisis.</p>' +
+      table(["Channel","What to verify","Source"],channels,"emily-table--compact") +
+      '<p class="fi-note">Secured overnight funding rate minus interest on reserve balances (SOFR − IORB) · ' +
+      (state.funding ? signed(state.funding.value," bp",1) + " on " + when(state.funding.day) : "Unavailable") +
+      '. This spread is one funding indicator.</p>',true);
+    var stress = (cfg.scenarios || []).map(function (s) {
+      return tr([esc(s.label),"$" + num(s.btc[0]) + "–$" + num(s.btc[1]),s.pengu ?
+        "$" + num(s.pengu[0],6) + "–$" + num(s.pengu[1],6) : "Below $" + num(s.pengu_below,6)]);
+    });
+    var scenarios = panel("Conditional scenarios · " + (cfg.id || "Unavailable"), "Q1 2027 downside scenarios",
+      '<p>For stress testing only. A price crossing cannot trigger a crisis classification. These ranges carry no assigned odds and stay outside the scored ledger.</p>' +
+      table(["Scenario","BTC · USD","PENGU · USD"],stress,"emily-table--compact") +
+      '<p class="fi-note">Recorded ' + when(cfg.registered) + ' · Window ' + when(cfg.window_start) + ' – ' + when(cfg.window_end) + '</p>',true);
+    return section("fi-systemic","03B","CREDIT AND FUNDING","Systemic Crisis Monitor",
+      "Are losses spreading into the credit and payment systems that households and businesses rely on?",
+      '<div class="emily-grid">' + screens + checks + scenarios + '</div>');
   }
 
   function crisis(d) {
@@ -525,7 +621,7 @@
         if (m.verdict == null) { m.verdict = m.label; m.label = ({ btc: "Bitcoin", equities: "US equities", credit: "US credit" })[k] || k; }
       });
     }
-    return hero(d) + executive(d) + regimes(d) + crisis(d) + liquidityTable(d) + cycleSection(d) + forecasts(d) + scenarios(d) + crypto(d) +
+    return hero(d) + executive(d) + regimes(d) + crisis(d) + systemicSection(d) + liquidityTable(d) + cycleSection(d) + forecasts(d) + scenarios(d) + crypto(d) +
       challengerSection(d) + invalidation(d) + ledgerSection(d) + calibration(d) + sourcesSection(d);
   }
 
@@ -547,14 +643,15 @@
     update();
   }
 
-  var api = { render: render, usd: usd, esc: esc };
+  var api = { systemicState: systemicState, render: render, usd: usd, esc: esc };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var el = document.getElementById("fi-root");
   if (!el) return;
   fetch("/forecast-intelligence.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { el.innerHTML = render(d); bindCalculator(el, d); })
+    .then(function (d) { el.innerHTML = render(d); bindCalculator(el, d);
+      if (root.location && root.location.hash === "#fi-systemic") document.getElementById("fi-systemic").scrollIntoView(); })
     .catch(function (err) {
       el.innerHTML = '<section class="emily-hero"><div class="thesis-eyebrow">Emily · Forecast Intelligence</div><h1>The Forecast Intelligence data is unavailable.</h1><p class="lede">Nothing is shown rather than a stale or partial page. (' + esc(err.message) + ")</p></section>";
     });

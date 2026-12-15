@@ -1,0 +1,110 @@
+{
+  "id": "SC-2026-12-15",
+  "registered": "2026-12-15",
+  "kind": "conditional_stress_test",
+  "scoreable": false,
+  "warning_severe": {
+    "vix": [
+      30,
+      50
+    ],
+    "hy_oas_pct": [
+      5,
+      8
+    ],
+    "sp500_drawdown_pct": [
+      20,
+      35
+    ]
+  },
+  "window_start": "2027-01-01",
+  "window_end": "2027-03-31",
+  "condition": "A widespread disruption of credit, funding or payments threatens households or businesses. Price declines alone cannot confirm this.",
+  "scenarios": [
+    {
+      "label": "Ordinary bear market",
+      "btc": [
+        40000,
+        44000
+      ],
+      "pengu": [
+        0.0015,
+        0.0025
+      ]
+    },
+    {
+      "label": "Severe correction",
+      "btc": [
+        36000,
+        39000
+      ],
+      "pengu": [
+        0.0008,
+        0.0015
+      ]
+    },
+    {
+      "label": "Major liquidation",
+      "btc": [
+        33000,
+        36000
+      ],
+      "pengu": [
+        0.0004,
+        0.0008
+      ]
+    },
+    {
+      "label": "Systemic financial crisis",
+      "btc": [
+        28000,
+        33000
+      ],
+      "pengu": [
+        0.000222,
+        0.0005
+      ]
+    },
+    {
+      "label": "Extreme depression",
+      "btc": [
+        20000,
+        28000
+      ],
+      "pengu_below": 0.000222
+    }
+  ],
+  "channels": [
+    [
+      "Banking",
+      "Bank failures, deposit runs and reduced access to credit",
+      "FDIC",
+      "https://www.fdic.gov/bank-failures/failed-bank-list"
+    ],
+    [
+      "Treasury market",
+      "Impaired trading, poor depth and repeated auction strain",
+      "Treasury",
+      "https://www.treasurydirect.gov/auctions/announcements-data-results/"
+    ],
+    [
+      "Funding",
+      "Difficulty refinancing, persistent repo stress or loss of bank funding",
+      "New York Fed",
+      "https://www.newyorkfed.org/markets/reference-rates/sofr"
+    ],
+    [
+      "Private credit",
+      "Defaults, forced sales or widespread redemption restrictions",
+      "SEC filings",
+      "https://www.sec.gov/edgar/search/"
+    ],
+    [
+      "Emergency lending",
+      "Extraordinary facilities and reported use beyond routine operations",
+      "Federal Reserve",
+      "https://www.federalreserve.gov/releases/h41/"
+    ]
+  ],
+  "reviews": []
+}

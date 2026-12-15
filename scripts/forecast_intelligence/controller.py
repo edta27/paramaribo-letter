@@ -79,6 +79,24 @@ def legacy_ledger(path: Path, now: datetime) -> dict[str, Any]:
 
 
 # ----------------------------------------------------------------------------- feature helpers
+def systemic_snapshot(sp, manifest, registry):
+    """Use cached closes only for the monitor. Never change regime or ledger inputs."""
+    out = {"registry": registry, "equity": None}
+    meta = manifest.get("fred:SP500") or {}
+    if len(sp) < 252 or meta.get("status") != "ok" or meta.get("error"):
+        return out
+    window = sp[-252:]
+    day, last = window[-1]
+    if meta.get("last") != iso(day) or any(not math.isfinite(v) or v <= 0 for _, v in window):
+        return out
+    if any(a[0] >= b[0] for a, b in zip(window, window[1:])) or (day - window[0][0]).days > 390:
+        return out
+    peak_day, high = max(window, key=lambda item: item[1])
+    out["equity"] = {"date": iso(day), "close": last, "peak": high, "peak_date": iso(peak_day),
+                     "drawdown_pct": round((1 - last / high) * 100, 8)}
+    return out
+
+
 def _sp_features(sp: Sequence[tuple[date, float]]) -> dict[str, Any]:
     if len(sp) < 260:
         return {}
@@ -711,6 +729,10 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
         "rules": NON_NEGOTIABLES,
         "manifest": manifest,
     }
+    # Independent research view, assembled after forecast scoring and ledger writes.
+    output["systemic_monitor"] = systemic_snapshot(
+        fred.get("SP500", []), manifest,
+        _load_json(research_dir / "forecast-intelligence" / "systemic-monitor.json", {}))
     return output
 
 
