@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How the research desk works · The Paramaribo Letter</title>
   <link rel="canonical" href="https://www.paramariboletter.com/agents" />
-  <meta name="description" content="How The Paramaribo Letter turns timestamped market evidence into independent analysis, red-team review, and falsifiable research." />
+  <meta name="description" content="Follow a forecast from Emily’s market checks through Controller review, the red team’s challenge and the public record of hits and misses." />
   <meta property="og:title" content="How the research desk works · The Paramaribo Letter" />
-  <meta property="og:description" content="One evidence packet. Independent lenses. A red-team challenge. A published call with rules that can prove it wrong." />
+  <meta property="og:description" content="See who checks the evidence, who challenges a forecast and how the desk measures accuracy." />
   <meta property="og:image" content="https://www.paramariboletter.com/images/cover-council.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/agents.css" />
   <script>
     try {
       var t = localStorage.getItem("paramaribo-theme");
@@ -30,12 +31,12 @@
   <main class="portal-stage wrap agents-stage">
     <section class="agents-hero" aria-labelledby="agents-title">
       <div class="agents-hero-copy">
-        <span class="agents-eyebrow">Research process</span>
+        <span class="agents-eyebrow">Agents · Research process</span>
         <h1 id="agents-title">How the research desk works.</h1>
-        <p class="agents-dek">One timestamped evidence packet. Independent specialist views. A red-team challenge. Then a published conclusion with the observations that would change it.</p>
+        <p class="agents-dek">Emily gathers the evidence. Specialists interpret it independently. The Controller answers the red team’s objections before a forecast goes on the record. You can check the result when the forecast expires.</p>
         <div class="agents-actions">
-          <a class="btn btn-primary" href="/emily">Open Emily</a>
-          <a class="btn agents-btn-secondary" href="/#feed">Read the research</a>
+          <a class="btn btn-primary" href="/forecast-intelligence#fi-ledger">View forecast record</a>
+          <a class="btn agents-btn-secondary" href="/forecast-intelligence#fi-systemic">Systemic Crisis Monitor</a>
         </div>
       </div>
       <aside class="agents-principles" aria-label="Research principles">
@@ -43,7 +44,7 @@
         <ul>
           <li><strong>Facts before stories.</strong><span>Observation and interpretation stay separate.</span></li>
           <li><strong>Missing stays unknown.</strong><span>No invented values or false precision.</span></li>
-          <li><strong>Disagreement stays visible.</strong><span>Consensus is not manufactured.</span></li>
+          <li><strong>Disagreement stays visible.</strong><span>The record includes objections and the Controller’s response.</span></li>
         </ul>
       </aside>
     </section>
@@ -51,68 +52,79 @@
     <section class="agents-section" aria-labelledby="workflow-title">
       <header class="agents-section-head">
         <div>
-          <span>From data to decision</span>
-          <h2 id="workflow-title">Four gates before a call is published</h2>
+          <span>Research workflow</span>
+          <h2 id="workflow-title">Follow a forecast</h2>
         </div>
-        <p>Every stage can stop with “insufficient evidence.” Cash and patience remain valid outcomes.</p>
+        <p>Choose a stage to see who is responsible and what evidence they need.</p>
       </header>
-      <ol class="agents-workflow">
-        <li>
-          <span class="agents-step">01</span>
-          <h3>Observe</h3>
-          <p>Assemble price, flows, positioning, on-chain, macro and cross-market evidence at one timestamp.</p>
-        </li>
-        <li>
-          <span class="agents-step">02</span>
-          <h3>Interpret alone</h3>
-          <p>Each relevant lens writes independently before seeing the others, limiting narrative herding.</p>
-        </li>
-        <li>
-          <span class="agents-step">03</span>
-          <h3>Challenge</h3>
-          <p>The red team attacks the leading explanation and names the print that would invalidate it.</p>
-        </li>
-        <li>
-          <span class="agents-step">04</span>
-          <h3>Publish</h3>
-          <p>The editor separates facts, interpretation and speculation into scenarios with decision rules.</p>
-        </li>
-      </ol>
+      <nav class="agents-map" aria-label="Forecast stages">
+        <div class="agents-map-inputs">
+          <a href="#emily">Emily<small>Daily evidence</small></a>
+          <a href="#council">Specialists<small>Independent views</small></a>
+        </div>
+        <a href="#controller">Controller<small>Check the draft</small></a>
+        <a href="#red-team">Red team<small>Test both sides</small></a>
+        <a href="#assessment">Final assessment<small>Publish or hold</small></a>
+        <a href="#registry">Forecast registry<small>Keep the original</small></a>
+        <a href="#accuracy">Accuracy review<small>Compare results</small></a>
+      </nav>
+      <p class="agents-return"><span aria-hidden="true">↶</span> The <a href="#controller">Controller</a> reviews past misses before revising future methods. The original calls stay on the record.</p>
     </section>
 
-    <section class="agents-emily" aria-labelledby="emily-title">
+    <section class="agents-emily" id="emily" aria-labelledby="emily-title">
       <div class="agents-emily-copy">
         <span class="agents-eyebrow">Daily market intelligence</span>
-        <h2 id="emily-title">Emily watches the system, not just the Bitcoin chart.</h2>
-        <p>Emily combines Bitcoin structure and altcoin breadth with ETF flows, leverage, liquidity, rates, equities, commodities and country-specific stress. Historical resemblance is context—not a forecast.</p>
+        <h2 id="emily-title">What changed since yesterday?</h2>
+        <p>Emily checks Bitcoin and altcoin prices against ETF flows, leverage, rates, credit and global liquidity. The daily review also looks for signs of stress in banks, Treasury markets, short-term funding, private credit and emergency Fed lending.</p>
         <ul class="agents-checks">
-          <li>Updates the evidence on a daily schedule</li>
-          <li>Records what would confirm or invalidate the call</li>
-          <li>Keeps missing or delayed data visibly unknown</li>
+          <li>Record the source and observation date for each reading.</li>
+          <li>Flag missing, delayed or conflicting data.</li>
+          <li>Identify evidence that would change the assessment.</li>
         </ul>
-        <a class="btn btn-primary" href="/emily">See today’s reading</a>
+        <div class="agents-actions">
+          <a class="btn btn-primary" href="/emily">Open Emily</a>
+          <a class="btn agents-btn-secondary" href="/forecast-intelligence#fi-sources">Check sources</a>
+        </div>
       </div>
-      <div class="agents-meter-pair" aria-label="Emily's two panic readings">
+      <div class="agents-meter-pair" aria-label="Emily’s two panic readings">
         <article>
-          <span>Structural question</span>
+          <span>Exposure</span>
           <h3>Panic vulnerability</h3>
-          <p>Can an unexpected shock travel through this market quickly?</p>
+          <p>Could a shock spread quickly through this market?</p>
         </article>
         <article>
-          <span>Activation question</span>
+          <span>Market activity</span>
           <h3>Active panic</h3>
-          <p>Are price damage, deleveraging and cross-market stress synchronizing now?</p>
+          <p>Are prices falling, traders cutting leverage and other markets showing stress at the same time?</p>
         </article>
       </div>
     </section>
 
-    <section class="agents-section" aria-labelledby="council-title">
+    <section class="agents-section" id="systemic" aria-labelledby="systemic-title">
+      <header class="agents-section-head">
+        <div>
+          <span>Financial stability</span>
+          <h2 id="systemic-title">Systemic Crisis Monitor</h2>
+        </div>
+        <p>The monitor tracks the VIX, US high-yield credit spreads and the S&amp;P 500 drawdown. It runs separately from the Panic Meter.</p>
+      </header>
+      <div class="agents-standards agents-scale">
+        <article><strong>Normal</strong><span>All three readings are available and below the desk’s warning thresholds.</span></article>
+        <article><strong>Elevated risk</strong><span>At least one reading reaches a warning threshold. None reaches severe stress.</span></article>
+        <article><strong>Severe stress</strong><span>At least one reading reaches a severe threshold. The desk checks whether essential financial services are disrupted.</span></article>
+        <article><strong>Confirmed systemic crisis</strong><span>Widespread disruption to credit, funding or payments threatens or seriously harms households and businesses.</span></article>
+      </div>
+      <p class="agents-note">Market readings update automatically. Missing or stale readings can leave coverage incomplete. Only a dated editorial review can confirm a crisis. It requires two independent sources, including an official primary source, with evidence from the past seven days.</p>
+      <a class="agents-inline" href="/forecast-intelligence#fi-systemic">Check current readings, thresholds and evidence →</a>
+    </section>
+
+    <section class="agents-section" id="council" aria-labelledby="council-title">
       <header class="agents-section-head">
         <div>
           <span>The research council</span>
-          <h2 id="council-title">The question chooses the lenses</h2>
+          <h2 id="council-title">Which specialists weigh in?</h2>
         </div>
-        <p>Not every issue needs every specialist. Only mechanisms that could change the conclusion enter the room.</p>
+        <p>Each specialist reviews the same dated evidence independently. The desk brings in the perspectives that could change the call.</p>
       </header>
       <div class="agents-lens-grid">
         <article>
@@ -156,49 +168,92 @@
       </details>
     </section>
 
-    <section class="agents-red-team" aria-labelledby="red-team-title">
+    <section class="agents-section" id="controller" aria-labelledby="controller-title">
+      <header class="agents-section-head">
+        <div>
+          <span>Controller</span>
+          <h2 id="controller-title">Who makes the final call?</h2>
+        </div>
+        <p>The Controller decides whether the evidence supports a forecast. A failed reference price check stops publication.</p>
+      </header>
+      <dl class="agents-register">
+        <div><dt>Before the challenge</dt><dd>The Controller verifies sources and timestamps, compares the models and drafts a forecast. The draft states what would change the conclusion.</dd></div>
+        <div><dt>After the challenge</dt><dd>The Controller records a response to each objection, explains any remaining disagreement and decides whether to issue or withhold the forecast.</dd></div>
+      </dl>
+    </section>
+
+    <section class="agents-red-team" id="red-team" aria-labelledby="red-team-title">
       <div>
-        <span class="agents-eyebrow">Required second round</span>
-        <h2 id="red-team-title">The red team tries to break the conclusion.</h2>
+        <span class="agents-eyebrow">Red team · Independent Challenger</span>
+        <h2 id="red-team-title">What would prove the forecast wrong?</h2>
       </div>
       <div>
-        <p>It does not produce another market prediction. It looks for omitted evidence, circular reasoning, stale data and a story that cannot be falsified.</p>
-        <blockquote>“What observable print would prove this thesis wrong?”</blockquote>
+        <p>The red team checks for stale data, missing evidence and circular reasoning. It tests bullish and bearish claims independently.</p>
+        <blockquote>Would a rally hold if spot demand faded? Would a sell-off continue if credit conditions improved?</blockquote>
+        <p><a class="agents-inline" href="/forecast-intelligence#fi-challenger">Read the objections and responses →</a></p>
       </div>
     </section>
 
-    <section class="agents-section" aria-labelledby="standards-title">
+    <section class="agents-section" id="assessment" aria-labelledby="standards-title">
       <header class="agents-section-head agents-section-head--compact">
         <div>
-          <span>Publication standard</span>
+          <span>Final assessment</span>
           <h2 id="standards-title">What every finished note must show</h2>
         </div>
       </header>
       <div class="agents-standards">
         <article><strong>Timestamp</strong><span>When the evidence was observed.</span></article>
-        <article><strong>Scenarios</strong><span>Bull, base and bear—not one inevitable path.</span></article>
+        <article><strong>Scenarios</strong><span>Bull, base and bear cases with separate assumptions.</span></article>
         <article><strong>Decision rules</strong><span>What raises or lowers confidence.</span></article>
         <article><strong>Sources &amp; limits</strong><span>Where the data came from and what remains unknown.</span></article>
       </div>
     </section>
 
+    <section class="agents-section" id="registry" aria-labelledby="registry-title">
+      <header class="agents-section-head">
+        <div>
+          <span>Forecast Intelligence</span>
+          <h2 id="registry-title">How accurate were the calls?</h2>
+        </div>
+        <p>The desk keeps live forecasts, historical tests and conditional scenarios separate so readers can tell what was known at the time.</p>
+      </header>
+      <dl class="agents-register">
+        <div>
+          <dt><a class="agents-inline" href="/forecast-intelligence#fi-ledger">Forecast registry →</a></dt>
+          <dd>The ledger keeps the original forecast and deadline. Open calls await their outcome. Once a call resolves, readers can see how it scored, including misses.</dd>
+        </div>
+        <div id="accuracy">
+          <dt><a class="agents-inline" href="/forecast-intelligence#fi-calibration">Accuracy review →</a></dt>
+          <dd>When the desk assigns a 30% probability, how often does the event happen? The review compares predictions with outcomes across many forecasts. A small sample leaves that question open.</dd>
+        </div>
+        <div>
+          <dt><a class="agents-inline" href="/btc-pengu-forecast-audit">BTC &amp; PENGU audit →</a></dt>
+          <dd>The weekly low audit compares three methods across 48 historical weeks. It shows how far the estimates missed the lows and where PENGU proved hardest to predict.</dd>
+        </div>
+        <div>
+          <dt>2027 annual review<br><time datetime="2028-01-03">January 3, 2028</time></dt>
+          <dd>The scheduled review will check the December 15, 2026 outlook against the actual 2027 lows for BTC and PENGU, when they occurred and whether both assets rallied in the fourth quarter. The Q1 crisis scenario will be assessed separately. If no systemic crisis occurred in Q1, it remains untriggered even if prices reached the stress ranges.</dd>
+        </div>
+      </dl>
+    </section>
+
     <section class="agents-cta" aria-labelledby="agents-cta-title">
       <div>
         <span class="agents-eyebrow">See the process in public</span>
-        <h2 id="agents-cta-title">Start with today’s live market reading.</h2>
-        <p>Emily shows the current call, what changed, the evidence behind it and the conditions that would move it.</p>
+        <h2 id="agents-cta-title">Compare the call with the evidence.</h2>
+        <p>Start with Emily’s latest reading or check the price ranges and time windows in Forecast Intelligence.</p>
       </div>
       <div class="agents-actions">
         <a class="btn btn-primary" href="/emily">Open Emily</a>
-        <a class="btn agents-btn-secondary" href="/charts">Open the charts</a>
+        <a class="btn agents-btn-secondary" href="/forecast-intelligence#fi-forecasts">View forecasts</a>
       </div>
     </section>
 
-    <p class="disclaimer agents-disclaimer">The research desk uses analytical lenses informed by public methods and market data. It is not affiliated with outside analysts or firms, does not reproduce private research, and does not provide personalized financial advice. Past patterns do not guarantee future results.</p>
+    <p class="disclaimer agents-disclaimer">Emily, Controller and the red team are AI-assisted research roles. The desk uses public methods and market data. It is not affiliated with outside analysts or firms, does not reproduce private research, and does not provide personalized financial advice. Past patterns do not guarantee future results.</p>
 
     <footer class="site">
       <div>© The Paramaribo Letter</div>
-      <div><a href="/#new-subscribers">Subscribe</a> · <a href="/unsubscribe">Unsubscribe</a> · <a href="/">Research</a></div>
+      <div><a href="/#new-subscribers">Subscribe</a> · <a href="/unsubscribe">Unsubscribe</a> · <a href="/charts">Charts</a> · <a href="/#feed">Research</a></div>
     </footer>
   </main>
   <script src="/catalog.js"></script>
