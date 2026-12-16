@@ -1,7 +1,7 @@
 {
   "ticker": "WMT",
-  "updated_at": "2026-12-16T04:05:33Z",
-  "price": 120.48,
+  "updated_at": "2026-12-16T19:16:53Z",
+  "price": 120.25,
   "filings": [
     {
       "form": "4",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 120.36,
-  "change": 0.12,
-  "change_pct": 0.1,
+  "change": -0.11,
+  "change_pct": -0.091,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 4567.818858,
+  "volume": 9971122.936949,
   "quote_source": "nasdaq-stocks"
 }

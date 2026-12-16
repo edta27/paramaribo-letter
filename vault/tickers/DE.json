@@ -1,7 +1,7 @@
 {
   "ticker": "DE",
-  "updated_at": "2026-12-16T04:05:36Z",
-  "price": 612.01,
+  "updated_at": "2026-12-16T19:16:55Z",
+  "price": 610.735,
   "filings": [
     {
       "form": "4",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 612.11,
-  "change": -0.1,
-  "change_pct": -0.016,
+  "change": -1.375,
+  "change_pct": -0.225,
   "currency": "USD",
   "exchange": "NYSE",
-  "volume": 1.0,
+  "volume": 519714.622562,
   "quote_source": "nasdaq-stocks"
 }

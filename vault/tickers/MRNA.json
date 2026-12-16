@@ -1,7 +1,7 @@
 {
   "ticker": "MRNA",
-  "updated_at": "2026-12-16T04:05:36Z",
-  "price": 219.0,
+  "updated_at": "2026-12-16T19:16:56Z",
+  "price": 217.945,
   "filings": [
     {
       "form": "4",
@@ -36,10 +36,10 @@
   ],
   "error": null,
   "prev_close": 218.63,
-  "change": 0.37,
-  "change_pct": 0.169,
+  "change": -0.685,
+  "change_pct": -0.313,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 10881.283809,
+  "volume": 3315610.817182,
   "quote_source": "nasdaq-stocks"
 }
