@@ -1,8 +1,14 @@
 {
   "ticker": "COIN",
-  "updated_at": "2026-12-15T06:05:10Z",
-  "price": 91.86,
+  "updated_at": "2026-12-16T04:05:34Z",
+  "price": 90.18,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-15",
+      "accession": "0001954584-26-000038",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000195458426000038/xslF345X06/form4-12152026_091228.xml"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-11-30",
@@ -26,20 +32,14 @@
       "filing_date": "2026-11-24",
       "accession": "0001851658-26-000005",
       "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185165826000005/xslF345X06/form4-11242026_041106.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-24",
-      "accession": "0001851432-26-000003",
-      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185143226000003/xslF345X06/form4-11242026_041103.xml"
     }
   ],
   "error": null,
-  "prev_close": 94.69,
-  "change": -2.83,
-  "change_pct": -2.989,
+  "prev_close": 90.3,
+  "change": -0.12,
+  "change_pct": -0.133,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 105429.520705,
+  "volume": 78624.304756,
   "quote_source": "nasdaq-stocks"
 }

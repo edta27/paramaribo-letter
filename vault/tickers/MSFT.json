@@ -1,8 +1,20 @@
 {
   "ticker": "MSFT",
-  "updated_at": "2026-12-15T06:05:12Z",
-  "price": 431.8097,
+  "updated_at": "2026-12-16T04:05:38Z",
+  "price": 425.0,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-15",
+      "accession": "0000789019-26-000292",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000292/xslF345X06/form4.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-15",
+      "accession": "0000789019-26-000291",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000291/xslF345X06/form4.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-11",
@@ -20,26 +32,14 @@
       "filing_date": "2026-12-11",
       "accession": "0000789019-26-000284",
       "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000284/xslF345X06/form4.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-11",
-      "accession": "0000789019-26-000283",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000283/xslF345X06/form4.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-11",
-      "accession": "0000789019-26-000282",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000282/xslF345X06/form4.xml"
     }
   ],
   "error": null,
-  "prev_close": 428.19,
-  "change": 3.6197,
-  "change_pct": 0.845,
+  "prev_close": 422.28,
+  "change": 2.72,
+  "change_pct": 0.644,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 40691.148328,
+  "volume": 53705.187895,
   "quote_source": "nasdaq-stocks"
 }

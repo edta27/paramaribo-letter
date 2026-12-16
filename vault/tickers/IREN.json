@@ -1,7 +1,7 @@
 {
   "ticker": "IREN",
-  "updated_at": "2026-12-15T06:05:08Z",
-  "price": 11.73,
+  "updated_at": "2026-12-16T04:05:30Z",
+  "price": 12.09,
   "filings": [
     {
       "form": "8-K",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 11.54,
-  "change": 0.19,
-  "change_pct": 1.646,
+  "prev_close": 11.84,
+  "change": 0.25,
+  "change_pct": 2.111,
   "currency": "USD",
   "exchange": "NASDAQ-GS",
-  "volume": 685563.88309,
+  "volume": 952066.358909,
   "quote_source": "nasdaq-stocks"
 }
