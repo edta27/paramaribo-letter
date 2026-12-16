@@ -835,5 +835,17 @@
     "treasury_total_btc": 1366279.0,
     "updated_at": "2026-12-15T14:59:40.074563Z",
     "vulnerability": 41
+  },
+  {
+    "active": 38,
+    "btc_dominance": 51.55,
+    "btc_price_usd": 44229.65439486192,
+    "equity_rates_divergence": 38,
+    "forced_deleveraging_risk": 65,
+    "rotation": 80,
+    "treasury_top_holder_share_pct": 62.468939360116046,
+    "treasury_total_btc": 1366279.0,
+    "updated_at": "2026-12-16T07:07:56.768879Z",
+    "vulnerability": 44
   }
 ]
