@@ -1,8 +1,14 @@
 {
   "ticker": "TSM",
-  "updated_at": "2026-12-17T01:45:03Z",
-  "price": 335.1175,
+  "updated_at": "2026-12-17T16:33:38Z",
+  "price": null,
   "filings": [
+    {
+      "form": "6-K",
+      "filing_date": "2026-12-17",
+      "accession": "0001046179-26-000878",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm"
+    },
     {
       "form": "6-K",
       "filing_date": "2026-12-16",
@@ -26,20 +32,7 @@
       "filing_date": "2026-12-09",
       "accession": "0001046179-26-000867",
       "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000867/xslF345X06/wk-form4_1796816335.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-09",
-      "accession": "0001046179-26-000866",
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000866/xslF345X06/wk-form4_1796816328.xml"
     }
   ],
-  "error": null,
-  "prev_close": 333.3899,
-  "change": 1.7276,
-  "change_pct": 0.518,
-  "currency": "USD",
-  "exchange": "NYSE",
-  "volume": 13579771.990291,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

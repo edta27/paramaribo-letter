@@ -1,45 +1,38 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-17T01:45:07Z",
-  "price": 267.0735,
+  "updated_at": "2026-12-17T16:33:46Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
       "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500080",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500080/xslF345X06/ownership.xml"
+      "accession": "0001193125-26-500203",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
       "filing_date": "2026-12-16",
-      "accession": "0001193125-26-499990",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526499990/xslF345X06/ownership.xml"
+      "accession": "0001193125-26-500189",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
       "filing_date": "2026-12-16",
-      "accession": "0001193125-26-499949",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526499949/xslF345X06/ownership.xml"
+      "accession": "0001193125-26-500186",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
       "filing_date": "2026-12-16",
-      "accession": "0001193125-26-499948",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526499948/xslF345X06/ownership.xml"
+      "accession": "0001193125-26-500169",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500169/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
       "filing_date": "2026-12-16",
-      "accession": "0001193125-26-499947",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526499947/xslF345X06/ownership.xml"
+      "accession": "0001193125-26-500129",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500129/xslF345X06/ownership.xml"
     }
   ],
-  "error": null,
-  "prev_close": 265.89,
-  "change": 1.1835,
-  "change_pct": 0.445,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 34438329.9837,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

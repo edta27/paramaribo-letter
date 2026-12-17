@@ -1,7 +1,7 @@
 {
   "ticker": "COIN",
-  "updated_at": "2026-12-17T01:45:05Z",
-  "price": 87.95,
+  "updated_at": "2026-12-17T16:33:42Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185165826000005/xslF345X06/form4-11242026_041106.xml"
     }
   ],
-  "error": null,
-  "prev_close": 86.6,
-  "change": 1.35,
-  "change_pct": 1.559,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 10540695.619449,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

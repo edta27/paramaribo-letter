@@ -1,7 +1,7 @@
 {
   "ticker": "WYFI",
-  "updated_at": "2026-12-17T01:45:04Z",
-  "price": 9.67,
+  "updated_at": "2026-12-17T16:33:39Z",
+  "price": null,
   "filings": [
     {
       "form": "8-K",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117723/ea0311622-8k_whitefiber.htm"
     }
   ],
-  "error": null,
-  "prev_close": 9.14,
-  "change": 0.53,
-  "change_pct": 5.799,
-  "currency": "USD",
-  "exchange": "NASDAQ-CM",
-  "volume": 1086938.161969,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

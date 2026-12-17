@@ -1,7 +1,7 @@
 {
   "ticker": "AMZN",
-  "updated_at": "2026-12-17T01:45:07Z",
-  "price": 250.34,
+  "updated_at": "2026-12-17T16:33:45Z",
+  "price": null,
   "filings": [
     {
       "form": "8-K",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
     }
   ],
-  "error": null,
-  "prev_close": 250.08,
-  "change": 0.26,
-  "change_pct": 0.104,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 49620896.63144,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }
