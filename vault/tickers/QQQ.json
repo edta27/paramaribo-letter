@@ -1,7 +1,7 @@
 {
   "ticker": "QQQ",
-  "updated_at": "2026-12-16T19:16:55Z",
-  "price": 639.825,
+  "updated_at": "2026-12-17T01:45:06Z",
+  "price": 640.45,
   "filings": [
     {
       "form": "8-K",
@@ -17,11 +17,11 @@
     }
   ],
   "error": null,
-  "prev_close": 626.53,
-  "change": 13.295,
-  "change_pct": 2.122,
+  "prev_close": 638.85,
+  "change": 1.6,
+  "change_pct": 0.25,
   "currency": "USD",
   "exchange": "NASDAQ-GM",
-  "volume": 32096213.786937,
+  "volume": 49652183.109185,
   "quote_source": "nasdaq-etf"
 }
