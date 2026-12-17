@@ -1,7 +1,7 @@
 {
   "ticker": "NVDA",
-  "updated_at": "2026-12-17T16:33:37Z",
-  "price": null,
+  "updated_at": "2026-12-17T21:50:28Z",
+  "price": 137.855,
   "filings": [
     {
       "form": "4",
@@ -34,5 +34,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 125.57,
+  "change": 12.285,
+  "change_pct": 9.783,
+  "currency": "USD",
+  "exchange": "NMS",
+  "volume": 318583149,
+  "quote_source": "yahoo-v8"
 }

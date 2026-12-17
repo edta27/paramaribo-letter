@@ -1,7 +1,7 @@
 {
   "ticker": "AVGO",
-  "updated_at": "2026-12-17T16:33:38Z",
-  "price": null,
+  "updated_at": "2026-12-17T21:50:29Z",
+  "price": 388.24,
   "filings": [
     {
       "form": "10-K",
@@ -34,5 +34,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 322.66,
+  "change": 65.58,
+  "change_pct": 20.325,
+  "currency": "USD",
+  "exchange": "NMS",
+  "volume": 30123238,
+  "quote_source": "yahoo-v8"
 }
