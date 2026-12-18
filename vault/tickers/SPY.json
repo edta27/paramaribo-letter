@@ -1,6 +1,6 @@
 {
   "ticker": "SPY",
-  "updated_at": "2026-12-17T21:50:32Z",
+  "updated_at": "2026-12-18T01:08:06Z",
   "price": 719.14,
   "filings": [],
   "error": null,
@@ -9,6 +9,6 @@
   "change_pct": 2.223,
   "currency": "USD",
   "exchange": "PCX",
-  "volume": 69793334,
+  "volume": 74581650,
   "quote_source": "yahoo-v8"
 }

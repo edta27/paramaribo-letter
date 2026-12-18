@@ -1,8 +1,20 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-17T21:50:34Z",
+  "updated_at": "2026-12-18T01:08:07Z",
   "price": null,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-17",
+      "accession": "0001193125-26-501737",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-17",
+      "accession": "0001193125-26-501733",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-16",
@@ -20,18 +32,6 @@
       "filing_date": "2026-12-16",
       "accession": "0001193125-26-500186",
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500169",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500169/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500129",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500129/xslF345X06/ownership.xml"
     }
   ],
   "error": "quote missing"

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:50:34Z",
+  "updated_at": "2026-12-18T01:08:08Z",
   "mode": "auto-refresh",
   "disclaimer": "Educational quotes and EDGAR indexes only. Not advice. No trades. No email.",
   "watchlist": [
@@ -27,8 +27,8 @@
   "tickers": [
     {
       "ticker": "NVDA",
-      "updated_at": "2026-12-17T21:50:28Z",
-      "price": 137.855,
+      "updated_at": "2026-12-18T01:08:02Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -61,20 +61,25 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
         }
       ],
-      "error": null,
-      "prev_close": 125.57,
-      "change": 12.285,
-      "change_pct": 9.783,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 318583149,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "AVGO",
-      "updated_at": "2026-12-17T21:50:29Z",
-      "price": 388.24,
+      "updated_at": "2026-12-18T01:08:02Z",
+      "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-17",
+          "accession": "0001730168-26-000098",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-17",
+          "accession": "0001730168-26-000096",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000096/xslF345X06/wk-form4_1797549192.xml"
+        },
         {
           "form": "10-K",
           "filing_date": "2026-12-16",
@@ -92,32 +97,13 @@
           "filing_date": "2026-12-16",
           "accession": "0001104659-26-137882",
           "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-12-09",
-          "accession": "0001730168-26-000089",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-27",
-          "accession": "0001193125-26-434271",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
         }
       ],
-      "error": null,
-      "prev_close": 322.66,
-      "change": 65.58,
-      "change_pct": 20.325,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 30123238,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "TSM",
-      "updated_at": "2026-12-17T21:50:29Z",
+      "updated_at": "2026-12-18T01:08:02Z",
       "price": null,
       "filings": [
         {
@@ -155,7 +141,7 @@
     },
     {
       "ticker": "AMD",
-      "updated_at": "2026-12-17T21:50:29Z",
+      "updated_at": "2026-12-18T01:08:03Z",
       "price": null,
       "filings": [
         {
@@ -193,7 +179,7 @@
     },
     {
       "ticker": "IREN",
-      "updated_at": "2026-12-17T21:50:30Z",
+      "updated_at": "2026-12-18T01:08:03Z",
       "price": null,
       "filings": [
         {
@@ -231,7 +217,7 @@
     },
     {
       "ticker": "CLSK",
-      "updated_at": "2026-12-17T21:50:30Z",
+      "updated_at": "2026-12-18T01:08:03Z",
       "price": null,
       "filings": [
         {
@@ -269,7 +255,7 @@
     },
     {
       "ticker": "WYFI",
-      "updated_at": "2026-12-17T21:50:30Z",
+      "updated_at": "2026-12-18T01:08:04Z",
       "price": null,
       "filings": [
         {
@@ -307,7 +293,7 @@
     },
     {
       "ticker": "KEEL",
-      "updated_at": "2026-12-17T21:50:30Z",
+      "updated_at": "2026-12-18T01:08:04Z",
       "price": null,
       "filings": [
         {
@@ -345,7 +331,7 @@
     },
     {
       "ticker": "NBIS",
-      "updated_at": "2026-12-17T21:50:31Z",
+      "updated_at": "2026-12-18T01:08:04Z",
       "price": null,
       "filings": [
         {
@@ -383,8 +369,8 @@
     },
     {
       "ticker": "AAOI",
-      "updated_at": "2026-12-17T21:50:31Z",
-      "price": 37.24,
+      "updated_at": "2026-12-18T01:08:05Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -417,18 +403,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008611/xslF345X06/ownership.xml"
         }
       ],
-      "error": null,
-      "prev_close": 34.46,
-      "change": 2.78,
-      "change_pct": 8.067,
-      "currency": "USD",
-      "exchange": "NGM",
-      "volume": 13397141,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "WMT",
-      "updated_at": "2026-12-17T21:50:31Z",
+      "updated_at": "2026-12-18T01:08:05Z",
       "price": null,
       "filings": [
         {
@@ -466,7 +445,7 @@
     },
     {
       "ticker": "COIN",
-      "updated_at": "2026-12-17T21:50:31Z",
+      "updated_at": "2026-12-18T01:08:05Z",
       "price": null,
       "filings": [
         {
@@ -504,7 +483,7 @@
     },
     {
       "ticker": "SPY",
-      "updated_at": "2026-12-17T21:50:32Z",
+      "updated_at": "2026-12-18T01:08:06Z",
       "price": 719.14,
       "filings": [],
       "error": null,
@@ -513,12 +492,12 @@
       "change_pct": 2.223,
       "currency": "USD",
       "exchange": "PCX",
-      "volume": 69793334,
+      "volume": 74581650,
       "quote_source": "yahoo-v8"
     },
     {
       "ticker": "QQQ",
-      "updated_at": "2026-12-17T21:50:32Z",
+      "updated_at": "2026-12-18T01:08:06Z",
       "price": null,
       "filings": [
         {
@@ -538,7 +517,7 @@
     },
     {
       "ticker": "DE",
-      "updated_at": "2026-12-17T21:50:32Z",
+      "updated_at": "2026-12-18T01:08:06Z",
       "price": null,
       "filings": [
         {
@@ -576,8 +555,8 @@
     },
     {
       "ticker": "MRNA",
-      "updated_at": "2026-12-17T21:50:33Z",
-      "price": 242.05,
+      "updated_at": "2026-12-18T01:08:06Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -610,18 +589,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000224/xslF345X06/form4.xml"
         }
       ],
-      "error": null,
-      "prev_close": 238.7,
-      "change": 3.35,
-      "change_pct": 1.403,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 37615253,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "AMZN",
-      "updated_at": "2026-12-17T21:50:33Z",
+      "updated_at": "2026-12-18T01:08:07Z",
       "price": null,
       "filings": [
         {
@@ -659,7 +631,7 @@
     },
     {
       "ticker": "MSFT",
-      "updated_at": "2026-12-17T21:50:33Z",
+      "updated_at": "2026-12-18T01:08:07Z",
       "price": null,
       "filings": [
         {
@@ -697,9 +669,21 @@
     },
     {
       "ticker": "GOOGL",
-      "updated_at": "2026-12-17T21:50:34Z",
+      "updated_at": "2026-12-18T01:08:07Z",
       "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-17",
+          "accession": "0001193125-26-501737",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-17",
+          "accession": "0001193125-26-501733",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+        },
         {
           "form": "4",
           "filing_date": "2026-12-16",
@@ -717,25 +701,13 @@
           "filing_date": "2026-12-16",
           "accession": "0001193125-26-500186",
           "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001193125-26-500169",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500169/xslF345X06/ownership.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001193125-26-500129",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500129/xslF345X06/ownership.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "META",
-      "updated_at": "2026-12-17T21:50:34Z",
+      "updated_at": "2026-12-18T01:08:08Z",
       "price": null,
       "filings": [
         {
@@ -776,9 +748,9 @@
     {
       "ticker": "NVDA",
       "lane": "quotes",
-      "tag": "ALPHA",
-      "text": "137.855 (+9.78%)",
-      "severity": 4
+      "tag": "BIN",
+      "text": "quote missing",
+      "severity": 2
     },
     {
       "ticker": "NVDA",
@@ -823,9 +795,25 @@
     {
       "ticker": "AVGO",
       "lane": "quotes",
+      "tag": "BIN",
+      "text": "quote missing",
+      "severity": 2
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
       "tag": "ALPHA",
-      "text": "388.24 (+20.32%)",
-      "severity": 4
+      "text": "4 2026-12-17",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-17",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000096/xslF345X06/wk-form4_1797549192.xml"
     },
     {
       "ticker": "AVGO",
@@ -850,14 +838,6 @@
       "text": "4 2026-12-16",
       "severity": 3,
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml"
-    },
-    {
-      "ticker": "AVGO",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "8-K 2026-12-09",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm"
     },
     {
       "ticker": "TSM",
@@ -1055,9 +1035,9 @@
     {
       "ticker": "AAOI",
       "lane": "quotes",
-      "tag": "ALPHA",
-      "text": "37.24 (+8.07%)",
-      "severity": 4
+      "tag": "BIN",
+      "text": "quote missing",
+      "severity": 2
     },
     {
       "ticker": "AAOI",
@@ -1201,8 +1181,8 @@
     {
       "ticker": "MRNA",
       "lane": "quotes",
-      "tag": "BEAT",
-      "text": "242.05 (+1.40%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
@@ -1326,6 +1306,22 @@
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
+      "text": "4 2026-12-17",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+    },
+    {
+      "ticker": "GOOGL",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-17",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+    },
+    {
+      "ticker": "GOOGL",
+      "lane": "filings",
+      "tag": "ALPHA",
       "text": "4 2026-12-16",
       "severity": 3,
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/xslF345X06/ownership.xml"
@@ -1345,22 +1341,6 @@
       "text": "4 2026-12-16",
       "severity": 3,
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "GOOGL",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500169/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "GOOGL",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500129/xslF345X06/ownership.xml"
     },
     {
       "ticker": "META",
@@ -1404,8 +1384,8 @@
   ],
   "stats": {
     "tickers": 20,
-    "ok_quotes": 5,
+    "ok_quotes": 1,
     "filings_read": 92,
-    "errors": 15
+    "errors": 19
   }
 }
