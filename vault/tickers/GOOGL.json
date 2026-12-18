@@ -1,7 +1,7 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-18T16:32:05Z",
-  "price": 281.7,
+  "updated_at": "2026-12-18T21:52:26Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
     }
   ],
-  "error": null,
-  "prev_close": 268.85,
-  "change": 12.85,
-  "change_pct": 4.78,
-  "currency": "USD",
-  "exchange": "NMS",
-  "volume": 13875217,
-  "quote_source": "yahoo-v8"
+  "error": "quote missing"
 }
