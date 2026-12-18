@@ -1,5 +1,27 @@
 [
   {
+    "id": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+    "date": "2026-12-18",
+    "kicker": "Chart Desk \u00b7 Issue 39",
+    "title": "The $50,000 close was not reclaimed. Credit went through.",
+    "dek": "Seven closes stayed under $50,000. 17 December closed at $44,771. High-yield OAS printed 3.89% on 16 December.",
+    "asOf": "2026-12-18T14:06:31Z",
+    "cadence": "follow-up",
+    "thesis": "The $50,000 close was not reclaimed. Credit went through.",
+    "stakes": "BTC ~$44.0k. Seven closes under $50,000. 17 Dec close $44,771. HY OAS 3.89% on 16 Dec. 18 Dec is not a close. WAIT.",
+    "levels": [
+      "$57.7k",
+      "$50.0k",
+      "$44.8k close"
+    ],
+    "letterId": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+    "letterUrl": "/issue?id=2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+    "letterLabel": "Vol. 1 \u00b7 Issue 39",
+    "subscribeHook": "A UTC close back above $50,000 would reopen the round number. A close under the 5 December low would be a different sentence. That low is not a door. Charts stay free here; the call moves by email.",
+    "sourceNote": "Issue 39 charts use Coinbase Exchange UTC candles for 10\u201317 December 2026, the 10 December and 17 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and FRED BAMLH0A0HYM2 for 9\u201311 December and 14\u201316 December. 12 and 13 December are absent from the spread file. 17 December is not in that file. 18 December is a partial UTC day and is not plotted. The Farside table was not retrieved. Educational scenario research; no leverage.",
+    "packUrl": "/charts/packs/2026-12-18-the-fifty-thousand-close-was-not-reclaimed.json"
+  },
+  {
     "id": "2026-12-11-the-july-low-was-not-reclaimed",
     "date": "2026-12-11",
     "kicker": "Chart Desk \u00b7 Issue 38",
