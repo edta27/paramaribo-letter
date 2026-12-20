@@ -1,46 +1,46 @@
 {
   "coingecko:bitcoin": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": "2025-12-11",
-    "last": "2026-12-18",
-    "retrieved_at": "2026-12-19T23:36:23Z",
-    "rows": 373,
+    "last": "2026-12-19",
+    "retrieved_at": "2026-12-20T19:16:27Z",
+    "rows": 374,
     "status": "ok",
     "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily"
   },
   "coingecko:markets": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": null,
     "last": null,
-    "retrieved_at": "2026-12-19T23:36:23Z",
+    "retrieved_at": "2026-12-20T19:16:27Z",
     "rows": 8,
     "status": "ok",
     "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin%2Cbonk%2Cdogecoin%2Cdogwifcoin%2Cfloki%2Cpepe%2Cpudgy-penguins%2Cshiba-inu&price_change_percentage=30d%2C1y"
   },
   "coingecko:pudgy-penguins": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": "2025-12-11",
-    "last": "2026-12-18",
-    "retrieved_at": "2026-12-19T23:36:23Z",
-    "rows": 373,
+    "last": "2026-12-19",
+    "retrieved_at": "2026-12-20T19:16:27Z",
+    "rows": 374,
     "status": "ok",
     "url": "https://api.coingecko.com/api/v3/coins/pudgy-penguins/market_chart?vs_currency=usd&days=365&interval=daily"
   },
   "coinmetrics:btc": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": "2010-07-18",
-    "last": "2026-12-18",
-    "retrieved_at": "2026-12-19T23:36:23Z",
-    "rows": 5998,
+    "last": "2026-12-19",
+    "retrieved_at": "2026-12-20T19:16:27Z",
+    "rows": 5999,
     "status": "ok",
     "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD%2CCapMVRVCur&frequency=1d&start_time=2010-07-18&page_size=10000"
   },
   "fred:BAMLH0A0HYM2": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2023-12-12",
     "last": "2026-12-17",
@@ -50,7 +50,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2015-01-01"
   },
   "fred:BAMLH0A3HYC": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2023-12-12",
     "last": "2026-12-17",
@@ -60,7 +60,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2015-01-01"
   },
   "fred:DEXJPUS": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-11",
@@ -70,7 +70,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2015-01-01"
   },
   "fred:DGS10": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-16",
@@ -80,7 +80,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2015-01-01"
   },
   "fred:DGS2": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-16",
@@ -90,7 +90,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2015-01-01"
   },
   "fred:DGS30": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-16",
@@ -100,7 +100,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2015-01-01"
   },
   "fred:IORB": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2021-07-29",
     "last": "2026-12-18",
@@ -110,7 +110,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2021-07-29"
   },
   "fred:IRLTLT01JPM156N": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-01",
     "last": "2026-11-01",
@@ -120,7 +120,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01JPM156N&cosd=2015-01-01"
   },
   "fred:M2SL": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-01",
     "last": "2026-10-01",
@@ -130,7 +130,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=2015-01-01"
   },
   "fred:NASDAQCOM": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-17",
@@ -140,7 +140,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2015-01-01"
   },
   "fred:RRPONTSYD": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2018-01-02",
     "last": "2026-12-18",
@@ -150,7 +150,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2018-01-01"
   },
   "fred:SOFR": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2018-04-03",
     "last": "2026-12-17",
@@ -160,7 +160,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2018-04-02"
   },
   "fred:SP500": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2016-12-12",
     "last": "2026-12-17",
@@ -170,7 +170,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2015-01-01"
   },
   "fred:VIXCLS": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2015-01-02",
     "last": "2026-12-17",
@@ -180,7 +180,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2015-01-01"
   },
   "fred:WALCL": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2018-01-03",
     "last": "2026-12-16",
@@ -190,7 +190,7 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2018-01-01"
   },
   "fred:WTREGEN": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "HTTPError: HTTP Error 403: Forbidden",
     "first": "2018-01-03",
     "last": "2026-12-16",
@@ -200,27 +200,27 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2018-01-01"
   },
   "okx:BTC-USDT": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": null,
     "last": null,
-    "retrieved_at": "2026-12-19T23:36:23Z",
+    "retrieved_at": "2026-12-20T19:16:27Z",
     "rows": 1,
     "status": "ok",
     "url": "https://www.okx.com/api/v5/market/books-full?instId=BTC-USDT&sz=5000"
   },
   "okx:PENGU-USDT": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": null,
     "first": null,
     "last": null,
-    "retrieved_at": "2026-12-19T23:36:23Z",
+    "retrieved_at": "2026-12-20T19:16:27Z",
     "rows": 1,
     "status": "ok",
     "url": "https://www.okx.com/api/v5/market/books-full?instId=PENGU-USDT&sz=5000"
   },
   "solana:PENGU": {
-    "attempted_at": "2026-12-19T23:36:23Z",
+    "attempted_at": "2026-12-20T19:16:27Z",
     "error": "https://api.mainnet-beta.solana.com: HTTPError: HTTP Error 429: Too Many Requests; https://solana-rpc.publicnode.com: HTTPError: HTTP Error 403: Forbidden",
     "first": null,
     "last": null,
