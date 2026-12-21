@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T23:56:52Z",
- "entries": 56,
- "head_hash": "4fbf9c74e1d21cfbd029c97c912c46955cd47f8d68db7fa24c4e5955d876029e",
+ "generated_at": "2026-12-21T22:34:18Z",
+ "entries": 84,
+ "head_hash": "0ba39cdcaf434249bd8ad28b3469608b48091a26b790e993f053e275caad66a6",
  "records": [
   {
    "hash": "0425e5a643a608e95d56a01a354e6278f9ec0ec3a2b4cc98c22eb12844bee76f",
@@ -5773,6 +5773,2976 @@
    "prev_hash": "4637963a738feede37f365db2badbb5f865e364d96a65dfb0e2299608f619a3e",
    "recorded_at": "2026-12-14T05:39:06Z",
    "seq": 56,
+   "type": "issue"
+  },
+  {
+   "hash": "c29cdc073c575d4b4f606026ba4557633cc4f8722c6b303a82e9ceb47a9ffe70",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.5017502917152858,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.499138376701706,
+     "FI-LN-1": 0.5408164085409657
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 41,691.8 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 41691.8,
+     "level_ratio": 0.9,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-90-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.52,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.39203860072376356,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "4fbf9c74e1d21cfbd029c97c912c46955cd47f8d68db7fa24c4e5955d876029e",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 57,
+   "type": "issue"
+  },
+  {
+   "hash": "daafa7fb391de7aed910a708d745999cf658e792a90af41b869019386182376a",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.29871645274212366,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.27761502671032223,
+     "FI-LN-1": 0.2394522765796414
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 37,059.4 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 37059.4,
+     "level_ratio": 0.8,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-80-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.2585,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.19886265724625193,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "c29cdc073c575d4b4f606026ba4557633cc4f8722c6b303a82e9ceb47a9ffe70",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 58,
+   "type": "issue"
+  },
+  {
+   "hash": "8c8c32e04fa9b49ed2411c7def31e94ba224a6522049d33f8f4a119858f9181c",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.18203033838973162,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.1587971738755816,
+     "FI-LN-1": 0.06927080578723954
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 32,427 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 32427.0,
+     "level_ratio": 0.7,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-70-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.114,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.08374978459417542,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "daafa7fb391de7aed910a708d745999cf658e792a90af41b869019386182376a",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 59,
+   "type": "issue"
+  },
+  {
+   "hash": "41d492f993401066a6a1037767d9fe99b15006231717b4a6d5f2594f3b6882fb",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.5945157526254375,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.5238669653627434,
+     "FI-LN-1": 0.573171513924631
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or above 50,956.7 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_above",
+     "level": 50956.7,
+     "level_ratio": 1.1,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-above-110-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.5485,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.5118042391866277,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "8c8c32e04fa9b49ed2411c7def31e94ba224a6522049d33f8f4a119858f9181c",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 60,
+   "type": "issue"
+  },
+  {
+   "hash": "dd96b6c6f34c32cb287d3eb6ed176638d702bffac1d7cc4d34d935d841cc7222",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.3885647607934656,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.3362054109943133,
+     "FI-LN-1": 0.32678383918383636
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or above 55,589.1 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_above",
+     "level": 55589.1,
+     "level_ratio": 1.2,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-above-120-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.3315,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.316043425814234,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "41d492f993401066a6a1037767d9fe99b15006231717b4a6d5f2594f3b6882fb",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 61,
+   "type": "issue"
+  },
+  {
+   "hash": "328571cceadd5594fce916d153c06e55d5be8f6656ec848bdbdbbb87b03afdda",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.6505250875145857,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.6642869580358698,
+     "FI-LN-1": 0.724017043789654
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 41,691.8 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 41691.8,
+     "level_ratio": 0.9,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-90-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.6942,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.5554588194323524,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "dd96b6c6f34c32cb287d3eb6ed176638d702bffac1d7cc4d34d935d841cc7222",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 62,
+   "type": "issue"
+  },
+  {
+   "hash": "1c2d7ccf9539df97f6ae4c9265b277afe17384f0e7385bca0c0567908cfca18d",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.5040840140023337,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.4899878112484764,
+     "FI-LN-1": 0.49703016100306063
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 37,059.4 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 37059.4,
+     "level_ratio": 0.8,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-80-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.4935,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.3670555458819432,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "328571cceadd5594fce916d153c06e55d5be8f6656ec848bdbdbbb87b03afdda",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 63,
+   "type": "issue"
+  },
+  {
+   "hash": "7845e1bb1667e4d3c6071f3b813ce757d02b7f6625a41f03e7f1e2ce74517ff5",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.35764294049008166,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.35530210691276337,
+     "FI-LN-1": 0.2942503593297846
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or below 32,427 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 32427.0,
+     "level_ratio": 0.7,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-below-70-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.3248,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.21452202681525334,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "1c2d7ccf9539df97f6ae4c9265b277afe17384f0e7385bca0c0567908cfca18d",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 64,
+   "type": "issue"
+  },
+  {
+   "hash": "d7bbc260cc8366c19c14774e0404223f7514d80fed61d27786093fe9184e00e3",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.7613768961493582,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.6804805850600731,
+     "FI-LN-1": 0.7449755769300026
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or above 50,956.7 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 50956.7,
+     "level_ratio": 1.1,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-above-110-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.7127,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.722618840327355,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "7845e1bb1667e4d3c6071f3b813ce757d02b7f6625a41f03e7f1e2ce74517ff5",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 65,
+   "type": "issue"
+  },
+  {
+   "hash": "3b2506cd99c3453d9a5b4cf7fc36fb4e7c816569d369843d5260af4919f6e718",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_analog": {
+     "episodes": 17,
+     "material_disagreement": false,
+     "probability": 0.6155192532088681,
+     "windows": 1714
+    },
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.5444889430611178,
+     "FI-LN-1": 0.5712871094704032
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "BTC daily close at or above 55,589.1 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 55589.1,
+     "level_ratio": 1.2,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-above-120-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability": 0.5579,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "reference_probability": 0.5713041964130245,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "d7bbc260cc8366c19c14774e0404223f7514d80fed61d27786093fe9184e00e3",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 66,
+   "type": "issue"
+  },
+  {
+   "hash": "157699a1541f512c21f5ffa5fc056b6742cbb5a9c1f16019410c97a28ed80242",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "forecast_id": "FI-2026W52-BTC-range-30d",
+    "forecast_type": "price_range",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_range": {
+     "horizon_days": 30,
+     "horizon_end": "2027-01-19",
+     "quantiles": {
+      "0.01": 20929.9,
+      "0.05": 28983.2,
+      "0.25": 39802.4,
+      "0.5": 46324.3,
+      "0.75": 53914.7,
+      "0.95": 74040.8
+     }
+    },
+    "price_source": "coinmetrics:PriceUSD",
+    "probability_kind": "model quantiles (uncalibrated)",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "3b2506cd99c3453d9a5b4cf7fc36fb4e7c816569d369843d5260af4919f6e718",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 67,
+   "type": "issue"
+  },
+  {
+   "hash": "7293c133784eed9bee3b01549d6e2aebc28518be8301b7d453b4ffc10f3d9921",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "forecast_id": "FI-2026W52-BTC-range-90d",
+    "forecast_type": "price_range",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_range": {
+     "horizon_days": 90,
+     "horizon_end": "2027-03-20",
+     "quantiles": {
+      "0.01": 7641.83,
+      "0.05": 18786.5,
+      "0.25": 34645.7,
+      "0.5": 46324.3,
+      "0.75": 61939.6,
+      "0.95": 114227.0
+     }
+    },
+    "price_source": "coinmetrics:PriceUSD",
+    "probability_kind": "model quantiles (uncalibrated)",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "157699a1541f512c21f5ffa5fc056b6742cbb5a9c1f16019410c97a28ed80242",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 68,
+   "type": "issue"
+  },
+  {
+   "hash": "723c0ef8c5a9b7d4501c704880c1d0dbf938569b62e39035f115870ee1a99a5e",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "event": {
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 37059.4,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-timing-below-80",
+    "forecast_type": "timing",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "issued_at": "2026-12-21T22:34:18Z",
+    "linked_binary": "FI-2026W52-BTC-below-80-90d",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability_kind": "timing conditional on occurrence",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ],
+    "timing": {
+     "conditional_on_occurrence": true,
+     "median_days": 28.6,
+     "window_days": [
+      13.0,
+      52.3
+     ]
+    }
+   },
+   "prev_hash": "7293c133784eed9bee3b01549d6e2aebc28518be8301b7d453b4ffc10f3d9921",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 69,
+   "type": "issue"
+  },
+  {
+   "hash": "eac3d95cffcfa36550ed5be89842c48bc5c3234850d452fa0019c532cc458ade",
+   "payload": {
+    "asset": "BTC",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-BTC",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "event": {
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 55589.1,
+     "price_source": "coinmetrics:PriceUSD",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-BTC-timing-above-120",
+    "forecast_type": "timing",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "issued_at": "2026-12-21T22:34:18Z",
+    "linked_binary": "FI-2026W52-BTC-above-120-90d",
+    "model_version": "fi-1.0.0",
+    "price_source": "coinmetrics:PriceUSD",
+    "probability_kind": "timing conditional on occurrence",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coinmetrics:btc_close",
+     "price": 46324.2614836236,
+     "source": "coinmetrics:PriceUSD"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ],
+    "timing": {
+     "conditional_on_occurrence": true,
+     "median_days": 23.7,
+     "window_days": [
+      11.0,
+      46.0
+     ]
+    }
+   },
+   "prev_hash": "723c0ef8c5a9b7d4501c704880c1d0dbf938569b62e39035f115870ee1a99a5e",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 70,
+   "type": "issue"
+  },
+  {
+   "hash": "50b9a1ae55cc22153c3a3e8e3edd3704d5525263aca0b5b31a8e1d576d7bb387",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.5142857142857142,
+     "FI-LN-1": 0.6088025747817569
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.00296977 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 0.00296977,
+     "level_ratio": 0.9,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-90-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.5615,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.6126984126984127,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "eac3d95cffcfa36550ed5be89842c48bc5c3234850d452fa0019c532cc458ade",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 71,
+   "type": "issue"
+  },
+  {
+   "hash": "d71217f0158c4774efc92fe23be78b961f0f02b178ab73f2c56005a2d16c141d",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.29365079365079366,
+     "FI-LN-1": 0.3345449744964131
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.0026398 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 0.0026398,
+     "level_ratio": 0.8,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-80-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.3141,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.4253968253968254,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "50b9a1ae55cc22153c3a3e8e3edd3704d5525263aca0b5b31a8e1d576d7bb387",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 72,
+   "type": "issue"
+  },
+  {
+   "hash": "2d704a716835a41391cd8d3f8d2c3615729273367e1b0c874dc9bf937962e992",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.19047619047619047,
+     "FI-LN-1": 0.13919007205281775
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.00230982 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_below",
+     "level": 0.00230982,
+     "level_ratio": 0.7,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-70-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.1648,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.24761904761904763,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "d71217f0158c4774efc92fe23be78b961f0f02b178ab73f2c56005a2d16c141d",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 73,
+   "type": "issue"
+  },
+  {
+   "hash": "68308eb0cab12f739d1dabd6d32c7ff8e5904cf1dcd5114d839f7ee3ec31454e",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.5412698412698412,
+     "FI-LN-1": 0.6361340910121915
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or above 0.00362972 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_above",
+     "level": 0.00362972,
+     "level_ratio": 1.1,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-above-110-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.5887,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.47619047619047616,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "2d704a716835a41391cd8d3f8d2c3615729273367e1b0c874dc9bf937962e992",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 74,
+   "type": "issue"
+  },
+  {
+   "hash": "773dd2c616cf187fe7b2b2f2d1a7572f088ab4bb3fc062bcec749ee7cd737182",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.34444444444444444,
+     "FI-LN-1": 0.4191359982811734
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or above 0.00395969 USD on any UTC day from 2026-12-21 through 2027-01-19",
+     "horizon_days": 30,
+     "kind": "daily_close_at_or_above",
+     "level": 0.00395969,
+     "level_ratio": 1.2,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-01-19",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-above-120-30d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.3818,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.2857142857142857,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "68308eb0cab12f739d1dabd6d32c7ff8e5904cf1dcd5114d839f7ee3ec31454e",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 75,
+   "type": "issue"
+  },
+  {
+   "hash": "a31d9ce1657618617d38a4e2b8c231a682252c40e96c013459b03cd253e3f293",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.7352941176470589,
+     "FI-LN-1": 0.7676285174075012
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.00296977 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 0.00296977,
+     "level_ratio": 0.9,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-90-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.7515,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.6627450980392157,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "773dd2c616cf187fe7b2b2f2d1a7572f088ab4bb3fc062bcec749ee7cd737182",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 76,
+   "type": "issue"
+  },
+  {
+   "hash": "9df22974553472db4ed13a4e8fabceaaf1cee36cda4041905c2ce79acf6335f1",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.5588235294117647,
+     "FI-LN-1": 0.577429851885206
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.0026398 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 0.0026398,
+     "level_ratio": 0.8,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-80-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.5681,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.4196078431372549,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "a31d9ce1657618617d38a4e2b8c231a682252c40e96c013459b03cd253e3f293",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 77,
+   "type": "issue"
+  },
+  {
+   "hash": "538c36b14e4b0d515e18512692d6d1cbceafab5204aa9f07d65bb822a8716d7c",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.4215686274509804,
+     "FI-LN-1": 0.3932193740677843
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or below 0.00230982 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 0.00230982,
+     "level_ratio": 0.7,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-below-70-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.4074,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.34509803921568627,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "9df22974553472db4ed13a4e8fabceaaf1cee36cda4041905c2ce79acf6335f1",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 78,
+   "type": "issue"
+  },
+  {
+   "hash": "5ed8969d92244f22b305d5721c8a3c23df8cdf56ae131c5a1578edafc2ca3c4b",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.7647058823529411,
+     "FI-LN-1": 0.7847373896917682
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or above 0.00362972 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 0.00362972,
+     "level_ratio": 1.1,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-above-110-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.7747,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.8392156862745098,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "538c36b14e4b0d515e18512692d6d1cbceafab5204aa9f07d65bb822a8716d7c",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 79,
+   "type": "issue"
+  },
+  {
+   "hash": "559bb5fd728c95e6162adb782c7f442eb2d5a8f5c4a76376b692c83d7da6b87e",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_analog": null,
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "components": {
+     "FI-FHS-1": 0.6019607843137255,
+     "FI-LN-1": 0.6408909457622933
+    },
+    "confidence_grade": "A",
+    "event": {
+     "definition": "PENGU daily close at or above 0.00395969 USD on any UTC day from 2026-12-21 through 2027-03-20",
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 0.00395969,
+     "level_ratio": 1.2,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-above-120-90d",
+    "forecast_type": "binary_event",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability": 0.6214,
+    "probability_kind": "model_ensemble_uncalibrated",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "reference_probability": 0.7450980392156863,
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "5ed8969d92244f22b305d5721c8a3c23df8cdf56ae131c5a1578edafc2ca3c4b",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 80,
+   "type": "issue"
+  },
+  {
+   "hash": "1bc1a1943625a7d90e36130b7ffa57217d52c1bd94040c45d56b561ffb6f037a",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "forecast_id": "FI-2026W52-PENGU-range-30d",
+    "forecast_type": "price_range",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_range": {
+     "horizon_days": 30,
+     "horizon_end": "2027-01-19",
+     "quantiles": {
+      "0.01": 0.00171845,
+      "0.05": 0.00200284,
+      "0.25": 0.00274674,
+      "0.5": 0.00329975,
+      "0.75": 0.00396409,
+      "0.95": 0.00543644
+     }
+    },
+    "price_source": "coingecko:market_chart",
+    "probability_kind": "model quantiles (uncalibrated)",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "559bb5fd728c95e6162adb782c7f442eb2d5a8f5c4a76376b692c83d7da6b87e",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 81,
+   "type": "issue"
+  },
+  {
+   "hash": "7518f8d3e5d7be010ec4245def144c28f72ccf15765f956c573029e0613f8cf0",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "forecast_id": "FI-2026W52-PENGU-range-90d",
+    "forecast_type": "price_range",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "invalidation": [
+     "Realized volatility doubles inside the window: every price range is too narrow and touch probabilities too low.",
+     "A liquidity cascade (liquidations, ETF outflows and depth loss together) compresses weeks of movement into days.",
+     "A policy or geopolitical shock outside the evidence packet changes the regime.",
+     "The Coin Metrics reference series is revised or interrupted, delaying resolution.",
+     "If the Coin Metrics reference series is revised, resolution waits and records the revision. No forecast is deleted or rewritten."
+    ],
+    "issued_at": "2026-12-21T22:34:18Z",
+    "model_version": "fi-1.0.0",
+    "price_range": {
+     "horizon_days": 90,
+     "horizon_end": "2027-03-20",
+     "quantiles": {
+      "0.01": 0.00129285,
+      "0.05": 0.00172675,
+      "0.25": 0.00250998,
+      "0.5": 0.00329975,
+      "0.75": 0.00433802,
+      "0.95": 0.00630568
+     }
+    },
+    "price_source": "coingecko:market_chart",
+    "probability_kind": "model quantiles (uncalibrated)",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ]
+   },
+   "prev_hash": "1bc1a1943625a7d90e36130b7ffa57217d52c1bd94040c45d56b561ffb6f037a",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 82,
+   "type": "issue"
+  },
+  {
+   "hash": "30c14656a1b757fee62af866fbaf8416fab572826d0f30c49c129b38eb74e54a",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "event": {
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_below",
+     "level": 0.0026398,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-timing-below-80",
+    "forecast_type": "timing",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "issued_at": "2026-12-21T22:34:18Z",
+    "linked_binary": "FI-2026W52-PENGU-below-80-90d",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability_kind": "timing conditional on occurrence",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ],
+    "timing": {
+     "conditional_on_occurrence": true,
+     "median_days": 29.4,
+     "window_days": [
+      13.0,
+      61.0
+     ]
+    }
+   },
+   "prev_hash": "7518f8d3e5d7be010ec4245def144c28f72ccf15765f956c573029e0613f8cf0",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 83,
+   "type": "issue"
+  },
+  {
+   "hash": "0ba39cdcaf434249bd8ad28b3469608b48091a26b790e993f053e275caad66a6",
+   "payload": {
+    "asset": "PENGU",
+    "assumptions": [
+     "Price paths are modelled without drift, so the models carry no directional view.",
+     "Volatility over the window resembles the blended 30/90/365-day realized volatility (FI-LN-1).",
+     "Past volatility-scaled windows since 2011 are representative of the next window (FI-FHS-1).",
+     "Events are defined on daily UTC closes; intraday extremes do not count."
+    ],
+    "batch_id": "FI-2026W52-PENGU",
+    "challenger_review": {
+     "dispositions": [
+      {
+       "action": "Contrary evidence is printed in the executive assessment.",
+       "decision": "accepted",
+       "finding_id": "CH-01"
+      },
+      {
+       "action": "The strongest contrary observations were added to the cited evidence.",
+       "decision": "accepted",
+       "finding_id": "CH-02"
+      },
+      {
+       "action": "Cycle analogs are shown as descriptive markers only, never as a clock or a floor.",
+       "decision": "accepted",
+       "finding_id": "CH-03"
+      },
+      {
+       "action": "Model assumptions are printed beside the probabilities.",
+       "decision": "accepted",
+       "finding_id": "CH-04"
+      },
+      {
+       "action": "Added to the invalidation conditions.",
+       "decision": "accepted",
+       "finding_id": "CH-05"
+      },
+      {
+       "action": "Shown beside the base scenario.",
+       "decision": "recorded",
+       "finding_id": "CH-06"
+      }
+     ],
+     "review_id": "CR-2026-12-21-BTC",
+     "verdict": "Material challenges recorded"
+    },
+    "confidence_grade": "A",
+    "event": {
+     "horizon_days": 90,
+     "kind": "daily_close_at_or_above",
+     "level": 0.00395969,
+     "price_source": "coingecko:market_chart",
+     "window_end": "2027-03-20",
+     "window_start": "2026-12-21"
+    },
+    "forecast_id": "FI-2026W52-PENGU-timing-above-120",
+    "forecast_type": "timing",
+    "input_hash": "a418eb93c2ebfe66fdef076a6f7c12d37cda647e0b6787460b6dd0b17d7483ab",
+    "issued_at": "2026-12-21T22:34:18Z",
+    "linked_binary": "FI-2026W52-PENGU-above-120-90d",
+    "model_version": "fi-1.0.0",
+    "price_source": "coingecko:market_chart",
+    "probability_kind": "timing conditional on occurrence",
+    "reference": {
+     "as_of": "2026-12-20",
+     "evidence_id": "coingecko:pengu_daily",
+     "price": 0.003299745631994377,
+     "source": "coingecko:market_chart"
+    },
+    "regime_at_issue": {
+     "btc": "Capitulation",
+     "credit": "Capitulation",
+     "equities": "Valuation deterioration"
+    },
+    "regime_label": "Capitulation",
+    "supporting_evidence": [
+     "coinmetrics:btc_close",
+     "emily:vulnerability",
+     "emily:active",
+     "emily:oi",
+     "emily:liquidations",
+     "emily:sentiment",
+     "coinmetrics:mvrv"
+    ],
+    "timing": {
+     "conditional_on_occurrence": true,
+     "median_days": 24.4,
+     "window_days": [
+      9.9,
+      58.5
+     ]
+    }
+   },
+   "prev_hash": "30c14656a1b757fee62af866fbaf8416fab572826d0f30c49c129b38eb74e54a",
+   "recorded_at": "2026-12-21T22:34:18Z",
+   "seq": 84,
    "type": "issue"
   }
  ]
