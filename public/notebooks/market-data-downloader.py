@@ -40,7 +40,8 @@ EXTRA_MEMES = ["MYRO", "SLERF", "NEIROETH", "NEIRO", "RATS", "CAT", "CHEEMS", "M
 # Some contracts are priced per 1,000 or 1,000,000 coins. Prices are kept as published;
 # the manifest gives the multiplier.
 SPOT_NAME = {"CAT": "1000CAT", "CHEEMS": "1000CHEEMS", "BABYDOGE": "1MBABYDOGE"}
-FUT_NAME = {**SPOT_NAME, **{c: "1000" + c for c in ("SHIB", "PEPE", "BONK", "FLOKI", "RATS", "MOG", "WHY")}}
+FUT_NAME = {**SPOT_NAME, **{c: "1000" + c for c in ("SHIB", "PEPE", "BONK", "FLOKI", "RATS", "WHY")},
+            "MOG": "1000000MOG"}
 
 MARKETS = {"spot": "spot", "futures": "futures/um"}
 STEP = {"1m": 60, "1h": 3600, "1d": 86400}
@@ -192,7 +193,7 @@ def failed_files(prefix):
 
 
 def multiplier(sym):
-    return 1_000_000 if sym.startswith("1M") else 1000 if sym.startswith("1000") else 1
+    return 1_000_000 if sym.startswith(("1M", "1000000")) else 1000 if sym.startswith("1000") else 1
 
 
 def write_table(df, folder, name, **info):
