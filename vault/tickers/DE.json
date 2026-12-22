@@ -1,8 +1,14 @@
 {
   "ticker": "DE",
-  "updated_at": "2026-12-22T03:29:52Z",
+  "updated_at": "2026-12-22T17:25:03Z",
   "price": null,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-22",
+      "accession": "0001687890-26-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/315189/000168789026000010/xslF345X06/form4-12222026_051259.xml"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-12-21",
@@ -26,12 +32,6 @@
       "filing_date": "2026-12-16",
       "accession": "0001772874-26-000010",
       "url": "https://www.sec.gov/Archives/edgar/data/315189/000177287426000010/xslF345X06/form4-12162026_101252.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0002133005-26-000010",
-      "url": "https://www.sec.gov/Archives/edgar/data/315189/000213300526000010/xslF345X06/form4-12162026_101256.xml"
     }
   ],
   "error": "quote missing"
