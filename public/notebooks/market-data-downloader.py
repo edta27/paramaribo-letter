@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-VERSION = "2.0"
+VERSION = "2.1"
 BASE = os.environ.get("BASE_URL", "https://data.binance.vision/data")
 END = date.fromisoformat(os.environ["END"]) if "END" in os.environ else \
     datetime.now(timezone.utc).date() - timedelta(days=1)
@@ -281,21 +281,29 @@ def candles(market, sym, tf, first, group):
             "move_pct": (move[hit] * 100).round(3), "range_pct": (spread[hit] * 100).round(3),
             "follows_gap": (delta > step)[hit]}))
 
-    ended = df.t.iloc[-1].date() < END - timedelta(days=7)
+    # After a delisting the archive can keep repeating the last price with no trades.
+    # Those rows are kept but counted, so a stopped coin isn't mistaken for a calm one.
+    traded = np.flatnonzero(df.volume.to_numpy() > 0)
+    last_trade = traded[-1] if len(traded) else 0
+    frozen = len(df) - 1 - last_trade
+    if frozen * STEP[tf] < 86400:
+        frozen = 0
+    ended = bool(frozen) or df.t.iloc[-1].date() < END - timedelta(days=7)
     status = "INCOMPLETE" if broken else \
-        "REVIEW" if (n_missing or conflicts or unreadable or misaligned or impossible.any()) else "OK"
+        "REVIEW" if (n_missing or conflicts or unreadable or misaligned or frozen or impossible.any()) else "OK"
     summary.append({"dataset": name, "status": status, "rows": len(df), "first_utc": f"{df.t.iloc[0]:%Y-%m-%d %H:%M}",
                     "last_utc": f"{df.t.iloc[-1]:%Y-%m-%d %H:%M}", "missing_candles": n_missing, "gaps": len(gaps),
                     "exact_duplicates_dropped": copies, "conflicting_duplicates": conflicts,
                     "unreadable_rows": unreadable, "misaligned_times": misaligned,
                     "impossible_values": int(impossible.sum()), "large_moves": int(big_move.sum()),
                     "large_ranges": int(big_range.sum()), "zero_volume_candles": int((df.volume == 0).sum()),
+                    "frozen_after_last_trade": frozen,
                     "failed_files": broken, "spot_futures_gaps": 0})
     if group == "meme":
         peak = df.high.idxmax()
         after = df.low[peak:].min()
         outcomes.append({"dataset": name, "first_utc": f"{df.t.iloc[0]:%Y-%m-%d}", "last_utc": f"{df.t.iloc[-1]:%Y-%m-%d}",
-                         "data_stops_early": ended, "peak_utc": f"{df.t[peak]:%Y-%m-%d}", "peak_high": df.high[peak],
+                         "last_trade_utc": f"{df.t[last_trade]:%Y-%m-%d}", "stopped_trading": ended, "peak_utc": f"{df.t[peak]:%Y-%m-%d}", "peak_high": df.high[peak],
                          "last_close": df.close.iloc[-1],
                          "drop_peak_to_low_pct": round((after / df.high[peak] - 1) * 100, 1),
                          "drop_peak_to_last_pct": round((df.close.iloc[-1] / df.high[peak] - 1) * 100, 1),
@@ -411,18 +419,20 @@ def write_reports():
              "", "## Datasets needing attention", ""]
     todo = s[s.status != "OK"]
     lines += [f"- {r.dataset}: {r.status}; missing {0 if pd.isna(r.missing_candles) else int(r.missing_candles)}, "
-              f"failed files {int(r.failed_files)}" for r in todo.itertuples()] or ["None."]
+              f"failed files {int(r.failed_files)}, "
+              f"frozen after last trade {0 if pd.isna(r.frozen_after_last_trade) else int(r.frozen_after_last_trade)}" for r in todo.itertuples()] or ["None."]
     lines += ["", "## Meme-coin outcomes", ""]
     if len(o):
         lines += [f"- {len(o)} datasets; {int(o.fell_90pct_or_more.sum())} fell 90% or more from peak",
-                  "- Data stops early (delisted, renamed or moved): " +
-                  (", ".join(f"{r.dataset} ({r.last_utc})" for r in o[o.data_stops_early].itertuples()) or "none")]
+                  "- Stopped trading (delisted, renamed or moved): " +
+                  (", ".join(f"{r.dataset} ({r.last_trade_utc})" for r in o[o.stopped_trading].itertuples()) or "none")]
     lines += ["", "## Known limits", "",
               "- Binance only. Coins that failed before Binance listed them are not here, so survivorship bias is reduced, not removed.",
               "- A coin's history starts at its Binance listing, not its launch.",
               "- Binance's BTC history starts in August 2017.",
               "- The coin list was picked by hand.",
               "- Volume is Binance's own, not the whole market's.",
+              "- Some delisted contracts keep repeating their last price with no volume. Drop candles after last_trade_utc in meme_coin_outcomes.csv before measuring risk.",
               "- Liquidation history is not included.",
               "- Large moves can be real. Check flagged_candles.csv, and compare spot with futures, before excluding anything.",
               "", "## Unavailable", ""]
