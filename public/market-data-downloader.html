@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free crypto market data downloader · The Paramaribo Letter</title>
+  <meta name="description" content="Download BTC, PENGU and meme-coin price history from Binance’s public archive, with gap checks, checksums and a data-quality report. Runs free in Google Colab." />
+  <link rel="canonical" href="https://www.paramariboletter.com/market-data-downloader" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Paramaribo Letter" />
+  <meta property="og:title" content="Free crypto market data downloader · The Paramaribo Letter" />
+  <meta property="og:description" content="Download BTC, PENGU and meme-coin price history from Binance’s public archive, with gap checks, checksums and a data-quality report. Runs free in Google Colab." />
+  <meta property="og:url" content="https://www.paramariboletter.com/market-data-downloader" />
+  <meta property="og:image" content="https://www.paramariboletter.com/images/masthead.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("paramaribo-theme");
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/clarity.js"></script>
+  <style>
+    .data-tool { max-width: 860px; line-height: 1.58; font-size: 16px; }
+    .data-tool .chart-jump-nav { flex-wrap: wrap; max-width: 100%; }
+    .data-tool h2 { font: 600 clamp(23px, 4vw, 31px)/1.2 var(--serif); letter-spacing: -.025em; margin: 36px 0 12px; }
+    .data-tool .study p, .data-tool li { color: var(--text-2); max-width: 74ch; }
+    .data-tool li { margin-bottom: 10px; }
+    .data-tool ol, .data-tool ul { padding-inline-start: 22px; }
+    .data-tool strong { color: var(--text); }
+    .data-tool .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .data-tool .scroll { overflow-x: auto; border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--base); }
+    .data-tool table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    .data-tool :is(td, th) { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--stroke); }
+    .data-tool th { font-size: 13px; background: var(--raised); }
+    .data-tool tbody tr:last-child td { border: none; }
+    .data-tool .study a { color: var(--accent); text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="emily-page-shell" data-nav="charts">
+  <div class="portal-stage wrap">
+    <main class="emily-page data-tool">
+      <nav class="chart-jump-nav emily-jump-nav" aria-label="Related research">
+        <a href="/charts">← Market dashboard</a>
+        <a href="/btc-pengu-forecast-audit">BTC and PENGU audit</a>
+      </nav>
+      <article>
+        <header class="emily-hero">
+          <div class="thesis-eyebrow">Free tool</div>
+          <h1>Download the market data yourself</h1>
+          <p class="lede">Get price history for BTC, PENGU and 42 meme coins, including some that were delisted. It runs free in your browser with a Google account. You don’t need to write code or have a Binance account.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://colab.research.google.com/github/edta27/paramaribo-letter/blob/main/public/notebooks/market-data-downloader.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+            <a class="btn" href="/notebooks/market-data-downloader.py" download>Get the Python script</a>
+          </div>
+        </header>
+        <div class="study">
+          <h2>How to use it</h2>
+          <ol>
+            <li>Open the notebook and sign in to Google. If Colab warns that it came from GitHub, you can read the code first, then choose <strong>Run anyway</strong>.</li>
+            <li>Press play on <strong>Step 1</strong>. Keep the tab open until it says <strong>FINISHED</strong>.</li>
+            <li>Press play on <strong>Step 2</strong> to save <strong>market_data.zip</strong> to your device.</li>
+          </ol>
+          <p>If Step 1 stops, press play again and it picks up where it left off. If Colab disconnects completely, it starts over.</p>
+          <h2>What’s in the zip</h2>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Data</th><th>Coverage requested</th></tr></thead><tbody>
+            <tr><td>BTC daily candles</td><td>From August 2017, when Binance’s history starts</td></tr>
+            <tr><td>BTC and PENGU, 1-minute and 1-hour candles</td><td>From December 2024, when PENGU launched</td></tr>
+            <tr><td>42 meme coins, 1-hour candles</td><td>Each coin’s Binance history from July 2019 on</td></tr>
+            <tr><td>BTC and PENGU funding rates</td><td>From December 2024, in full months</td></tr>
+            <tr><td>BTC and PENGU open interest and order-book depth</td><td>Last 90 days</td></tr>
+          </tbody></table></div>
+          <p>Candles cover spot and futures where Binance has both. They include volume, taker-buy volume and trade counts. All times are UTC.</p>
+          <h2>How the data is checked</h2>
+          <ul>
+            <li><strong>Nothing is filled in.</strong> Missing candles stay missing and are listed in the report.</li>
+            <li><strong>Extreme prices stay in.</strong> Large moves and impossible values are flagged for you to review.</li>
+            <li><strong>Files are verified.</strong> Each download is compared with Binance’s checksum where one is published.</li>
+            <li><strong>Every source is listed.</strong> The zip has a data-quality report, a manifest and the address of each source file.</li>
+          </ul>
+          <h2>What it can’t tell you</h2>
+          <ul>
+            <li>It covers Binance only. Coins that failed before Binance listed them are missing, so the set still leans toward survivors.</li>
+            <li>The meme coins were picked by hand.</li>
+            <li>Liquidation history is not included.</li>
+          </ul>
+          <p>Files come straight from <a href="https://data.binance.vision/" rel="noopener">Binance’s public data archive</a>. This site doesn’t host the data and isn’t affiliated with Binance. Access may be restricted in some places, and Binance’s own terms apply.</p>
+        </div>
+      </article>
+      <p class="disclaimer">For educational purposes only. Not financial advice.</p>
+    </main>
+    <footer class="site">
+      <div>© The Paramaribo Letter</div>
+      <div><a href="/">Research</a> · <a href="/charts">Charts</a> · <a href="/emily">Emily</a></div>
+    </footer>
+  </div>
+  <script src="/shell.js"></script>
+</body>
+</html>

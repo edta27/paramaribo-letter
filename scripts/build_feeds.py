@@ -37,6 +37,7 @@ def write_sitemap(issues: list[dict]) -> None:
     add(f"{SITE}/", issues[0]["date"] if issues else None, "1.0")
     add(f"{SITE}/agents", None, "0.8")
     add(f"{SITE}/charts", None, "0.75")
+    add(f"{SITE}/market-data-downloader", None, "0.7")
     add(f"{SITE}/cases", None, "0.8")
     add(f"{SITE}/emily", "2026-10-05", "0.85")
     add(f"{SITE}/desk", None, "0.6")
