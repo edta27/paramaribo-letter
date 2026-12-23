@@ -1,8 +1,14 @@
 {
   "ticker": "WYFI",
-  "updated_at": "2026-12-23T17:13:06Z",
+  "updated_at": "2026-12-23T22:46:29Z",
   "price": null,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-23",
+      "accession": "0001213900-26-132512",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/ea0316414-8k_whitefiber.htm"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-12-22",
@@ -26,12 +32,6 @@
       "filing_date": "2026-11-10",
       "accession": "0001213900-26-118218",
       "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026118218/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "10-Q",
-      "filing_date": "2026-11-10",
-      "accession": "0001213900-26-117728",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm"
     }
   ],
   "error": "quote missing"
