@@ -1,37 +1,37 @@
 {
   "ticker": "AVGO",
-  "updated_at": "2026-12-23T22:46:28Z",
+  "updated_at": "2026-12-24T17:04:49Z",
   "price": null,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000104",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000102",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0001608425-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000100",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-17",
       "accession": "0001730168-26-000098",
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-17",
-      "accession": "0001730168-26-000096",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000096/xslF345X06/wk-form4_1797549192.xml"
-    },
-    {
-      "form": "10-K",
-      "filing_date": "2026-12-16",
-      "accession": "0001730168-26-000094",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001104659-26-137886",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137886/xslF345X06/tm2632044-2_4seq1.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001104659-26-137882",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml"
     }
   ],
   "error": "quote missing"

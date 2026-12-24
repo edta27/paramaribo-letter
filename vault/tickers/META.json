@@ -1,8 +1,14 @@
 {
   "ticker": "META",
-  "updated_at": "2026-12-23T22:46:32Z",
+  "updated_at": "2026-12-24T17:04:55Z",
   "price": null,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0000950103-26-019780",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/xslF345X06/ownership.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-16",
@@ -26,12 +32,6 @@
       "filing_date": "2026-12-02",
       "accession": "0000950103-26-018755",
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-11-25",
-      "accession": "0000950103-26-018246",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018246/xslF345X06/ownership.xml"
     }
   ],
   "error": "quote missing"
