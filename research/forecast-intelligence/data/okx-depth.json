@@ -1,30 +1,30 @@
 {
  "BTC": {
-  "as_of": "2026-12-24T00:56:16Z",
-  "ask_depth_2pct_usd": 7006028.690400205,
+  "as_of": "2026-12-24T20:37:12Z",
+  "ask_depth_2pct_usd": 7179920.959742471,
   "band_pct": 2.0,
-  "bid_depth_2pct_usd": 7192860.037049147,
+  "bid_depth_2pct_usd": 7332830.819350458,
   "book_levels": [
    5000,
    5000
   ],
   "instrument": "BTC-USDT",
   "measured_band_pct": 2.0,
-  "mid": 46957.350000000006,
+  "mid": 48353.149999999994,
   "note": "Depth inside \u00b12% of mid."
  },
  "PENGU": {
-  "as_of": "2026-12-24T00:56:17Z",
-  "ask_depth_2pct_usd": 99103.221097,
+  "as_of": "2026-12-24T20:37:13Z",
+  "ask_depth_2pct_usd": 90443.571664,
   "band_pct": 2.0,
-  "bid_depth_2pct_usd": 81218.345377,
+  "bid_depth_2pct_usd": 83348.318935,
   "book_levels": [
-   235,
-   2786
+   241,
+   2773
   ],
   "instrument": "PENGU-USDT",
   "measured_band_pct": 2.0,
-  "mid": 0.003241,
+  "mid": 0.00332,
   "note": "Depth inside \u00b12% of mid."
  }
 }
