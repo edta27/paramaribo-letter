@@ -1,0 +1,34 @@
+name: One connection check
+
+# Read-only check of the One (withone.ai) connection. It does not touch the site,
+# Emily's snapshot or the repo. Logs are public, so only app names and pass/fail print.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/one-connection"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the client
+        run: python3 -m unittest discover -s scripts/tests
+
+      - name: Check the connection
+        env:
+          ONE_SECRET: ${{ secrets.ONE_SECRET }}
+          ONE_CONNECTION_KEY: ${{ secrets.ONE_CONNECTION_KEY }}
+          ONE_ACTION_ID: ${{ secrets.ONE_ACTION_ID }}
+          ONE_TEST_PATH: ${{ secrets.ONE_TEST_PATH }}
+        run: python3 scripts/one_client.py
