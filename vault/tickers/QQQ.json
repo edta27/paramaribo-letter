@@ -1,7 +1,7 @@
 {
   "ticker": "QQQ",
-  "updated_at": "2026-12-24T22:47:28Z",
-  "price": 680.84,
+  "updated_at": "2026-12-25T17:11:48Z",
+  "price": null,
   "filings": [
     {
       "form": "8-K",
@@ -16,12 +16,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1067839/000110465914007543/a14-5267_28k.htm"
     }
   ],
-  "error": null,
-  "prev_close": 667.39,
-  "change": 13.45,
-  "change_pct": 2.015,
-  "currency": "USD",
-  "exchange": "NGM",
-  "volume": 18437086,
-  "quote_source": "yahoo-v8"
+  "error": "quote missing"
 }
