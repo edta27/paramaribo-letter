@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">The $50,000 wick printed. The close did not.</title>
+<desc id="desc">Daily Coinbase BTC-USD candles from 17 December through 24 December 2026. Every close is under $50,000. No completed high trades $50,000. 25 December is not plotted.</desc>
+<rect width="1200" height="740" fill="#0e1721"/>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:28px;font-weight:700;fill:#e6edf3}.sub{font-size:15px;fill:#9eb0c1}.axis{font-size:13px;fill:#9eb0c1}.note{font-size:12px;fill:#9eb0c1}.label{font-size:13px;font-weight:600;fill:#e6edf3}</style>
+<text x="56" y="48" class="title">The $50,000 wick printed. The close did not.</text>
+<text x="56" y="76" class="sub">Coinbase daily UTC candles · 17–24 Dec 2026 · 25 Dec is partial and is not plotted</text>
+<rect x="94.0" y="108.0" width="980.0" height="510.0" rx="8" fill="#122131" stroke="#2a3b4d"/>
+<line x1="94.0" y1="575.5" x2="1074.0" y2="575.5" stroke="#2a3b4d"/>
+<text x="82.0" y="579.5" class="axis" text-anchor="end">$40k</text>
+<line x1="94.0" y1="469.2" x2="1074.0" y2="469.2" stroke="#2a3b4d"/>
+<text x="82.0" y="473.2" class="axis" text-anchor="end">$45k</text>
+<line x1="94.0" y1="363.0" x2="1074.0" y2="363.0" stroke="#2a3b4d"/>
+<text x="82.0" y="367.0" class="axis" text-anchor="end">$50k</text>
+<line x1="94.0" y1="193.0" x2="1074.0" y2="193.0" stroke="#2a3b4d"/>
+<text x="82.0" y="197.0" class="axis" text-anchor="end">$58k</text>
+<line x1="94.0" y1="199.0" x2="1074.0" y2="199.0" stroke="#ef8d8d" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="203.0" class="label" fill="#ef8d8d">1 Jul low</text>
+<line x1="94.0" y1="363.0" x2="1074.0" y2="363.0" stroke="#7ac7d4" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="367.0" class="label" fill="#7ac7d4">$50,000</text>
+<line x1="94.0" y1="558.3" x2="1074.0" y2="558.3" stroke="#e8d36c" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="562.3" class="label" fill="#e8d36c">5 Dec low</text>
+<line x1="144.0" y1="438.6" x2="144.0" y2="494.5" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="126.0" y="474.1" width="36" height="16.8" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="144.0" y="646.0" class="axis" text-anchor="middle">12-17</text>
+<line x1="261.1" y1="444.2" x2="261.1" y2="495.3" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="243.1" y="454.4" width="36" height="19.7" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="261.1" y="646.0" class="axis" text-anchor="middle">12-18</text>
+<line x1="378.3" y1="417.5" x2="378.3" y2="455.1" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="360.3" y="425.8" width="36" height="28.7" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="378.3" y="646.0" class="axis" text-anchor="middle">12-19</text>
+<line x1="495.4" y1="418.6" x2="495.4" y2="455.0" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="477.4" y="425.8" width="36" height="13.7" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="495.4" y="646.0" class="axis" text-anchor="middle">12-20</text>
+<line x1="612.6" y1="438.7" x2="612.6" y2="481.5" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="594.6" y="439.4" width="36" height="29.9" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="612.6" y="646.0" class="axis" text-anchor="middle">12-21</text>
+<text x="612.6" y="457.3" class="label" text-anchor="middle">45.0k</text>
+<line x1="729.7" y1="373.6" x2="729.7" y2="478.0" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="711.7" y="406.0" width="36" height="63.3" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="729.7" y="646.0" class="axis" text-anchor="middle">12-22</text>
+<line x1="846.9" y1="403.7" x2="846.9" y2="446.4" stroke="#ef8d8d" stroke-width="1.6"/>
+<rect x="828.9" y="406.1" width="36" height="20.6" fill="#ef8d8d" opacity="0.92" stroke="#ef8d8d"/>
+<text x="846.9" y="646.0" class="axis" text-anchor="middle">12-23</text>
+<line x1="964.0" y1="364.6" x2="964.0" y2="429.9" stroke="#79d3a3" stroke-width="1.6"/>
+<rect x="946.0" y="380.4" width="36" height="46.3" fill="#79d3a3" opacity="0.92" stroke="#79d3a3"/>
+<text x="964.0" y="646.0" class="axis" text-anchor="middle">12-24</text>
+<text x="964.0" y="368.4" class="label" text-anchor="middle">49.2k</text>
+<text x="104.0" y="693" class="note">21 Dec close $44,996. 24 Dec close $49,181. The 24 Dec high is $49,926. The 5 Dec low is drawn and is not a door. 25 Dec is not plotted.</text>
+<text x="1074.0" y="718" class="note" text-anchor="end">Source: Coinbase Exchange · retrieved 25 Dec 2026 · 8:05 a.m. CT / 14:05 UTC</text>
+</svg>
