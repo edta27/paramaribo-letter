@@ -1,5 +1,27 @@
 [
   {
+    "id": "2026-12-25-the-fifty-thousand-wick-printed",
+    "date": "2026-12-25",
+    "kicker": "Chart Desk \u00b7 Issue 40",
+    "title": "The $50,000 wick printed. The close did not.",
+    "dek": "Seven closes after 17 December stayed under $50,000. 24 December closed at $49,181. 25 December traded $50,681 and has not closed. High-yield OAS printed 3.55% on 23 December.",
+    "asOf": "2026-12-25T14:05:28Z",
+    "cadence": "follow-up",
+    "thesis": "The $50,000 wick printed. The close did not.",
+    "stakes": "BTC ~$49.7k. Seven closes under $50,000. 24 Dec close $49,181. HY OAS 3.55% on 23 Dec. 25 Dec is not a close. WAIT.",
+    "levels": [
+      "$57.7k",
+      "$50.0k",
+      "$49.2k close"
+    ],
+    "letterId": "2026-12-25-the-fifty-thousand-wick-printed",
+    "letterUrl": "/issue?id=2026-12-25-the-fifty-thousand-wick-printed",
+    "letterLabel": "Vol. 1 \u00b7 Issue 40",
+    "subscribeHook": "A UTC close back above $50,000 would reopen the round number. A wick is not that close. A close under the 5 December low would be a different sentence. That low is not a door. Charts stay free here; the call moves by email.",
+    "sourceNote": "Issue 40 charts use Coinbase Exchange UTC candles for 17\u201324 December 2026, the 17 December and 24 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and FRED BAMLH0A0HYM2 for 16\u201318 December and 21\u201323 December. 19 and 20 December are absent from the spread file. 24 December is not in that file. 25 December is a partial UTC day and is not plotted. Educational scenario research; no leverage.",
+    "packUrl": "/charts/packs/2026-12-25-the-fifty-thousand-wick-printed.json"
+  },
+  {
     "id": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
     "date": "2026-12-18",
     "kicker": "Chart Desk \u00b7 Issue 39",
