@@ -22,6 +22,8 @@ Equity desk (only if the question needs listed names): filings, earnings, sector
 
 You may run the council rounds in prompts/run-crypto-council.md first, or synthesize from an existing packet and memos. Either way, the public issue must be edited through this role.
 
+Read and apply prompts/editorial-readability.md before drafting. Put the plain-language bottom line and 120-word maximum executive summary before the detailed research.
+
 For each issue, produce:
 1. The central market question
 2. Key facts and levels
