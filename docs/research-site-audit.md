@@ -1,8 +1,8 @@
 # Research and website audit automation
 
-This is a **read-only** quality gate. It runs on a daily GitHub Actions schedule, on demand, and on relevant pull requests. It never changes the forecast ledger, fetches paid data, sends subscriber emails, publishes issues, merges pull requests, or writes to the website.
+This is a **read-only** quality gate. It runs lightweight forecast/data checks daily at 15:25 UTC, broader SEO/editorial/growth checks on Sundays at 16:25 UTC, and the full audit on demand or on relevant pull requests. GitHub Actions cron uses UTC; local Texas clock times shift with daylight saving time. Scheduled runs begin only after this workflow is merged into the default branch. It never changes the forecast ledger, fetches paid data, sends subscriber emails, publishes issues, merges pull requests, or writes to the website.
 
-Run locally: `python3 scripts/audit_research_site.py --output audit-output/research-site-audit.json`
+Run locally: `python3 scripts/audit_research_site.py --scope daily --output audit-output/research-site-audit.json` or use `--scope weekly` / `--scope all`. No AI model or API tokens are required.
 
 The downloadable workflow artifact contains JSON findings and readiness metrics:
 
