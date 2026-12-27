@@ -42,7 +42,9 @@ class ScoringTests(unittest.TestCase):
             ("A", "2026-01-01", "2026-03-31"), ("B", "2026-01-08", "2026-04-07"),
             ("C", "2026-04-01", "2026-06-30"), ("D", "2026-04-01", "2026-06-30")]]
         self.assertEqual(scoring.nonoverlapping_batches(rows), 2)
-        self.assertEqual(scoring.nonoverlapping_batches(rows + [{"batch_id": "A"}]), 2)
+        # Incomplete metadata invalidates the entire batch conservatively.
+        self.assertEqual(scoring.nonoverlapping_batches(rows + [{"batch_id": "A"}]), 1)
+        self.assertEqual(scoring.nonoverlapping_batches(rows + [{"batch_id": "E"}]), 2)
 
     def test_interval_and_range_errors(self):
         self.assertAlmostEqual(scoring.interval_score(90, 110, 100, 0.1), math.log(110) - math.log(90))
