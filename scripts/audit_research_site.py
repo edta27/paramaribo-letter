@@ -176,8 +176,18 @@ def audit():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--scope", choices=("daily", "weekly", "all"), default="all")
     args = parser.parse_args()
     report = audit()
+    if args.scope != "all":
+        selected = {"daily": {"forecast", "data", "machine-readable"},
+                    "weekly": {"seo", "editorial", "growth"}}[args.scope]
+        report["findings"] = [f for f in report["findings"] if f["area"] in selected]
+        report["summary"] = {
+            "errors": sum(f["level"] == "error" for f in report["findings"]),
+            "warnings": sum(f["level"] == "warning" for f in report["findings"]),
+        }
+    report["scope"] = args.scope
     encoded = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     print(encoded)
     if args.output:
