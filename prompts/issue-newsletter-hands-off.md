@@ -36,6 +36,7 @@ Read, in order:
 - the latest 3–4 public/issues/*.json + *.body.html
 - research/forecast-ledger.csv (last IR- row)
 - prompts/run-paramaribo-letter.md
+- prompts/editorial-readability.md (binding reader-first summary and source consistency checklist)
 - prompts/README.md (lenses; do not invent a new agent roster)
 - .codex/agents/ (especially research-director.toml, risk-red-team.toml)
 - in the website checkout (see step 5): scripts/publish_letter.py, which builds the prerendered issue pages, homepage feed, topic hubs, sitemap and feed. The copy in this repo only rebuilds the catalog.
@@ -133,6 +134,8 @@ Required:
 - public/charts/packs/{id}.json and prepend public/charts/catalog.json
 - Append one row to research/forecast-ledger.csv (new IR-YYYY-MM-DDX; do not edit old rows except to score expired ones if the brief asks)
 - Update public/index.html meta description, og:description, twitter:description, the thesis card, and subscribe hook to the new call. Make this edit in the website checkout's index.html (step 5), never by carrying this repo's index.html over: the website copy has generated feed and topics blocks this repo lacks. charts.js will overwrite the homepage thesis from charts/catalog.json[0] at runtime — still keep index.html consistent.
+
+Body must begin with the reader-first summary defined in prompts/editorial-readability.md, followed by the full evidence and scenarios.
 
 Body must include:
 - as-of timestamp + primary spot print + last COMPLETED UTC daily
