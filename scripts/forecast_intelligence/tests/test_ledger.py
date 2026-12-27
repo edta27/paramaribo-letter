@@ -90,6 +90,13 @@ class LedgerTests(unittest.TestCase):
         above = binary("B", level=110.0, kind="daily_close_at_or_above")
         self.assertEqual(ledger.resolve_binary(above, [(d, 111.0) for d in days])["outcome"], 1)
 
+    def test_missing_and_duplicate_closes(self):
+        f = binary('A', start='2026-12-12', end='2026-12-14')
+        a, b, c = [date(2026, 12, 12) + timedelta(days=i) for i in range(3)]
+        self.assertEqual(ledger.resolve_binary(f, [(a, 100), (a, 100), (c, 100)])['status'], 'data_gap')
+        self.assertEqual(ledger.resolve_binary(f, [(a, 100), (a, 80), (b, 100), (c, 100)])['status'], 'data_gap')
+        self.assertEqual(ledger.resolve_binary(f, [(c, 100), (a, 100), (b, 100)])['outcome'], 0)
+
     def test_resolve_range_and_timing(self):
         days = [date(2026, 12, 11) + timedelta(days=i) for i in range(100)]
         prices = [(d, 100.0 - (i if i < 20 else 20)) for i, d in enumerate(days)]
