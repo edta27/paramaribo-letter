@@ -1143,6 +1143,31 @@ pre.note {
 }
 .chart-explainer-copy p { margin: 0 0 12px; }
 .chart-explainer-copy a { color: var(--text-2); text-underline-offset: 3px; }
+.glassnode-reference-intro,
+.glassnode-reference-note { color: var(--mute); font-size: 13px; line-height: 1.6; }
+.glassnode-reference-intro { margin: 0 0 16px; }
+.glassnode-reference-note { margin: 12px 0 0; font-size: 12px; }
+.glassnode-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.glassnode-reference-grid li {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--raised);
+}
+.glassnode-reference-grid h3 { font-size: 16px; line-height: 1.45; margin: 0 0 8px; }
+.glassnode-reference-grid h3 a { color: var(--text); text-underline-offset: 3px; }
+.glassnode-reference-grid h3 a:hover,
+.glassnode-reference-grid h3 a:focus-visible { color: var(--accent); }
+.glassnode-reference-grid p { color: var(--mute); font-size: 13px; line-height: 1.6; margin: 0; }
+
 .chart-live-dot {
   display: inline-block;
   width: 7px;
