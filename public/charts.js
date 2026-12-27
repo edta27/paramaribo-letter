@@ -108,7 +108,10 @@
     if (spec && spec.xMode === "categories") {
       timeScale.timeVisible = false;
       timeScale.secondsVisible = false;
-      timeScale.tickMarkFormatter = (time) => axisLabel(Number(time) * 1000, "categories", spec);
+      timeScale.rightOffset = 0;
+      timeScale.fixLeftEdge = true;
+      timeScale.fixRightEdge = true;
+      timeScale.tickMarkFormatter = () => "";
     }
     const localization = { locale: "en-US" };
     if (spec && spec.xMode === "categories") {
@@ -154,17 +157,22 @@
       current.line = row[1];
       rows.set(Number(row[0]), current);
     });
+    const hasLine = line.length > 0;
     const body = Array.from(rows.entries())
       .sort((a, b) => a[0] - b[0])
-      .map(([ts, row]) => `<tr><td>${esc(axisLabel(ts, spec.xMode, spec))}</td><td>${esc(compact(row.line))}</td><td>${esc(compact(row.bar))}</td></tr>`)
+      .map(([ts, row]) => {
+        const lineCell = hasLine ? `<td>${esc(compact(row.line))}</td>` : "";
+        return `<tr><td>${esc(axisLabel(ts, spec.xMode, spec))}</td>${lineCell}<td>${esc(compact(row.bar))}</td></tr>`;
+      })
       .join("");
     const xHead = spec.xMode === "cycleDays" ? "Cycle day" : spec.xMode === "categories" ? "Asset" : "Date";
+    const lineHead = hasLine ? `<th>${esc((spec.line || {}).label || "Price")}</th>` : "";
     return `
       <details class="chart-data-table">
         <summary>View chart data</summary>
         <div class="chart-data-scroll">
           <table>
-            <thead><tr><th>${xHead}</th><th>${esc((spec.line || {}).label || "Price")}</th><th>${esc((spec.bars || {}).label || "Series")}</th></tr></thead>
+            <thead><tr><th>${xHead}</th>${lineHead}<th>${esc((spec.bars || {}).label || "Series")}</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
         </div>
@@ -207,23 +215,6 @@
     const t = theme();
     const bars = spec.bars || {};
     const line = spec.line || {};
-    const chart = LightweightCharts.createChart(container, chartOptions(t, spec));
-    const lineSeries = chart.addSeries(LightweightCharts.LineSeries, {
-      title: line.label || "Price",
-      color: t.text,
-      lineWidth: 2,
-      crosshairMarkerVisible: true,
-      crosshairMarkerRadius: 4,
-      priceLineVisible: false,
-      lastValueVisible: true,
-    }, 0);
-    const histogram = chart.addSeries(LightweightCharts.HistogramSeries, {
-      title: bars.label || "Series",
-      priceFormat: { type: "volume" },
-      priceLineVisible: false,
-      lastValueVisible: true,
-    }, 1);
-
     const lineData = (line.data || [])
       .filter((row) => Number.isFinite(Number(row[0])) && Number.isFinite(Number(row[1])))
       .map((row) => ({ time: asTime(row[0]), value: Number(row[1]) }));
@@ -239,25 +230,63 @@
           color: row[2] || (bars.unsigned ? t.accent : value >= 0 ? "rgba(50, 213, 131, 0.72)" : "rgba(249, 112, 102, 0.78)"),
         };
       });
+    const hasLine = lineData.length > 0;
+    const chart = LightweightCharts.createChart(container, chartOptions(t, spec));
+    const lineSeries = hasLine
+      ? chart.addSeries(LightweightCharts.LineSeries, {
+        title: line.label || "Price",
+        color: t.text,
+        lineWidth: 2,
+        crosshairMarkerVisible: true,
+        crosshairMarkerRadius: 4,
+        priceLineVisible: false,
+        lastValueVisible: true,
+      }, 0)
+      : null;
+    const histogram = chart.addSeries(LightweightCharts.HistogramSeries, {
+      title: hasLine ? (bars.label || "Series") : "",
+      priceFormat: spec.xMode === "categories"
+        ? { type: "price", precision: 2, minMove: 0.01 }
+        : { type: "volume" },
+      priceLineVisible: false,
+      lastValueVisible: hasLine,
+      autoscaleInfoProvider: hasLine
+        ? undefined
+        : (original) => {
+          const info = original();
+          if (!info || !info.priceRange) return info;
+          return {
+            ...info,
+            priceRange: {
+              minValue: Math.min(0, info.priceRange.minValue),
+              maxValue: info.priceRange.maxValue,
+            },
+          };
+        },
+    }, hasLine ? 1 : 0);
 
-    lineSeries.setData(lineData);
+    if (lineSeries) lineSeries.setData(lineData);
     histogram.setData(barData);
     chart.timeScale().fitContent();
 
-    requestAnimationFrame(() => {
-      const panes = chart.panes();
-      if (panes[0]) panes[0].setHeight(220);
-      if (panes[1]) panes[1].setHeight(110);
-    });
+    if (hasLine) {
+      requestAnimationFrame(() => {
+        const panes = chart.panes();
+        if (panes[0]) panes[0].setHeight(220);
+        if (panes[1]) panes[1].setHeight(110);
+      });
+    }
 
-    const defaultLegend = `${esc(line.label || "Price")} · move across the chart for an exact reading`;
+    const defaultLegend = hasLine
+      ? `${esc(line.label || "Price")} · move across the chart for an exact reading`
+      : `${esc(bars.label || "Series")} · move across the chart for an exact reading`;
     legend.innerHTML = defaultLegend;
     chart.subscribeCrosshairMove((param) => {
       if (!param || !param.time) {
         legend.innerHTML = defaultLegend;
         return;
       }
-      const pricePoint = param.seriesData.get(lineSeries);
+      const pricePoint = lineSeries ? param.seriesData.get(lineSeries) : null;
       const barPoint = param.seriesData.get(histogram);
       const date = new Date(Number(param.time) * 1000);
       const dateText = spec.xMode === "categories"
@@ -266,8 +295,12 @@
           timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
           hour: "numeric", minute: "2-digit", timeZoneName: "short",
         });
-      const price = pricePoint && Number.isFinite(pricePoint.value) ? compact(pricePoint.value) : "—";
       const bar = barPoint && Number.isFinite(barPoint.value) ? compact(barPoint.value) : "—";
+      if (!hasLine) {
+        legend.innerHTML = `<strong>${esc(dateText)}</strong> · ${esc(bars.label || "Series")}: ${esc(bar)}`;
+        return;
+      }
+      const price = pricePoint && Number.isFinite(pricePoint.value) ? compact(pricePoint.value) : "—";
       legend.innerHTML = `<strong>${esc(dateText)}</strong> · ${esc(line.label || "Price")}: ${esc(price)} · ${esc(bars.label || "Series")}: ${esc(bar)}`;
     });
 
@@ -336,23 +369,33 @@
     const chartBlocks = (brief.charts || [])
       .map((spec, i) => {
         const id = `chart-${brief.id}-${i}`;
+        const categoryLabels = spec.xMode === "categories" && spec.bars && Array.isArray(spec.bars.names)
+          ? `<ol class="chart-category-axis" style="grid-template-columns: repeat(${spec.bars.names.length}, minmax(0, 1fr))">${spec.bars.names.map((name) => `<li>${esc(name)}</li>`).join("")}</ol>`
+          : "";
+        const hint = spec.series
+          ? "Drag to pan · scroll or pinch to zoom"
+          : spec.line
+            ? "Drag to pan · scroll or pinch to zoom · drag the pane divider to resize"
+            : "Drag to pan · scroll or pinch to zoom";
         return `
           <section class="chart-panel" aria-labelledby="${id}-title">
             <div class="chart-panel-head">
               <div>
                 <strong id="${id}-title">${esc(spec.title || "Interactive chart")}</strong>
-                <span>${spec.series ? "Drag to pan · scroll or pinch to zoom" : "Drag to pan · scroll or pinch to zoom · drag the pane divider to resize"}</span>
+                <span>${hint}</span>
               </div>
               <button type="button" class="chart-fit" data-chart-fit>Fit data</button>
             </div>
             <div id="${id}" class="lwc-chart" role="img" aria-label="Interactive financial chart: ${esc(spec.title || "chart")}"></div>
+            ${categoryLabels}
             <p id="${id}-legend" class="chart-crosshair-readout" aria-live="polite"></p>
             ${tableHtml(spec)}
           </section>`;
       })
       .join("");
+    const wide = (brief.charts || []).length > 1 || (brief.charts || []).some((spec) => spec.xMode === "categories");
     return `
-      <article class="chart-brief${(brief.charts || []).length > 1 ? " chart-brief--wide" : ""}" data-brief="${esc(brief.id)}">
+      <article class="chart-brief${wide ? " chart-brief--wide" : ""}" data-brief="${esc(brief.id)}">
         <header class="chart-brief-head">
           <div class="chart-brief-kicker">${esc(brief.asset || "Desk")}</div>
           <h2>${esc(brief.headline || "")}</h2>
@@ -460,6 +503,14 @@
     return res.json();
   }
 
+  function fitVisibleCharts() {
+    charts.forEach((item) => {
+      try {
+        item.chart.timeScale().fitContent();
+      } catch (e) {}
+    });
+  }
+
   function installThemeObserver() {
     if (themeObserver) return;
     themeObserver = new MutationObserver(() => {
@@ -469,6 +520,7 @@
       if (activeAtlas) paintAtlas(activeAtlas);
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    window.addEventListener("resize", fitVisibleCharts);
   }
 
   async function render() {
