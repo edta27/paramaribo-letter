@@ -68,17 +68,56 @@ def summarize_binary(pairs: Sequence[tuple[float, int]], reference: Sequence[flo
     return out
 
 
-def calibration_status(n_resolved: int, n_batches: int) -> dict[str, Any]:
-    allowed = n_resolved >= MIN_RESOLVED_FOR_CALIBRATION and n_batches >= MIN_INDEPENDENT_BATCHES
+def nonoverlapping_batches(rows: Sequence[dict[str, Any]]) -> int:
+    """Conservative count of disjoint full forecast windows, pooled across assets.
+
+    Greedy earliest-finish interval scheduling maximizes the number of disjoint
+    batch windows. Disjoint windows are not proof of statistical independence.
+    Missing window metadata cannot contribute to the count.
+    """
+    from datetime import date
+    groups: dict[str, list[tuple[date, date]]] = defaultdict(list)
+    invalid = set()
+    for row in rows:
+        batch = row.get("batch_id")
+        if not batch:
+            continue
+        try:
+            start = date.fromisoformat(row["window_start"])
+            end = date.fromisoformat(row["window_end"])
+            if end < start:
+                raise ValueError("reversed window")
+        except (KeyError, TypeError, ValueError):
+            invalid.add(batch)
+            continue
+        groups[batch].append((start, end))
+    windows = [(min(a for a, _ in w), max(b for _, b in w))
+               for batch, w in groups.items() if batch not in invalid]
+    last = None
+    count = 0
+    for start, end in sorted(windows, key=lambda w: (w[1], w[0])):
+        if last is None or start > last:
+            count += 1
+            last = end
+    return count
+
+
+def calibration_status(n_resolved: int, n_batches: int, n_disjoint: int = 0) -> dict[str, Any]:
+    eligible = n_resolved >= MIN_RESOLVED_FOR_CALIBRATION and n_disjoint >= MIN_INDEPENDENT_BATCHES
     return {
-        "calibration_claim_allowed": allowed,
+        "calibration_claim_allowed": False,
+        "sample_threshold_met": eligible,
         "n_resolved": n_resolved,
-        "n_independent_batches": n_batches,
-        "rule": (f"Calibration is claimed only with at least {MIN_RESOLVED_FOR_CALIBRATION} resolved forecasts from at "
-                 f"least {MIN_INDEPENDENT_BATCHES} independent weekly batches. Forecasts inside one batch share a "
-                 "reference price and overlapping windows, so they are not independent."),
-        "statement": ("Sample is large enough to report calibration." if allowed else
-                      f"Not calibrated: {n_resolved} resolved forecasts from {n_batches} batches. Any pattern in the chart is anecdote."),
+        "n_independent_batches": n_disjoint,
+        "n_nonoverlapping_batches": n_disjoint,
+        "n_batches": n_batches,
+        "rule": (f"Review threshold: {MIN_RESOLVED_FOR_CALIBRATION} resolved forecasts and "
+                 f"{MIN_INDEPENDENT_BATCHES} non-overlapping full batch windows. "
+                 "Non-overlap does not establish independence or calibration."),
+        "statement": (f"Not established: {n_resolved} resolved forecasts from {n_batches} batches; "
+                      f"{n_disjoint} non-overlapping batch windows. "
+                      + ("Review threshold met; dependence-aware validation still required." if eligible
+                         else "Sample threshold not met; charts are descriptive only.")),
     }
 
 
