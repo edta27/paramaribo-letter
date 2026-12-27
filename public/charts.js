@@ -41,10 +41,23 @@
     return Math.round((Number(ts) - CYCLE_EPOCH) / 86400000) - 365;
   }
 
-  function axisLabel(ts, mode) {
+  function categoryName(ts, spec) {
+    const names = (spec && spec.bars && spec.bars.names) || [];
+    const data = (spec && spec.bars && spec.bars.data) || [];
+    const raw = Number(ts);
+    if (!Number.isFinite(raw) || !names.length) return "";
+    const seconds = raw < 1e12 ? raw : Math.floor(raw / 1000);
+    const index = data.findIndex((row) => Math.floor(Number(row[0]) / 1000) === seconds);
+    return index >= 0 ? String(names[index] || "") : "";
+  }
+
+  function axisLabel(ts, mode, spec) {
     if (mode === "cycleDays") {
       const day = cycleDay(ts);
       return day === 0 ? "Halving" : `D${day > 0 ? "+" : ""}${day}`;
+    }
+    if (mode === "categories") {
+      return categoryName(ts, spec) || fmtDay(ts);
     }
     return fmtDay(ts);
   }
@@ -92,6 +105,15 @@
       timeScale.timeVisible = false;
       timeScale.tickMarkFormatter = (time) => axisLabel(Number(time) * 1000, "cycleDays");
     }
+    if (spec && spec.xMode === "categories") {
+      timeScale.timeVisible = false;
+      timeScale.secondsVisible = false;
+      timeScale.tickMarkFormatter = (time) => axisLabel(Number(time) * 1000, "categories", spec);
+    }
+    const localization = { locale: "en-US" };
+    if (spec && spec.xMode === "categories") {
+      localization.timeFormatter = (time) => axisLabel(Number(time) * 1000, "categories", spec);
+    }
     return {
       autoSize: true,
       layout: {
@@ -117,7 +139,7 @@
       timeScale,
       handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
       handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-      localization: { locale: "en-US" },
+      localization,
     };
   }
 
@@ -134,14 +156,15 @@
     });
     const body = Array.from(rows.entries())
       .sort((a, b) => a[0] - b[0])
-      .map(([ts, row]) => `<tr><td>${esc(axisLabel(ts, spec.xMode))}</td><td>${esc(compact(row.line))}</td><td>${esc(compact(row.bar))}</td></tr>`)
+      .map(([ts, row]) => `<tr><td>${esc(axisLabel(ts, spec.xMode, spec))}</td><td>${esc(compact(row.line))}</td><td>${esc(compact(row.bar))}</td></tr>`)
       .join("");
+    const xHead = spec.xMode === "cycleDays" ? "Cycle day" : spec.xMode === "categories" ? "Asset" : "Date";
     return `
       <details class="chart-data-table">
         <summary>View chart data</summary>
         <div class="chart-data-scroll">
           <table>
-            <thead><tr><th>Date</th><th>${esc((spec.line || {}).label || "Price")}</th><th>${esc((spec.bars || {}).label || "Series")}</th></tr></thead>
+            <thead><tr><th>${xHead}</th><th>${esc((spec.line || {}).label || "Price")}</th><th>${esc((spec.bars || {}).label || "Series")}</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
         </div>
@@ -161,7 +184,7 @@
     const headings = (spec.series || []).map((series) => `<th>${esc(series.label || "Series")}</th>`).join("");
     const body = Array.from(rows.entries())
       .sort((a, b) => a[0] - b[0])
-      .map(([ts, values]) => `<tr><td>${esc(axisLabel(ts, spec.xMode))}</td>${values.map((value) => `<td>${esc(compact(value))}</td>`).join("")}</tr>`)
+      .map(([ts, values]) => `<tr><td>${esc(axisLabel(ts, spec.xMode, spec))}</td>${values.map((value) => `<td>${esc(compact(value))}</td>`).join("")}</tr>`)
       .join("");
     return `
       <details class="chart-data-table">
@@ -237,10 +260,12 @@
       const pricePoint = param.seriesData.get(lineSeries);
       const barPoint = param.seriesData.get(histogram);
       const date = new Date(Number(param.time) * 1000);
-      const dateText = date.toLocaleString("en-US", {
-        timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
-        hour: "numeric", minute: "2-digit", timeZoneName: "short",
-      });
+      const dateText = spec.xMode === "categories"
+        ? axisLabel(Number(param.time) * 1000, "categories", spec)
+        : date.toLocaleString("en-US", {
+          timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
+          hour: "numeric", minute: "2-digit", timeZoneName: "short",
+        });
       const price = pricePoint && Number.isFinite(pricePoint.value) ? compact(pricePoint.value) : "—";
       const bar = barPoint && Number.isFinite(barPoint.value) ? compact(barPoint.value) : "—";
       legend.innerHTML = `<strong>${esc(dateText)}</strong> · ${esc(line.label || "Price")}: ${esc(price)} · ${esc(bars.label || "Series")}: ${esc(bar)}`;
@@ -286,7 +311,7 @@
         legend.innerHTML = defaultLegend;
         return;
       }
-      const label = axisLabel(Number(param.time) * 1000, spec.xMode);
+      const label = axisLabel(Number(param.time) * 1000, spec.xMode, spec);
       const values = rendered
         .map(({ item, series }) => {
           const point = param.seriesData.get(series);

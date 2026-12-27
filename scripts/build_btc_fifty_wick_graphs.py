@@ -265,6 +265,12 @@ def ms(iso: str) -> int:
     return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() * 1000)
 
 
+# Chart Desk floors pack timestamps to whole seconds. Space categorical
+# cross-asset bars one hour apart so Bitcoin, S&P 500, Nasdaq, and HYG
+# stay on distinct x positions, and attach names for axis labels.
+CROSS_STEP_MS = 60 * 60 * 1000
+
+
 def write_pack(daily: list[dict], cross: list[dict], oas: list[dict]) -> None:
     pack = {
         "id": "2026-12-25-the-fifty-thousand-wick-printed",
@@ -322,10 +328,15 @@ def write_pack(daily: list[dict], cross: list[dict], oas: list[dict]) -> None:
                 "charts": [
                     {
                         "title": "17 Dec close to 24 Dec close [%]",
+                        "xMode": "categories",
                         "bars": {
                             "label": "Change from the 17 Dec close to the 24 Dec close [%]",
+                            "names": [str(row["name"]) for row in cross],
                             "data": [
-                                [ms("2026-12-24T00:00:00+00:00") + i, round(float(row["change_pct"]), 2)]
+                                [
+                                    ms("2026-12-24T00:00:00+00:00") + i * CROSS_STEP_MS,
+                                    round(float(row["change_pct"]), 2),
+                                ]
                                 for i, row in enumerate(cross)
                             ],
                         },

@@ -115,23 +115,30 @@
       "charts": [
         {
           "title": "17 Dec close to 24 Dec close [%]",
+          "xMode": "categories",
           "bars": {
             "label": "Change from the 17 Dec close to the 24 Dec close [%]",
+            "names": [
+              "Bitcoin",
+              "S&P 500",
+              "Nasdaq",
+              "HYG"
+            ],
             "data": [
               [
                 1798070400000,
                 9.85
               ],
               [
-                1798070400001,
+                1798074000000,
                 3.26
               ],
               [
-                1798070400002,
+                1798077600000,
                 3.14
               ],
               [
-                1798070400003,
+                1798081200000,
                 0.14
               ]
             ]
