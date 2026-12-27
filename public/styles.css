@@ -1128,6 +1128,21 @@ pre.note {
 }
 .charts-page .feed-head { align-items: flex-end; margin-bottom: 14px; }
 .charts-page .feed-head h1 { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); }
+.chart-intro {
+  max-width: 78ch;
+  margin: 0 0 18px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.chart-explainer-copy {
+  max-width: 87ch;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.chart-explainer-copy p { margin: 0 0 12px; }
+.chart-explainer-copy a { color: var(--text-2); text-underline-offset: 3px; }
 .chart-live-dot {
   display: inline-block;
   width: 7px;
