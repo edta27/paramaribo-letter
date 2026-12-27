@@ -14,6 +14,14 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://www.paramariboletter.com/forecast-intelligence</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.paramariboletter.com/research-standards</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.paramariboletter.com/market-data-downloader</loc>
     <priority>0.7</priority>
   </url>
