@@ -2,6 +2,10 @@
 
 Every letter and growth agent reads this file before producing anything. When it disagrees with an older doc, prompt, or agent file, **this file wins**. Last updated: **2026-10-05**. Numbers below are dated; if the user pastes newer ones, use theirs.
 
+## Editorial standard
+
+All new public issues and summaries must follow `prompts/editorial-readability.md`. Preserve historical issues and distinguish public quotes from programmatic historical data access.
+
 ## Site
 
 - Canonical domain: **https://www.paramariboletter.com** (paramaribo-letter.vercel.app is only the deploy host). Hosted on **Vercel, Hobby plan**, deploying from `main` of **github.com/edta27/paramaribo-letter** (git remote `website`).
