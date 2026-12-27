@@ -1359,6 +1359,16 @@ pre.note {
 .chart-fit:focus-visible { border-color: var(--accent); color: var(--text); }
 .lwc-chart { width: 100%; height: 290px; position: relative; }
 .chart-brief--wide .lwc-chart { height: 320px; }
+.chart-category-axis {
+  display: grid;
+  list-style: none;
+  margin: 4px 52px 0 0;
+  padding: 0;
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
 .chart-crosshair-readout { min-height: 18px; margin: 8px 0 0; color: var(--mute); font-size: 12px; line-height: 1.45; }
 .chart-crosshair-readout strong { color: var(--text-2); }
 .chart-data-table { margin-top: 8px; border-top: 1px solid var(--stroke-subtle); padding-top: 8px; }
