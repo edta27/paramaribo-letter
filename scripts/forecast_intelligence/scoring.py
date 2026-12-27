@@ -180,6 +180,19 @@ def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
             by_h[str(h)] = {m: summarize_binary([(r[f], r["outcome"]) for r in hb])["brier"]
                             for m, f in (("FI-LN-1", "p_ln"), ("FI-FHS-1", "p_fhs"), ("ensemble", "p_ens"))}
         entry["brier_by_horizon"] = by_h
+        matched = [r for r in both if r.get("reference_probability") is not None]
+        entry["benchmark_comparison"] = {
+            "reference": "Historical touch frequency using only windows completed by origin",
+            "matched_n": len(matched),
+            **{m: summarize_binary([(r[f], r["outcome"]) for r in matched],
+                                    [r["reference_probability"] for r in matched])
+               for m, f in (("FI-LN-1", "p_ln"), ("FI-FHS-1", "p_fhs"), ("ensemble", "p_ens"))},
+        }
+        entry["benchmark_by_horizon"] = {
+            str(h): summarize_binary([(r["p_ens"], r["outcome"]) for r in matched if r["h"] == h],
+                                     [r["reference_probability"] for r in matched if r["h"] == h])
+            for h in sorted({r["h"] for r in matched})
+        }
         entry["calibration_ensemble"] = calibration_bins([(r["p_ens"], r["outcome"]) for r in both])
         rng = [r for r in bt["ranges"] if (segment == "all" or r["segment"] == segment) and r["ens"]]
         cov = {}
