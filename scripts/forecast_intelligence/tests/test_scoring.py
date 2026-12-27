@@ -59,6 +59,16 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(scoring.timing_error(20, 25)["error_days"], 5)
         self.assertEqual(scoring.timing_error(None, 25)["status"], "no prediction")
 
+    def test_block_skill_interval(self):
+        rows = [{"origin": i, "reference_probability": .5, "p_ens": .8, "outcome": 1}
+                for i in range(120)]
+        self.assertFalse(scoring.block_skill_interval(rows[:20])["available"])
+        result = scoring.block_skill_interval(rows)
+        self.assertTrue(result["available"])
+        for bound in result["brier_improvement_ci95"]:
+            self.assertAlmostEqual(bound, .21)
+        self.assertEqual(result, scoring.block_skill_interval(rows))
+
     def test_wilson(self):
         lo, hi = scoring.wilson(5, 10)
         self.assertLess(lo, 0.5)
