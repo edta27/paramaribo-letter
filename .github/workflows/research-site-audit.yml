@@ -2,7 +2,10 @@ name: Research and website audit
 on:
   workflow_dispatch:
   schedule:
-    - cron: '25 16 * * *'
+    # Daily 15:25 UTC (09:25 CST / 10:25 CDT), after forecast refresh.
+    - cron: '25 15 * * *'
+    # Weekly Sunday 16:25 UTC (10:25 CST / 11:25 CDT).
+    - cron: '25 16 * * 0'
   pull_request:
     paths:
       - 'scripts/audit_research_site.py'
@@ -29,7 +32,15 @@ jobs:
         with:
           python-version: '3.12'
       - name: Audit published research exports, SEO, editorial and growth readiness
-        run: python3 scripts/audit_research_site.py --output audit-output/research-site-audit.json
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          SCOPE=all
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$SCHEDULE" = "25 15 * * *" ]; then SCOPE=daily; else SCOPE=weekly; fi
+          fi
+          python3 scripts/audit_research_site.py --scope "$SCOPE" --output audit-output/research-site-audit.json
       - name: Upload read-only audit report
         if: always()
         uses: actions/upload-artifact@v4
