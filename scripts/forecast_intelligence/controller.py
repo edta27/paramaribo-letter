@@ -653,7 +653,7 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
         "by_regime": scoring.group_scores(scored, "regime"),
         "by_horizon": scoring.group_scores(scored, "horizon_days"),
         "calibration": scoring.calibration_bins(pairs),
-        "calibration_status": scoring.calibration_status(len(scored), len(batches)),
+        "calibration_status": scoring.calibration_status(len(scored), len(batches), scoring.nonoverlapping_batches(scored)),
         "price_range": {"n": len(ranges_res),
                         "median_abs_log_error": sorted(r["abs_log_error_median"] for r in ranges_res)[len(ranges_res) // 2] if ranges_res else None,
                         "inside_50": sum(1 for r in ranges_res if r.get("inside_50")) / len(ranges_res) if ranges_res else None,
