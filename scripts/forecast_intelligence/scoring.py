@@ -161,6 +161,38 @@ def group_scores(records: Iterable[dict[str, Any]], key: str) -> dict[str, Any]:
     return {g: summarize_binary(pairs) for g, pairs in sorted(groups.items())}
 
 
+def block_skill_interval(rows: Sequence[dict[str, Any]], block_size: int = 26,
+                         draws: int = 1000) -> dict[str, Any]:
+    """Paired moving-block bootstrap of Brier improvement, by weekly origin.
+
+    All events at an origin stay together. 26 weekly origins cover roughly
+    twice the longest 90-day horizon. This is descriptive, not proof of skill.
+    """
+    import random
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["origin"]].append(
+            brier(r["reference_probability"], r["outcome"]) - brier(r["p_ens"], r["outcome"]))
+    origins = sorted(groups)
+    n = len(origins)
+    if n < 4 * block_size:
+        return {"available": False, "origins": n, "reason": "Too few origins for block bootstrap"}
+    blocks = [(sum(groups[o]), len(groups[o])) for o in origins]
+    rng = random.Random(20261227)
+    estimates = []
+    for _ in range(draws):
+        sample = []
+        while len(sample) < n:
+            start = rng.randrange(n - block_size + 1)
+            sample.extend(blocks[start:start + block_size])
+        sample = sample[:n]
+        estimates.append(sum(x for x, _ in sample) / sum(k for _, k in sample))
+    estimates.sort()
+    return {"available": True, "origins": n, "block_origins": block_size, "draws": draws,
+            "brier_improvement_ci95": [estimates[int(.025 * draws)], estimates[int(.975 * draws)]],
+            "method": "Paired moving-block bootstrap; positive favors ensemble; assumes weekly origins"}
+
+
 def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
     if not bt.get("available"):
         return {"available": False, "reason": bt.get("reason")}
@@ -188,6 +220,7 @@ def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
                                     [r["reference_probability"] for r in matched])
                for m, f in (("FI-LN-1", "p_ln"), ("FI-FHS-1", "p_fhs"), ("ensemble", "p_ens"))},
         }
+        entry["benchmark_uncertainty"] = block_skill_interval(matched)
         entry["benchmark_by_horizon"] = {
             str(h): summarize_binary([(r["p_ens"], r["outcome"]) for r in matched if r["h"] == h],
                                      [r["reference_probability"] for r in matched if r["h"] == h])
