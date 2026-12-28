@@ -1,8 +1,14 @@
 {
   "ticker": "TSM",
-  "updated_at": "2026-12-25T22:46:25Z",
+  "updated_at": "2026-12-28T20:40:10Z",
   "price": null,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-28",
+      "accession": "0001046179-26-000886",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000886/xslF345X06/wk-form4_1798455682.xml"
+    },
     {
       "form": "6-K",
       "filing_date": "2026-12-23",
@@ -26,12 +32,6 @@
       "filing_date": "2026-12-17",
       "accession": "0001046179-26-000878",
       "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm"
-    },
-    {
-      "form": "6-K",
-      "filing_date": "2026-12-16",
-      "accession": "0001046179-26-000876",
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm"
     }
   ],
   "error": "quote missing"

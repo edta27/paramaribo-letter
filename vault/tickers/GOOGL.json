@@ -1,7 +1,7 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-25T22:46:38Z",
-  "price": 292.91,
+  "updated_at": "2026-12-28T20:40:18Z",
+  "price": 290.725,
   "filings": [
     {
       "form": "4",
@@ -35,11 +35,11 @@
     }
   ],
   "error": null,
-  "prev_close": 279.92,
-  "change": 12.99,
-  "change_pct": 4.641,
+  "prev_close": 282.49,
+  "change": 8.235,
+  "change_pct": 2.915,
   "currency": "USD",
   "exchange": "NMS",
-  "volume": 13247148,
+  "volume": 12064132,
   "quote_source": "yahoo-v8"
 }
