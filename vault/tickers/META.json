@@ -1,7 +1,7 @@
 {
   "ticker": "META",
-  "updated_at": "2026-12-28T20:40:18Z",
-  "price": null,
+  "updated_at": "2026-12-29T04:25:21Z",
+  "price": 729.11,
   "filings": [
     {
       "form": "4",
@@ -34,5 +34,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 712.46,
+  "change": 16.65,
+  "change_pct": 2.337,
+  "currency": "USD",
+  "exchange": "NMS",
+  "volume": 8686036,
+  "quote_source": "yahoo-v8"
 }
