@@ -1,8 +1,14 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-29T04:25:20Z",
+  "updated_at": "2026-12-29T17:53:30Z",
   "price": null,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-29",
+      "accession": "0001652044-26-000091",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-17",
@@ -26,12 +32,6 @@
       "filing_date": "2026-12-16",
       "accession": "0001193125-26-500189",
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500186",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
     }
   ],
   "error": "quote missing"
