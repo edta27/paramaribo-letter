@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:45:50Z",
+  "updated_at": "2026-12-30T23:36:40Z",
   "mode": "auto-refresh",
   "disclaimer": "Educational quotes and EDGAR indexes only. Not advice. No trades. No email.",
   "watchlist": [
@@ -27,8 +27,8 @@
   "tickers": [
     {
       "ticker": "NVDA",
-      "updated_at": "2026-12-30T17:45:45Z",
-      "price": 137.0,
+      "updated_at": "2026-12-30T23:36:34Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -61,18 +61,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml"
         }
       ],
-      "error": null,
-      "prev_close": 134.93,
-      "change": 2.07,
-      "change_pct": 1.534,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 64913588,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "AVGO",
-      "updated_at": "2026-12-30T17:45:45Z",
+      "updated_at": "2026-12-30T23:36:34Z",
       "price": null,
       "filings": [
         {
@@ -110,7 +103,7 @@
     },
     {
       "ticker": "TSM",
-      "updated_at": "2026-12-30T17:45:45Z",
+      "updated_at": "2026-12-30T23:36:34Z",
       "price": null,
       "filings": [
         {
@@ -148,8 +141,8 @@
     },
     {
       "ticker": "AMD",
-      "updated_at": "2026-12-30T17:45:46Z",
-      "price": null,
+      "updated_at": "2026-12-30T23:36:34Z",
+      "price": 473.05,
       "filings": [
         {
           "form": "4",
@@ -182,11 +175,18 @@
           "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
         }
       ],
-      "error": "quote missing"
+      "error": null,
+      "prev_close": 475.64,
+      "change": -2.59,
+      "change_pct": -0.545,
+      "currency": "USD",
+      "exchange": "NMS",
+      "volume": 12925713,
+      "quote_source": "yahoo-v8"
     },
     {
       "ticker": "IREN",
-      "updated_at": "2026-12-30T17:45:46Z",
+      "updated_at": "2026-12-30T23:36:35Z",
       "price": null,
       "filings": [
         {
@@ -224,7 +224,7 @@
     },
     {
       "ticker": "CLSK",
-      "updated_at": "2026-12-30T17:45:46Z",
+      "updated_at": "2026-12-30T23:36:35Z",
       "price": null,
       "filings": [
         {
@@ -262,7 +262,7 @@
     },
     {
       "ticker": "WYFI",
-      "updated_at": "2026-12-30T17:45:46Z",
+      "updated_at": "2026-12-30T23:36:35Z",
       "price": null,
       "filings": [
         {
@@ -300,7 +300,7 @@
     },
     {
       "ticker": "KEEL",
-      "updated_at": "2026-12-30T17:45:47Z",
+      "updated_at": "2026-12-30T23:36:36Z",
       "price": null,
       "filings": [
         {
@@ -338,7 +338,7 @@
     },
     {
       "ticker": "NBIS",
-      "updated_at": "2026-12-30T17:45:47Z",
+      "updated_at": "2026-12-30T23:36:36Z",
       "price": null,
       "filings": [
         {
@@ -376,7 +376,7 @@
     },
     {
       "ticker": "AAOI",
-      "updated_at": "2026-12-30T17:45:47Z",
+      "updated_at": "2026-12-30T23:36:36Z",
       "price": null,
       "filings": [
         {
@@ -414,7 +414,7 @@
     },
     {
       "ticker": "WMT",
-      "updated_at": "2026-12-30T17:45:47Z",
+      "updated_at": "2026-12-30T23:36:37Z",
       "price": null,
       "filings": [
         {
@@ -452,7 +452,7 @@
     },
     {
       "ticker": "COIN",
-      "updated_at": "2026-12-30T17:45:48Z",
+      "updated_at": "2026-12-30T23:36:37Z",
       "price": null,
       "filings": [
         {
@@ -490,15 +490,15 @@
     },
     {
       "ticker": "SPY",
-      "updated_at": "2026-12-30T17:45:48Z",
+      "updated_at": "2026-12-30T23:36:37Z",
       "price": null,
       "filings": [],
       "error": "quote missing"
     },
     {
       "ticker": "QQQ",
-      "updated_at": "2026-12-30T17:45:48Z",
-      "price": null,
+      "updated_at": "2026-12-30T23:36:37Z",
+      "price": 669.63,
       "filings": [
         {
           "form": "8-K",
@@ -513,11 +513,18 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1067839/000110465914007543/a14-5267_28k.htm"
         }
       ],
-      "error": "quote missing"
+      "error": null,
+      "prev_close": 669.19,
+      "change": 0.44,
+      "change_pct": 0.066,
+      "currency": "USD",
+      "exchange": "NGM",
+      "volume": 29609309,
+      "quote_source": "yahoo-v8"
     },
     {
       "ticker": "DE",
-      "updated_at": "2026-12-30T17:45:48Z",
+      "updated_at": "2026-12-30T23:36:38Z",
       "price": null,
       "filings": [
         {
@@ -555,7 +562,7 @@
     },
     {
       "ticker": "MRNA",
-      "updated_at": "2026-12-30T17:45:49Z",
+      "updated_at": "2026-12-30T23:36:38Z",
       "price": null,
       "filings": [
         {
@@ -593,7 +600,7 @@
     },
     {
       "ticker": "AMZN",
-      "updated_at": "2026-12-30T17:45:49Z",
+      "updated_at": "2026-12-30T23:36:38Z",
       "price": null,
       "filings": [
         {
@@ -631,7 +638,7 @@
     },
     {
       "ticker": "MSFT",
-      "updated_at": "2026-12-30T17:45:49Z",
+      "updated_at": "2026-12-30T23:36:39Z",
       "price": null,
       "filings": [
         {
@@ -669,7 +676,7 @@
     },
     {
       "ticker": "GOOGL",
-      "updated_at": "2026-12-30T17:45:49Z",
+      "updated_at": "2026-12-30T23:36:39Z",
       "price": null,
       "filings": [
         {
@@ -707,7 +714,7 @@
     },
     {
       "ticker": "META",
-      "updated_at": "2026-12-30T17:45:50Z",
+      "updated_at": "2026-12-30T23:36:39Z",
       "price": null,
       "filings": [
         {
@@ -748,8 +755,8 @@
     {
       "ticker": "NVDA",
       "lane": "quotes",
-      "tag": "BEAT",
-      "text": "137.0 (+1.53%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
@@ -889,8 +896,8 @@
     {
       "ticker": "AMD",
       "lane": "quotes",
-      "tag": "BIN",
-      "text": "quote missing",
+      "tag": "FLAG",
+      "text": "473.05 (-0.55%)",
       "severity": 2
     },
     {
@@ -1055,8 +1062,8 @@
     {
       "ticker": "QQQ",
       "lane": "quotes",
-      "tag": "BIN",
-      "text": "quote missing",
+      "tag": "BEAT",
+      "text": "669.63 (+0.07%)",
       "severity": 2
     },
     {
@@ -1248,8 +1255,8 @@
   ],
   "stats": {
     "tickers": 20,
-    "ok_quotes": 1,
+    "ok_quotes": 2,
     "filings_read": 92,
-    "errors": 19
+    "errors": 18
   }
 }

@@ -1,7 +1,7 @@
 {
   "ticker": "AMD",
-  "updated_at": "2026-12-30T17:45:46Z",
-  "price": null,
+  "updated_at": "2026-12-30T23:36:34Z",
+  "price": 473.05,
   "filings": [
     {
       "form": "4",
@@ -34,5 +34,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 475.64,
+  "change": -2.59,
+  "change_pct": -0.545,
+  "currency": "USD",
+  "exchange": "NMS",
+  "volume": 12925713,
+  "quote_source": "yahoo-v8"
 }
