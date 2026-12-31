@@ -66,3 +66,31 @@ class ResolveScoreTests(unittest.TestCase):
         scores = score_forecast(mece_forecast(), "B")
         self.assertAlmostEqual(scores["assigned_probability"], 0.20)
         self.assertEqual(scores["baseline_climatology"]["kind"], "uniform_fallback")
+
+    def test_downside_intraday_touch_uses_the_low(self):
+        forecast = binary_forecast()
+        forecast["outcomes"][0]["event"] = {
+            "source": "coinbase", "product": "BTC-USD",
+            "reference_price_type": "intraday_touch",
+            "threshold": 90, "comparison": "lt", "window": "any_in_horizon",
+        }
+        forecast["outcomes"][1]["event"] = {
+            "source": "coinbase", "product": "BTC-USD",
+            "reference_price_type": "utc_daily_low",
+            "threshold": 90, "comparison": "gte", "window": "all_in_horizon",
+        }
+        prices = week_prices([95] * 7)
+        prices["closes"][2]["low"] = 89.0
+        prices["closes"][2]["high"] = 96.0
+        result = resolve_forecast(forecast, prices, AFTER)
+        self.assertEqual(result["status"], "resolved")
+        self.assertEqual(result["outcome_id"], "yes")
+
+    def test_mismatched_price_source_is_unscorable(self):
+        prices = week_prices([95] * 7)
+        prices["source"] = "bitstamp"
+        result = resolve_forecast(mece_forecast(), prices, AFTER)
+        self.assertEqual(result["status"], "unscorable")
+        self.assertIn("does not match", result["reason"])
+        self.assertTrue(result["resolved_at"].endswith("Z"))
+        self.assertFalse(result["counted_as_correct"])

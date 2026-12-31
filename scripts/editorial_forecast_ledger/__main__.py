@@ -22,7 +22,7 @@ from .ledger import LedgerIntegrityError, fold, load
 from .legacy import write_register
 from .prices import load_price_file
 from .resolve import resolve_open
-from .schema import validate_correction, validate_forecast, validate_resolution
+from .schema import validate_correction, validate_forecast, validate_issue_timing, validate_resolution
 from .scoring import summarize
 from .validate import load_draft, validate_draft_payload
 
@@ -38,6 +38,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     for rec in records:
         if rec["type"] == "issue":
             problems.extend(f"seq {rec['seq']}: {p}" for p in validate_forecast(rec["payload"]))
+            problems.extend(f"seq {rec['seq']}: {p}" for p in validate_issue_timing(rec["payload"], rec["recorded_at"]))
         elif rec["type"] == "correction":
             original = None
             for prev in records:
@@ -91,6 +92,7 @@ def cmd_resolve(args: argparse.Namespace) -> int:
         from .ledger import append
         for payload in payloads:
             if payload.get("status") in {"resolved", "unscorable", "data_gap"}:
+                payload.setdefault("resolved_at", now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"))
                 append(Path(args.ledger), "resolution", payload, now)
     return 0
 

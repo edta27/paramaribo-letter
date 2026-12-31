@@ -230,14 +230,35 @@ def validate_correction(payload: dict[str, Any], original: dict[str, Any]) -> li
         problems.append("correction cannot change issue_id")
     if replacement.get("issued_at") != original.get("issued_at"):
         problems.append("correction cannot change issued_at")
-    orig_pcts = [o.get("published_probability_pct") for o in original.get("outcomes") or []]
-    new_pcts = [o.get("published_probability_pct") for o in replacement.get("outcomes") or []]
+    orig_weights = [_published_weight(o) for o in original.get("outcomes") or []]
+    new_weights = [_published_weight(o) for o in replacement.get("outcomes") or []]
     reason = str(payload.get("reason") or "")
-    if orig_pcts != new_pcts and "recording_error_vs_published_issue" not in reason:
+    if orig_weights != new_weights and "recording_error_vs_published_issue" not in reason:
         problems.append(
             "correction cannot change published probabilities unless reason includes "
             "recording_error_vs_published_issue"
         )
+    return problems
+
+
+def _published_weight(outcome: dict[str, Any]) -> tuple[Any, Any]:
+    return (outcome.get("published_probability_pct"), outcome.get("probability"))
+
+
+def validate_issue_timing(payload: dict[str, Any], recorded_at: Any) -> list[str]:
+    """A live issue record must be written before the evaluation horizon ends."""
+    problems: list[str] = []
+    recorded = parse_time(recorded_at)
+    issued = parse_time(payload.get("issued_at"))
+    horizon = payload.get("horizon") if isinstance(payload.get("horizon"), dict) else {}
+    end = parse_time(horizon.get("end"))
+    if recorded is None:
+        problems.append("issue recorded_at must be a UTC ISO 8601 timestamp")
+        return problems
+    if issued and recorded < issued:
+        problems.append("issue recorded_at is before issued_at")
+    if end and recorded > end:
+        problems.append("issue recorded_at is after horizon.end; late records are not prospective")
     return problems
 
 

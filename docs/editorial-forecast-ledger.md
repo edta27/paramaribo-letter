@@ -40,6 +40,8 @@ Record types:
 - `correction` — a new dated entry; the original line is never edited
 - `resolution` — outcome, evidence and scores after the horizon ends
 
+An `issue` record whose `recorded_at` is after `horizon.end` is rejected. A late write is not a prospective forecast.
+
 Verify with:
 
 ```bash

@@ -1,6 +1,6 @@
 import unittest
 
-from editorial_forecast_ledger.schema import validate_forecast
+from editorial_forecast_ledger.schema import validate_correction, validate_forecast, validate_issue_timing
 from editorial_forecast_ledger.tests.fixtures import binary_forecast, mece_forecast
 from editorial_forecast_ledger.validate import validate_issue_html
 
@@ -56,3 +56,23 @@ class SchemaTests(unittest.TestCase):
         """
         problems = validate_issue_html(html)
         self.assertTrue(any("horizon" in p for p in problems))
+
+    def test_probability_only_correction_cannot_change_weights(self):
+        original = binary_forecast()
+        for outcome in original["outcomes"]:
+            outcome.pop("published_probability_pct")
+        replacement = binary_forecast()
+        for outcome in replacement["outcomes"]:
+            outcome.pop("published_probability_pct")
+        replacement["outcomes"][0]["probability"] = 0.90
+        replacement["outcomes"][1]["probability"] = 0.10
+        problems = validate_correction({
+            "forecast_id": original["forecast_id"],
+            "reason": "make the score look better",
+            "replacement": replacement,
+        }, original)
+        self.assertTrue(any("published probabilities" in p for p in problems))
+
+    def test_late_issue_record_is_not_prospective(self):
+        problems = validate_issue_timing(mece_forecast(), "2027-01-08T00:00:00Z")
+        self.assertTrue(any("after horizon.end" in p for p in problems))

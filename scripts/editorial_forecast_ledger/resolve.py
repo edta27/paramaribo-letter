@@ -26,13 +26,46 @@ def _days_in_horizon(start: datetime, end: datetime) -> list[date]:
     return days
 
 
-def _value_for(bar: dict[str, float], ref: str) -> float | None:
+def _value_for(bar: dict[str, float], ref: str, comparison: str | None = None) -> float | None:
     if ref == "completed_utc_daily_close":
         return bar.get("close")
-    if ref == "utc_daily_high" or ref == "intraday_touch":
+    if ref == "utc_daily_high":
         return bar.get("high")
     if ref == "utc_daily_low":
         return bar.get("low")
+    if ref == "intraday_touch":
+        # Upside touches use the high; downside touches use the low.
+        if comparison in {"lt", "lte"}:
+            return bar.get("low")
+        return bar.get("high")
+    return None
+
+
+def _event_venues(event: dict[str, Any]) -> list[tuple[str | None, str | None]]:
+    if "all_of" in event:
+        out: list[tuple[str | None, str | None]] = []
+        for clause in event["all_of"]:
+            out.extend(_event_venues(clause))
+        return out
+    if "any_of" in event:
+        out = []
+        for clause in event["any_of"]:
+            out.extend(_event_venues(clause))
+        return out
+    return [(event.get("source"), event.get("product"))]
+
+
+def price_file_matches(forecast: dict[str, Any], price_data: dict[str, Any]) -> str | None:
+    source = price_data.get("source")
+    product = price_data.get("product")
+    for outcome in forecast.get("outcomes") or []:
+        for event_source, event_product in _event_venues(outcome.get("event") or {}):
+            if event_source and source and event_source != source:
+                return f"price file source {source!r} does not match event source {event_source!r}"
+            if event_product and product and event_product != product:
+                return f"price file product {product!r} does not match event product {event_product!r}"
+            if not source or not product:
+                return "price file must name source and product"
     return None
 
 
@@ -76,7 +109,7 @@ def event_holds(event: dict[str, Any], bars: dict[date, dict[str, float]], days:
             bar = bars.get(day)
             if bar is None:
                 return None
-            value = _value_for(bar, ref)
+            value = _value_for(bar, ref, comparison)
             if value is None:
                 return None
             out.append((day, value))
@@ -104,7 +137,7 @@ def first_trigger(event: dict[str, Any], bars: dict[date, dict[str, float]], day
         bar = bars.get(day)
         if not bar:
             return None
-        value = _value_for(bar, ref)
+        value = _value_for(bar, ref, event.get("comparison"))
         if value is None:
             return None
         if _compare(value, event["comparison"], float(event["threshold"])):
@@ -121,9 +154,16 @@ def resolve_forecast(forecast: dict[str, Any], price_data: dict[str, Any], now: 
     start = parse_time(horizon.get("start"))
     if end is None or start is None:
         return {"forecast_id": fid, "status": "unscorable", "reason": "missing fixed horizon",
+                "resolved_at": now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
                 "counted_as_correct": False}
     if now < end:
         return {"forecast_id": fid, "status": "pending", "reason": "horizon has not ended",
+                "counted_as_correct": False}
+
+    mismatch = price_file_matches(forecast, price_data)
+    if mismatch:
+        return {"forecast_id": fid, "status": "unscorable", "reason": mismatch,
+                "resolved_at": now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
                 "counted_as_correct": False}
 
     bars = closes_by_day(price_data)
@@ -138,18 +178,20 @@ def resolve_forecast(forecast: dict[str, Any], price_data: dict[str, Any], now: 
                     return {"forecast_id": fid, "status": "pending",
                             "reason": "horizon-end close is not yet in the price file",
                             "counted_as_correct": False}
+        stamp = now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         return {"forecast_id": fid, "status": "data_gap", "missing_days": missing,
                 "reason": "one or more horizon days are missing from the price file",
-                "counted_as_correct": False}
+                "resolved_at": stamp, "counted_as_correct": False}
 
     held = []
     evidence_rows = []
     for outcome in forecast["outcomes"]:
         result = event_holds(outcome["event"], bars, days)
         if result is None:
+            stamp = now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
             return {"forecast_id": fid, "status": "data_gap",
                     "reason": f"event for {outcome['outcome_id']} could not be evaluated",
-                    "counted_as_correct": False}
+                    "resolved_at": stamp, "counted_as_correct": False}
         trigger = first_trigger(outcome["event"], bars, days) if result else None
         evidence_rows.append({
             "outcome_id": outcome["outcome_id"],
@@ -162,20 +204,23 @@ def resolve_forecast(forecast: dict[str, Any], price_data: dict[str, Any], now: 
     exclusive = bool(forecast.get("mutually_exclusive"))
     exhaustive = bool(forecast.get("exhaustive"))
     if exclusive and len(held) > 1:
+        stamp = now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         return {"forecast_id": fid, "status": "unscorable",
                 "reason": "more than one mutually exclusive outcome held",
                 "evidence": {"outcomes": evidence_rows},
-                "counted_as_correct": False}
+                "resolved_at": stamp, "counted_as_correct": False}
     if exhaustive and len(held) == 0:
+        stamp = now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         return {"forecast_id": fid, "status": "unscorable",
                 "reason": "no exhaustive outcome held",
                 "evidence": {"outcomes": evidence_rows},
-                "counted_as_correct": False}
+                "resolved_at": stamp, "counted_as_correct": False}
     if len(held) != 1:
+        stamp = now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         return {"forecast_id": fid, "status": "unscorable",
                 "reason": "resolution did not identify exactly one outcome",
                 "evidence": {"outcomes": evidence_rows},
-                "counted_as_correct": False}
+                "resolved_at": stamp, "counted_as_correct": False}
 
     realized = held[0]
     scores = score_forecast(forecast, realized, history=history)
