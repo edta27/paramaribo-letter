@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-30T21:16:50Z",
- "entries": 112,
- "head_hash": "ebd495b0c4255cbd19392db82bd7119d1fee16c768dd6c31539c739a00f0c204",
+ "generated_at": "2026-12-31T01:22:35Z",
+ "entries": 116,
+ "head_hash": "22819e39e650dab24b64c033410ff257c9156104410031fe2a2b2b45f5024c66",
  "records": [
   {
    "hash": "0425e5a643a608e95d56a01a354e6278f9ec0ec3a2b4cc98c22eb12844bee76f",
@@ -11742,6 +11742,74 @@
    "recorded_at": "2026-12-28T00:19:51Z",
    "seq": 112,
    "type": "issue"
+  },
+  {
+   "hash": "4b030cad8fde5bbad10c4e4c77f6ed7b89c4b995f84da52e66e782068a8249e9",
+   "payload": {
+    "brier": 0.14326224999999995,
+    "data_as_of": "2026-12-30",
+    "forecast_id": "FI-2026W51-PENGU-above-110-30d",
+    "method": "first qualifying close",
+    "outcome": 1,
+    "outcome_source": "coingecko:market_chart",
+    "resolved_on": "2026-12-30",
+    "trigger_close": 0.0035486822867317165
+   },
+   "prev_hash": "ebd495b0c4255cbd19392db82bd7119d1fee16c768dd6c31539c739a00f0c204",
+   "recorded_at": "2026-12-31T01:22:35Z",
+   "seq": 113,
+   "type": "resolution"
+  },
+  {
+   "hash": "e353020672d2250137b0f2aca550be02a291f5419813d22230b20f8bfc6f5795",
+   "payload": {
+    "brier": 0.04247720999999998,
+    "data_as_of": "2026-12-30",
+    "forecast_id": "FI-2026W51-PENGU-above-110-90d",
+    "method": "first qualifying close",
+    "outcome": 1,
+    "outcome_source": "coingecko:market_chart",
+    "resolved_on": "2026-12-30",
+    "trigger_close": 0.0035486822867317165
+   },
+   "prev_hash": "4b030cad8fde5bbad10c4e4c77f6ed7b89c4b995f84da52e66e782068a8249e9",
+   "recorded_at": "2026-12-31T01:22:35Z",
+   "seq": 114,
+   "type": "resolution"
+  },
+  {
+   "hash": "d0c7a26fa471db1be9216d7d289908ada90ac02d37f25b99c0af320b002cd7df",
+   "payload": {
+    "brier": 0.18722928999999996,
+    "data_as_of": "2026-12-30",
+    "forecast_id": "FI-2026W53-PENGU-above-110-30d",
+    "method": "first qualifying close",
+    "outcome": 1,
+    "outcome_source": "coingecko:market_chart",
+    "resolved_on": "2026-12-30",
+    "trigger_close": 0.0035486822867317165
+   },
+   "prev_hash": "e353020672d2250137b0f2aca550be02a291f5419813d22230b20f8bfc6f5795",
+   "recorded_at": "2026-12-31T01:22:35Z",
+   "seq": 115,
+   "type": "resolution"
+  },
+  {
+   "hash": "22819e39e650dab24b64c033410ff257c9156104410031fe2a2b2b45f5024c66",
+   "payload": {
+    "brier": 0.06145441000000001,
+    "data_as_of": "2026-12-30",
+    "forecast_id": "FI-2026W53-PENGU-above-110-90d",
+    "method": "first qualifying close",
+    "outcome": 1,
+    "outcome_source": "coingecko:market_chart",
+    "resolved_on": "2026-12-30",
+    "trigger_close": 0.0035486822867317165
+   },
+   "prev_hash": "d0c7a26fa471db1be9216d7d289908ada90ac02d37f25b99c0af320b002cd7df",
+   "recorded_at": "2026-12-31T01:22:35Z",
+   "seq": 116,
+   "type": "resolution"
   }
  ]
 }
