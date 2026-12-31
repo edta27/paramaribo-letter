@@ -123,7 +123,10 @@
   const model = data.model || {};
   const sourceLinks = (data.sources || []).map((item) =>
     `<a href="${esc(item.url)}">${esc(item.label)}</a>`).join(" · ");
-  const staleComponents = (model.active_components || []).filter((item) => item.stale);
+  const staleComponents = [
+    ...(model.active_components || []),
+    ...(model.vulnerability_components || []),
+  ].filter((item) => item.stale);
   const staleCoverage = staleComponents.length
     ? `<p class="emily-sources"><strong>Conservative carry-forward:</strong> ${staleComponents.map((item) => `${esc(item.name)} — ${esc(item.source || "last verified observation")}`).join(" · ")}</p>`
     : "";
@@ -131,12 +134,16 @@
     ? `<p class="emily-sources"><strong>Unavailable today:</strong> ${esc(model.missing.join(" · "))}</p>`
     : `<p class="emily-sources"><strong>Coverage:</strong> all configured free feeds returned usable observations.</p>`) + staleCoverage;
 
-  const vix = m.vix ? n(m.vix.value, 2) : "unknown";
-  const ten = m.ten_year ? `${n(m.ten_year.value, 2)}%` : "unknown";
-  const hy = m.hy ? `${n(m.hy.value, 2)}%` : "unknown";
-  const oil = m.oil ? `$${n(m.oil.value, 2)}` : "unknown";
-  const sp = m.sp500 ? signed(m.sp500.change_5obs_pct) : "unknown";
-  const dollar = m.dollar ? signed(m.dollar.change_5obs_pct) : "unknown";
+  const staleNote = (row) => (row && row.stale
+    ? ` · stale, original observation ${esc(row.observation_date || row.date)}`
+    : "");
+  const vix = m.vix ? `${n(m.vix.value, 2)}${staleNote(m.vix)}` : "unknown";
+  const ten = m.ten_year ? `${n(m.ten_year.value, 2)}%${staleNote(m.ten_year)}` : "unknown";
+  const hy = m.hy ? `${n(m.hy.value, 2)}%${staleNote(m.hy)}` : "unknown";
+  const oil = m.oil ? `$${n(m.oil.value, 2)}${staleNote(m.oil)}` : "unknown";
+  const sp = m.sp500 ? `${signed(m.sp500.change_5obs_pct)}${staleNote(m.sp500)}` : "unknown";
+  const dollar = m.dollar ? `${signed(m.dollar.change_5obs_pct)}${staleNote(m.dollar)}` : "unknown";
+  const staleMacro = Object.entries(m).filter(([, row]) => row && row.stale);
   const treasuryTotal = Number.isFinite(Number(treasury.total_holdings_btc))
     ? `${(Number(treasury.total_holdings_btc) / 1e6).toFixed(2)}M BTC`
     : "Awaiting snapshot";
@@ -258,7 +265,7 @@
           </table>
         </div>
         <p><strong>Consumer Exhaustion score:</strong> ${esc(consumer.score)} / 100 · ${esc(consumer.band)}. It raises panic vulnerability only when spending-income divergence, low saving and weak sentiment agree.</p>
-        <p class="emily-updated">Latest monthly observation set through ${esc(consumer.date)}. This is a slow-moving vulnerability signal, not evidence of active panic.</p>
+        <p class="emily-updated">Latest monthly observation set through ${esc(consumer.observation_date || consumer.date)}.${consumer.stale ? ` Stale carry-forward of the last verified print from ${esc(consumer.observation_date || consumer.date)}.` : ""} This is a slow-moving vulnerability signal, not evidence of active panic.</p>
         </div>
       </details>
 
@@ -301,7 +308,7 @@
           </table>
         </div>
         <p><strong>Equity–Rates Divergence score:</strong> ${esc(equityRates.score)} / 100 · ${esc(equityRates.band)}. ${esc(equityRates.interpretation)}</p>
-        <p class="emily-updated">Latest available observation: ${esc(equityRates.latest_date)}. This module contributes to panic vulnerability but never raises active panic by itself.</p>
+        <p class="emily-updated">Latest available observation: ${esc(equityRates.latest_date)}.${equityRates.stale ? ` FRED did not refresh, so this score reuses the last verified print from ${esc(equityRates.latest_date)}.` : ""} This module contributes to panic vulnerability but never raises active panic by itself.</p>
         </div>
       </details>
 
@@ -315,16 +322,16 @@
           <table class="emily-table">
             <thead><tr><th>Channel</th><th>Latest</th><th>Why it matters</th></tr></thead>
             <tbody>
-              <tr><td>Equity volatility</td><td>VIX ${esc(vix)}</td><td>A rapid rise shows fear spreading beyond crypto.</td></tr>
-              <tr><td>Credit</td><td>HY spread ${esc(hy)}</td><td>Widening credit spreads reduce the market's shock absorber.</td></tr>
-              <tr><td>Rates</td><td>10-year ${esc(ten)}</td><td>High long yields tighten financial conditions.</td></tr>
-              <tr><td>Energy</td><td>WTI ${esc(oil)}</td><td>An oil shock can revive inflation and policy stress.</td></tr>
-              <tr><td>Equities</td><td>Five-observation move ${esc(sp)}</td><td>Confirms or rejects broad risk-off transmission.</td></tr>
-              <tr><td>Dollar</td><td>Five-observation move ${esc(dollar)}</td><td>A fast dollar rise can drain global liquidity.</td></tr>
+              <tr><td>Equity volatility</td><td>VIX ${vix}</td><td>A rapid rise shows fear spreading beyond crypto.</td></tr>
+              <tr><td>Credit</td><td>HY spread ${hy}</td><td>Widening credit spreads reduce the market's shock absorber.</td></tr>
+              <tr><td>Rates</td><td>10-year ${ten}</td><td>High long yields tighten financial conditions.</td></tr>
+              <tr><td>Energy</td><td>WTI ${oil}</td><td>An oil shock can revive inflation and policy stress.</td></tr>
+              <tr><td>Equities</td><td>Five-observation move ${sp}</td><td>Confirms or rejects broad risk-off transmission.</td></tr>
+              <tr><td>Dollar</td><td>Five-observation move ${dollar}</td><td>A fast dollar rise can drain global liquidity.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="emily-updated">Latest available macro date: ${esc(model.latest_macro_date)}. Traditional-market feeds naturally lag on weekends and holidays.</p>
+        <p class="emily-updated">Latest available macro date: ${esc(model.latest_macro_date)}. ${staleMacro.length ? `FRED did not refresh. Carried stale prints: ${staleMacro.map(([key, row]) => `${esc(key)} from ${esc(row.observation_date || row.date)}`).join(" · ")}.` : "Traditional-market feeds naturally lag on weekends and holidays."}</p>
         </div>
       </details>
 
