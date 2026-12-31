@@ -126,6 +126,52 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(out["ledger"]["written"]["issued"], 0)
         self.assertEqual(out["executive"]["confidence_grade"], "D")
 
+    def test_live_price_move_after_close_does_not_block_issuance(self):
+        env = Env()
+        close = env.btc[-1][1]
+        live = close * 1.032
+        markets_path = env.data / "coingecko" / "markets.json"
+        markets = json.loads(markets_path.read_text())
+        for row in markets:
+            if row.get("id") == "bitcoin":
+                row["current_price"] = live
+        markets_path.write_text(json.dumps(markets))
+        emily = env.pub / "emily-live.js"
+        text = emily.read_text()
+        payload = json.loads(text[text.find("{"):text.rfind("}") + 1])
+        payload["crypto"]["btc_price_usd"] = live
+        emily.write_text("window.EMILY_LIVE=" + json.dumps(payload) + ";\n")
+        out = env.run(publish=True, skip_backtest=True)
+        close_rec = next(r for r in out["evidence"]["records"] if r["id"] == "coinmetrics:btc_close")
+        self.assertEqual(close_rec["metric"], "btc_daily_close_usd")
+        self.assertNotEqual(close_rec["corroboration"], "conflict")
+        self.assertFalse(out["challenger"]["blocked_issuance"])
+        self.assertGreater(out["ledger"]["written"]["issued"], 0)
+
+    def test_same_day_daily_close_conflict_blocks_issuance(self):
+        env = Env()
+        path = env.data / "coingecko" / "bitcoin-daily.csv"
+        rows = path.read_text().splitlines()
+        last = rows[-1].split(",")
+        last[1] = str(float(last[1]) * 1.05)
+        rows[-1] = ",".join(last)
+        path.write_text("\n".join(rows) + "\n")
+        out = env.run(publish=True, skip_backtest=True)
+        self.assertTrue(out["challenger"]["blocked_issuance"])
+        self.assertEqual(out["ledger"]["written"]["issued"], 0)
+        reason = out["challenger"]["findings"][0]["evidence"][0]
+        self.assertIn("conflicts with another source", reason)
+        self.assertIn("tolerance", reason)
+
+    def test_missing_daily_close_peer_fails_closed(self):
+        env = Env()
+        (env.data / "coingecko" / "bitcoin-daily.csv").unlink()
+        out = env.run(publish=True, skip_backtest=True)
+        self.assertTrue(out["challenger"]["blocked_issuance"])
+        self.assertEqual(out["ledger"]["written"]["issued"], 0)
+        reason = out["challenger"]["findings"][0]["evidence"][0]
+        self.assertIn("no comparable same-day daily close", reason)
+
     def test_future_dated_observations_are_ignored(self):
         env = Env()
         rows = [(NOW.date() - timedelta(days=i), 3.9) for i in range(400, 0, -1)] + [(NOW.date() + timedelta(days=3), 9.9)]

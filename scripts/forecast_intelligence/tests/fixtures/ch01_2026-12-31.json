@@ -1,0 +1,33 @@
+{
+  "note": "Recorded from the published Forecast Intelligence snapshot generated_at 2026-12-31T01:22:35Z and the matching on-disk daily caches. No live network.",
+  "generated_at": "2026-12-31T01:22:35Z",
+  "coinmetrics_priceusd": {
+    "field": "PriceUSD",
+    "day": "2026-12-30",
+    "value": 49853.6489930684,
+    "observed_at": "2026-12-31T00:00:00Z",
+    "api_time": "2026-12-30T00:00:00.000000000Z"
+  },
+  "coinmetrics_referencerateusd": {
+    "field": "ReferenceRateUSD",
+    "api_time": "2026-12-31T00:00:00.000000000Z",
+    "value": 49853.6489930684,
+    "note": "Community API labels ReferenceRateUSD one UTC day later than PriceUSD for the same close. The pipeline uses PriceUSD."
+  },
+  "coingecko_daily_close": {
+    "day": "2026-12-30",
+    "value": 49962.02764672835,
+    "chart_point_at": "2026-12-31T00:00:00Z"
+  },
+  "live_prints": {
+    "coingecko": {"id": "coingecko:btc", "value": 51494, "observed_at": "2026-12-31T01:21:54.000Z"},
+    "emily_coinpaprika": {"id": "emily:btc_price", "value": 51426.300258759664, "observed_at": "2026-12-31T01:04:36+00:00"},
+    "okx_mid": {"id": "okx:btc_mid", "value": 51466.149999999994, "observed_at": "2026-12-31T01:22:44Z"}
+  },
+  "published_conflict": {
+    "tolerance": 0.03,
+    "coinmetrics_vs_coingecko_live_divergence": 0.03186,
+    "coinmetrics_vs_okx_divergence": 0.03133,
+    "coinmetrics_vs_emily_divergence": 0.03058
+  }
+}
