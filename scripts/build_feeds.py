@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Build sitemap.xml and feed.xml from public/catalog.json. Free SEO / distribution surfaces."""
+"""Build sitemap.xml and feed.xml from public/catalog.json. Free SEO / distribution surfaces.
+
+Reads catalog.json. Never writes it. JSON data exports stay out of the sitemap;
+they are linked from the Forecast Intelligence HTML page instead.
+"""
 
 from __future__ import annotations
 
 import html
 import json
+import subprocess
 import xml.etree.ElementTree as ET
 from datetime import date as Date
 from email.utils import format_datetime
@@ -16,12 +21,71 @@ PUBLIC = ROOT / "public"
 SITE = "https://www.paramariboletter.com"
 CATALOG = PUBLIC / "catalog.json"
 
+# Indexable HTML pages that are not generated from the issue or case catalogs.
+STATIC_PAGES = (
+    ("/agents", "public/agents.html", "0.8"),
+    ("/charts", "public/charts.html", "0.75"),
+    ("/forecast-intelligence", "public/forecast-intelligence.html", "0.8"),
+    ("/btc-pengu-forecast-audit", "public/btc-pengu-forecast-audit.html", "0.8"),
+    ("/research-standards", "public/research-standards.html", "0.8"),
+    ("/market-data-downloader", "public/market-data-downloader.html", "0.7"),
+    ("/cases", "public/cases.html", "0.8"),
+    ("/emily", "public/emily.html", "0.85"),
+    ("/desk", "public/desk/index.html", "0.6"),
+)
+
 
 def load_issues() -> list[dict]:
     rows = json.loads(CATALOG.read_text())
     if not isinstance(rows, list):
         raise SystemExit("catalog.json must be a list of issues")
     return rows
+
+
+def iso_day(value: str | None) -> str | None:
+    if not value:
+        return None
+    day = str(value).strip()[:10]
+    try:
+        Date.fromisoformat(day)
+    except ValueError:
+        return None
+    return day
+
+
+def git_lastmod(rel: str) -> str | None:
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", rel],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return iso_day(out)
+
+
+def json_day(path: Path, *keys: str) -> str | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    if isinstance(data, list) and data:
+        data = data[-1]
+    if not isinstance(data, dict):
+        return None
+    for key in keys:
+        day = iso_day(data.get(key) if isinstance(data.get(key), str) else None)
+        if day:
+            return day
+    return None
+
+
+def page_lastmod(rel: str, *json_days: str | None) -> str | None:
+    days = [d for d in (git_lastmod(rel), *json_days) if d]
+    return max(days) if days else None
 
 
 def write_sitemap(issues: list[dict]) -> None:
@@ -35,15 +99,15 @@ def write_sitemap(issues: list[dict]) -> None:
         ET.SubElement(url, "priority").text = priority
 
     add(f"{SITE}/", issues[0]["date"] if issues else None, "1.0")
-    add(f"{SITE}/agents", None, "0.8")
-    add(f"{SITE}/charts", None, "0.75")
-    # Public methodology and evaluation pages support discoverability and transparency.
-    add(f"{SITE}/forecast-intelligence", None, "0.8")
-    add(f"{SITE}/research-standards", None, "0.8")
-    add(f"{SITE}/market-data-downloader", None, "0.7")
-    add(f"{SITE}/cases", None, "0.8")
-    add(f"{SITE}/emily", "2026-10-05", "0.85")
-    add(f"{SITE}/desk", None, "0.6")
+    fi_day = json_day(PUBLIC / "forecast-intelligence.json", "generated_at")
+    emily_day = json_day(PUBLIC / "emily-history.json", "updated_at")
+    for path, rel, priority in STATIC_PAGES:
+        extra = None
+        if path == "/forecast-intelligence":
+            extra = fi_day
+        elif path == "/emily":
+            extra = emily_day
+        add(f"{SITE}{path}", page_lastmod(rel, extra), priority)
     import build_topics
 
     for loc, lastmod in build_topics.sitemap_entries():

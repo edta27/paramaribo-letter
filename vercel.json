@@ -6,6 +6,42 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "paramaribo-letter.vercel.app" }],
+      "destination": "https://www.paramariboletter.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "paramaribo-letter.vercel.app" }],
+      "destination": "https://www.paramariboletter.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "paramaribo-letter-newsletter.vercel.app" }],
+      "destination": "https://www.paramariboletter.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "paramaribo-letter-newsletter.vercel.app" }],
+      "destination": "https://www.paramariboletter.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "paramariboletter.com" }],
+      "destination": "https://www.paramariboletter.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "paramariboletter.com" }],
+      "destination": "https://www.paramariboletter.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/marketing/:slug.md",
       "destination": "/marketing/:slug",
       "permanent": true

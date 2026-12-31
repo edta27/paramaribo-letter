@@ -1,0 +1,174 @@
+"""Sitemap, robots, and canonical-tag checks. No network."""
+
+from __future__ import annotations
+
+import json
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC = ROOT / "public"
+SITE = "https://www.paramariboletter.com"
+NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+REQUIRED_PATHS = (
+    "/",
+    "/agents",
+    "/charts",
+    "/forecast-intelligence",
+    "/btc-pengu-forecast-audit",
+    "/research-standards",
+    "/market-data-downloader",
+    "/cases",
+    "/emily",
+    "/desk",
+    "/topics",
+)
+
+PAGE_CANONICALS = {
+    "index.html": f"{SITE}/",
+    "agents.html": f"{SITE}/agents",
+    "charts.html": f"{SITE}/charts",
+    "forecast-intelligence.html": f"{SITE}/forecast-intelligence",
+    "btc-pengu-forecast-audit.html": f"{SITE}/btc-pengu-forecast-audit",
+    "research-standards.html": f"{SITE}/research-standards",
+    "market-data-downloader.html": f"{SITE}/market-data-downloader",
+    "cases.html": f"{SITE}/cases",
+    "emily.html": f"{SITE}/emily",
+    "desk/index.html": f"{SITE}/desk",
+    "topics/index.html": f"{SITE}/topics",
+}
+
+
+def sitemap_locs() -> list[str]:
+    tree = ET.parse(PUBLIC / "sitemap.xml")
+    return [node.text or "" for node in tree.findall(".//s:loc", NS)]
+
+
+def html_tag(html: str, pattern: str) -> str | None:
+    import re
+
+    match = re.search(pattern, html, re.IGNORECASE)
+    return match.group(1) if match else None
+
+
+class SitemapTests(unittest.TestCase):
+    def test_sitemap_is_valid_xml_on_canonical_host(self):
+        tree = ET.parse(PUBLIC / "sitemap.xml")
+        root = tree.getroot()
+        self.assertTrue(root.tag.endswith("urlset"))
+        locs = sitemap_locs()
+        self.assertGreaterEqual(len(locs), 60)
+        self.assertEqual(len(locs), len(set(locs)))
+        for loc in locs:
+            parsed = urlparse(loc)
+            self.assertEqual(parsed.scheme, "https", loc)
+            self.assertEqual(parsed.netloc, "www.paramariboletter.com", loc)
+            self.assertFalse(loc.endswith(".json"), loc)
+
+    def test_sitemap_includes_every_catalog_issue_and_research_page(self):
+        locs = set(sitemap_locs())
+        catalog = json.loads((PUBLIC / "catalog.json").read_text())
+        self.assertGreaterEqual(len(catalog), 40)
+        for issue in catalog:
+            self.assertIn(f"{SITE}/issue?id={issue['id']}", locs)
+        for path in REQUIRED_PATHS:
+            loc = f"{SITE}/" if path == "/" else f"{SITE}{path}"
+            self.assertIn(loc, locs)
+        cases = json.loads((PUBLIC / "cases" / "catalog.json").read_text())
+        for case in cases:
+            self.assertIn(f"{SITE}/case?id={case['id']}", locs)
+
+    def test_sitemap_lastmod_present_for_issues_and_audit(self):
+        tree = ET.parse(PUBLIC / "sitemap.xml")
+        by_loc = {}
+        for url in tree.findall("s:url", NS):
+            loc = (url.find("s:loc", NS).text or "")
+            lastmod = url.find("s:lastmod", NS)
+            by_loc[loc] = lastmod.text if lastmod is not None else None
+        catalog = json.loads((PUBLIC / "catalog.json").read_text())
+        latest = catalog[0]
+        self.assertEqual(by_loc[f"{SITE}/issue?id={latest['id']}"], latest["date"])
+        self.assertTrue(by_loc[f"{SITE}/btc-pengu-forecast-audit"])
+        self.assertTrue(by_loc[f"{SITE}/forecast-intelligence"])
+
+    def test_json_exports_are_linked_from_forecast_intelligence_html(self):
+        html = (PUBLIC / "forecast-intelligence.html").read_text()
+        self.assertIn('href="/forecast-intelligence.json"', html)
+        self.assertIn('href="/forecast-ledger.json"', html)
+        self.assertNotIn("/forecast-ledger.json", "".join(sitemap_locs()))
+        self.assertNotIn("/forecast-intelligence.json", "".join(sitemap_locs()))
+
+
+class RobotsTests(unittest.TestCase):
+    def test_robots_references_canonical_sitemap_and_allows_research(self):
+        robots = (PUBLIC / "robots.txt").read_text()
+        self.assertIn(f"Sitemap: {SITE}/sitemap.xml", robots)
+        self.assertIn("Allow: /", robots)
+        self.assertNotIn("Disallow: /issue?", robots)
+        self.assertNotIn("Disallow: /btc-pengu-forecast-audit", robots)
+        self.assertNotIn("Disallow: /agents", robots)
+        self.assertIn("Disallow: /issue-pages/", robots)
+
+
+class CanonicalTagTests(unittest.TestCase):
+    def _assert_page(self, rel: str, canonical: str) -> None:
+        html = (PUBLIC / rel).read_text()
+        found = html_tag(html, r'<link rel="canonical" href="([^"]+)"')
+        self.assertEqual(found, canonical, rel)
+        og = html_tag(html, r'property="og:url" content="([^"]+)"')
+        self.assertEqual(og, canonical, f"{rel} og:url")
+        self.assertNotIn("vercel.app", html)
+        self.assertNotIn('name="robots" content="noindex"', html)
+
+    def test_static_page_types_emit_matching_canonical_and_og_url(self):
+        for rel, canonical in PAGE_CANONICALS.items():
+            self._assert_page(rel, canonical)
+
+    def test_issue_and_case_pages_canonicalize_to_query_urls(self):
+        catalog = json.loads((PUBLIC / "catalog.json").read_text())
+        latest = catalog[0]["id"]
+        self._assert_page(
+            f"issue-pages/{latest}.html",
+            f"{SITE}/issue?id={latest}",
+        )
+        self._assert_page(
+            "case-pages/1972-sees-candies.html",
+            f"{SITE}/case?id=1972-sees-candies",
+        )
+
+    def test_topic_hubs_have_canonical_www_urls(self):
+        for path in (PUBLIC / "topics").glob("*.html"):
+            html = path.read_text()
+            canonical = html_tag(html, r'<link rel="canonical" href="([^"]+)"')
+            self.assertIsNotNone(canonical, path.name)
+            self.assertTrue(canonical.startswith(SITE + "/topics"), canonical)
+            og = html_tag(html, r'property="og:url" content="([^"]+)"')
+            self.assertEqual(og, canonical, path.name)
+
+    def test_shell_issue_and_case_templates_are_noindex(self):
+        for rel in ("issue.html", "case.html", "404.html"):
+            html = (PUBLIC / rel).read_text()
+            self.assertIn('name="robots" content="noindex"', html, rel)
+
+
+class GeneratorSafetyTests(unittest.TestCase):
+    def test_rebuild_keeps_host_policy_in_generated_middleware(self):
+        source = (ROOT / "scripts" / "render_issue_html.py").read_text()
+        self.assertIn("seo-host.mjs", source)
+        self.assertIn('matcher: ["/((?!_vercel/).*)"]', source)
+        middleware = (ROOT / "middleware.js").read_text()
+        self.assertIn('from "./seo-host.mjs"', middleware)
+        self.assertIn("2026-12-25-the-fifty-thousand-wick-printed", middleware)
+
+    def test_build_feeds_reads_catalog_and_does_not_write_it(self):
+        source = (ROOT / "scripts" / "build_feeds.py").read_text()
+        self.assertIn("Never writes it", source)
+        self.assertNotIn("CATALOG.write_text", source)
+        self.assertNotIn("--notify", source)
+
+
+if __name__ == "__main__":
+    unittest.main()

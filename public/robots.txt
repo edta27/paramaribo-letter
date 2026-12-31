@@ -3,5 +3,9 @@ Allow: /
 Disallow: /api/
 Disallow: /issue-pages/
 Disallow: /case-pages/
+Disallow: /write
+Disallow: /marketing
+Disallow: /subscribed
+Disallow: /unsubscribe
 
 Sitemap: https://www.paramariboletter.com/sitemap.xml
