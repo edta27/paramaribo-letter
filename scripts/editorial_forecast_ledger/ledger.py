@@ -14,7 +14,7 @@ from typing import Any, Sequence
 
 from .common import GENESIS, canonical_json, iso, sha256_hex
 
-EVENT_TYPES = {"note", "issue", "correction", "resolution"}
+EVENT_TYPES = {"note", "issue", "correction", "resolution", "flagged"}
 
 
 class LedgerIntegrityError(RuntimeError):
@@ -81,6 +81,9 @@ def fold(records: Sequence[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         payload = rec["payload"]
         etype = rec["type"]
         if etype == "note":
+            continue
+        if etype == "flagged":
+            # Flagged records stay in the chain and are never scored as forecasts.
             continue
         if etype == "issue":
             fid = payload["forecast_id"]

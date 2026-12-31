@@ -2,7 +2,8 @@
 
     python3 -m editorial_forecast_ledger verify
     python3 -m editorial_forecast_ledger validate [--flag-only] [--draft PATH]
-    python3 -m editorial_forecast_ledger resolve --prices PATH [--now ISO]
+    python3 -m editorial_forecast_ledger record-issues [--dry-run]
+    python3 -m editorial_forecast_ledger resolve --prices PATH [--now ISO] [--write] [--dry-run]
     python3 -m editorial_forecast_ledger score
     python3 -m editorial_forecast_ledger export
     python3 -m editorial_forecast_ledger extract-legacy
@@ -13,16 +14,23 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
-from .common import LEDGER_PATH, parse_time, utcnow
+from .common import LEDGER_PATH, PUBLIC_LEDGER_PATH, parse_time, utcnow
 from .export import export_public
 from .ledger import LedgerIntegrityError, fold, load
 from .legacy import write_register
 from .prices import load_price_file
 from .resolve import resolve_open
-from .schema import validate_correction, validate_forecast, validate_issue_timing, validate_resolution
+from .publish import PublishLedgerError, record_published_issues
+from .resolve_write import ResolveWriteError, write_resolutions
+from .schema import (
+    validate_correction,
+    validate_flagged,
+    validate_forecast,
+    validate_issue_timing,
+    validate_resolution,
+)
 from .scoring import summarize
 from .validate import load_draft, validate_draft_payload
 
@@ -48,11 +56,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 problems.append(f"seq {rec['seq']}: correction without original issue")
             else:
                 problems.extend(f"seq {rec['seq']}: {p}" for p in validate_correction(rec["payload"], original))
+        elif rec["type"] == "flagged":
+            problems.extend(f"seq {rec['seq']}: {p}" for p in validate_flagged(rec["payload"]))
         elif rec["type"] == "resolution":
             fid = rec["payload"].get("forecast_id")
             forecast = state.get(fid, {}).get("forecast")
             if forecast:
                 problems.extend(f"seq {rec['seq']}: {p}" for p in validate_resolution(rec["payload"], forecast))
+            else:
+                problems.append(f"seq {rec['seq']}: resolution for unknown or flagged forecast {fid}")
     print(f"records {len(records)} issued {len(state)} problems {len(problems)}")
     for item in problems:
         print(item)
@@ -73,27 +85,66 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _public_export_path(ledger_path: Path) -> Path:
+    if ledger_path.resolve() == LEDGER_PATH.resolve():
+        return PUBLIC_LEDGER_PATH
+    return ledger_path.with_name(ledger_path.stem + ".public.json")
+
+
+def cmd_record_issues(args: argparse.Namespace) -> int:
+    ledger_path = Path(args.ledger)
+    try:
+        result = record_published_issues(
+            ledger_path=ledger_path,
+            public_path=_public_export_path(ledger_path),
+            dry_run=args.dry_run,
+        )
+    except (PublishLedgerError, LedgerIntegrityError, json.JSONDecodeError) as exc:
+        print(f"record-issues failed: {exc}", file=sys.stderr)
+        return 1
+    mode = "dry-run" if args.dry_run else "write"
+    print(
+        f"{mode} planned {len(result['planned'])} written {result['written']} "
+        f"historical_skipped {len(result['skipped_historical'])} "
+        f"existing_skipped {len(result['skipped_existing'])}"
+    )
+    for item in result["planned"]:
+        print(f"{item['type']} {item['payload'].get('forecast_id')} freeze {item['recorded_at']}")
+        if item["type"] == "flagged":
+            for flag in item["payload"].get("flags") or []:
+                print(f"  flag: {flag}")
+    return 0
+
+
 def cmd_resolve(args: argparse.Namespace) -> int:
-    records = load(Path(args.ledger))
-    state = fold(records)
     prices = load_price_file(Path(args.prices))
     now = parse_time(args.now) if args.now else utcnow()
     if now is None:
         print("invalid --now", file=sys.stderr)
         return 1
     product = prices.get("product") or prices.get("asset") or "BTC-USD"
-    payloads = resolve_open(state, {product: prices, prices.get("asset", "BTC"): prices}, now)
-    print(json.dumps(payloads, indent=2))
-    if args.write:
-        print("refusing to write resolutions unless --write is used with a non-production ledger path", file=sys.stderr)
-        if Path(args.ledger).resolve() == LEDGER_PATH.resolve():
-            print("this command does not write the production editorial ledger", file=sys.stderr)
+    price_map = {product: prices, prices.get("asset", "BTC"): prices}
+    if args.write or args.dry_run:
+        try:
+            ledger_path = Path(args.ledger)
+            result = write_resolutions(
+                ledger_path=ledger_path,
+                public_path=_public_export_path(ledger_path),
+                prices_by_product=price_map,
+                now=now,
+                dry_run=args.dry_run or not args.write,
+                export=not args.no_export,
+            )
+        except (ResolveWriteError, LedgerIntegrityError, json.JSONDecodeError, KeyError) as exc:
+            print(f"resolve failed: {exc}", file=sys.stderr)
             return 1
-        from .ledger import append
-        for payload in payloads:
-            if payload.get("status") in {"resolved", "unscorable", "data_gap"}:
-                payload.setdefault("resolved_at", now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"))
-                append(Path(args.ledger), "resolution", payload, now)
+        print(json.dumps(result["planned"], indent=2))
+        print(f"{'dry-run' if result['dry_run'] else 'wrote'} {result['written']} resolutions")
+        return 0
+    records = load(Path(args.ledger))
+    state = fold(records)
+    payloads = resolve_open(state, price_map, now)
+    print(json.dumps(payloads, indent=2))
     return 0
 
 
@@ -103,6 +154,9 @@ def cmd_score(args: argparse.Namespace) -> int:
     for item in state.values():
         res = item.get("resolution") or {"status": "pending"}
         rows.append({"status": res.get("status") or "pending", "scores": res.get("scores")})
+    for rec in load(Path(args.ledger)):
+        if rec.get("type") == "flagged":
+            rows.append({"status": "unscorable", "scores": None})
     print(json.dumps(summarize(rows), indent=2))
     return 0
 
@@ -128,10 +182,14 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate")
     p_val.add_argument("--flag-only", action="store_true")
     p_val.add_argument("--draft")
+    p_rec = sub.add_parser("record-issues")
+    p_rec.add_argument("--dry-run", action="store_true")
     p_res = sub.add_parser("resolve")
     p_res.add_argument("--prices", required=True)
     p_res.add_argument("--now")
     p_res.add_argument("--write", action="store_true")
+    p_res.add_argument("--dry-run", action="store_true")
+    p_res.add_argument("--no-export", action="store_true")
     sub.add_parser("score")
     sub.add_parser("export")
     sub.add_parser("extract-legacy")
@@ -140,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = {
         "verify": cmd_verify,
         "validate": cmd_validate,
+        "record-issues": cmd_record_issues,
         "resolve": cmd_resolve,
         "score": cmd_score,
         "export": cmd_export,

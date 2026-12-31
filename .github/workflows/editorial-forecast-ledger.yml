@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/editorial_forecast_ledger/**'
+      - 'scripts/publish_letter.py'
       - 'research/editorial-forecast-ledger/**'
       - 'public/editorial-forecast-ledger.json'
       - 'public/editorial-forecast-legacy-register.json'

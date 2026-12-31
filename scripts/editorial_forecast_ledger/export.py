@@ -24,6 +24,14 @@ def export_public(ledger_path: Path = LEDGER_PATH, dest: Path = PUBLIC_LEDGER_PA
             "status": resolution.get("status") or "pending",
             "scores": resolution.get("scores"),
         })
+    for rec in records:
+        if rec.get("type") != "flagged":
+            continue
+        rows.append({
+            "forecast_id": rec["payload"].get("forecast_id"),
+            "status": "unscorable",
+            "scores": None,
+        })
     payload = {
         "ledger": "editorial-forecast-ledger",
         "ledger_version": LEDGER_VERSION,

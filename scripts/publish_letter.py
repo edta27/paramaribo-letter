@@ -11,6 +11,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 LETTER = ROOT / "public"
 ISSUES = LETTER / "issues"
 IMAGES = LETTER / "images"
@@ -105,6 +108,11 @@ def add_issue(args: argparse.Namespace) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Publish a letter issue without deleting older ones")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild catalog.js from public/issues/")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Plan catalog rebuild and editorial ledger writes without writing files",
+    )
     parser.add_argument("--title")
     parser.add_argument("--dek", default="")
     parser.add_argument("--kicker", default="")
@@ -120,8 +128,32 @@ def main() -> int:
         help="After rebuild, email subscribers via scripts/notify_subscribers.py (needs NOTIFY_SECRET)",
     )
     args = parser.parse_args()
+    if args.notify and args.dry_run:
+        raise SystemExit("refusing --notify during --dry-run")
+    from editorial_forecast_ledger.publish import PublishLedgerError, record_published_issues
+
+    if args.dry_run:
+        if args.title:
+            print("dry-run: issue files, catalog, and ledger would be written; nothing changed")
+        try:
+            result = record_published_issues(dry_run=True)
+        except PublishLedgerError as exc:
+            raise SystemExit(f"editorial ledger dry-run failed: {exc}") from exc
+        print(
+            f"dry-run editorial ledger planned {len(result['planned'])} "
+            f"historical_skipped {len(result['skipped_historical'])}"
+        )
+        for item in result["planned"]:
+            print(f"  {item['type']} {item['payload'].get('forecast_id')}")
+        return 0
     if args.title:
         add_issue(args)
+    try:
+        ledger_result = record_published_issues(dry_run=False)
+    except PublishLedgerError as exc:
+        raise SystemExit(f"editorial ledger publish failed: {exc}") from exc
+    if ledger_result["written"]:
+        print(f"editorial ledger appended {ledger_result['written']} prospective records")
     write_catalog(list_issues())
     import render_issue_html
 

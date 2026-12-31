@@ -9,6 +9,11 @@ The live editorial ledger is prospective. A forecast belongs in it only if it is
 recorded before or at publication, with a measurable event and a fixed evaluation
 horizon. Historical issues are not backfilled.
 
+`scripts/publish_letter.py` records those forecasts at publish/freeze time, before
+any outcome is known. `--rebuild` does the same for a newly added issue. Issues
+listed in `research/editorial-forecast-ledger/historical-issue-ids.json` are
+skipped.
+
 ## Files
 
 | Path | Role |
@@ -16,6 +21,7 @@ horizon. Historical issues are not backfilled.
 | `research/editorial-forecast-ledger/ledger.jsonl` | Canonical append-only hash chain. Not deployed (`.vercelignore` excludes `/research`). |
 | `public/editorial-forecast-ledger.json` | Public export of the same chain. Served as a static file. Not linked from navigation or the sitemap in this change. |
 | `research/editorial-forecast-ledger/legacy-register.json` | Quoted historical editorial forecasts. Not part of the live chain. |
+| `research/editorial-forecast-ledger/historical-issue-ids.json` | Issue IDs published before the ledger opened. Never backfilled. |
 | `public/editorial-forecast-legacy-register.json` | Public copy of the legacy register. Also not added to navigation or the sitemap. |
 | `docs/editorial-forecast-ledger.md` | Field definitions and operating rules. |
 
@@ -37,6 +43,9 @@ Record types:
 
 - `note` — ledger opening or other non-forecast annotation
 - `issue` — a forecast recorded before or at publication
+- `flagged` — a published quantitative forecast that lacks a measurable event,
+  fixed horizon, or resolution source. Stored as unscorable. Conditions are not
+  invented.
 - `correction` — a new dated entry; the original line is never edited
 - `resolution` — outcome, evidence and scores after the horizon ends
 
@@ -134,8 +143,61 @@ event, a fixed horizon, a resolution source, or probabilities that match the
 declared structure. `--flag-only` prints the same problems and exits 0 so a
 draft can be reviewed without blocking.
 
+## Publish-time recording
+
+Future issues should ship structured forecasts in
+`public/issues/{id}.forecasts.json`:
+
+```json
+{
+  "freeze_at": "2027-01-02T14:05:00Z",
+  "forecasts": [{ "forecast_id": "ED-…", "horizon": { "start": "…Z", "end": "…Z" } }]
+}
+```
+
+The same list may also live on the issue JSON as `editorial_forecasts`. The
+freeze clock may be `freeze_at` on the sidecar or issue JSON, or an As-of UTC
+time in the issue body. A missing freeze timestamp fails closed.
+
+When `scripts/publish_letter.py` publishes or rebuilds:
+
+1. Historical issue IDs are skipped. They stay in the legacy register only.
+2. Structured forecasts that validate are appended as `issue` records with
+   `recorded_at` equal to the freeze timestamp.
+3. Forecasts that lack a measurable event, fixed horizon, or resolution source
+   are appended as `flagged` records. The submitted draft is stored as published.
+   Missing conditions are not filled in.
+4. Invalid probabilities, duplicate IDs, a freeze before the ledger opened, or a
+   rewrite of an already recorded forecast fail closed and abort the publish.
+5. Existing JSONL lines, the genesis note, and the legacy register are never
+   edited or reordered.
+
+```bash
+python3 scripts/publish_letter.py --dry-run
+PYTHONPATH=scripts python3 -m editorial_forecast_ledger record-issues --dry-run
+```
+
+`--dry-run` plans the ledger writes and does not change `public/catalog.json`,
+issue files, or the ledger. Do not pass `--notify` unless a subscriber send is
+intended.
+
+## Resolution after the horizon
+
+Resolution reads a recorded price file. Tests do not open a network connection.
+A forecast stays pending until `horizon.end`. Flagged records are never scored.
+
+```bash
+PYTHONPATH=scripts python3 -m editorial_forecast_ledger resolve --prices path/to/closes.json --now 2027-01-08T00:00:00Z --dry-run
+PYTHONPATH=scripts python3 -m editorial_forecast_ledger resolve --prices path/to/closes.json --now 2027-01-08T00:00:00Z --write
+```
+
+`--write` appends `resolution` records for due forecasts only, using the existing
+Brier, log-score, uniform baseline, and climatology baseline. It then regenerates
+`public/editorial-forecast-ledger.json`. Pending rows are not written.
+
 ## What this ledger does not do
 
 - It does not modify historical issues, `public/catalog.json`, or the FI ledger.
 - It does not score Issue 40 or any other already published issue.
 - It does not claim calibration from a small sample.
+- It does not invent a horizon, venue, or close rule for a flagged draft.

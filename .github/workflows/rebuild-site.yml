@@ -49,7 +49,7 @@ jobs:
           git config user.name "site-rebuild-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf scripts/__pycache__
-          git add -A public middleware.js
+          git add -A public middleware.js research/editorial-forecast-ledger
           if git diff --staged --quiet; then
             echo "Generated pages already up to date"
             exit 0
