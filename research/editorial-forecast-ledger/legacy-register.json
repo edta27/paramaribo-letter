@@ -1,0 +1,3019 @@
+{
+  "register": "editorial-forecast-legacy",
+  "purpose": "Published editorial forecasts quoted from repository issue HTML. These records were not entered in the prospective ledger at publication. No horizon was invented. No outcome or score is assigned.",
+  "live_ledger": "research/editorial-forecast-ledger/ledger.jsonl",
+  "issue_count": 40,
+  "issues_with_extracted_forecasts": 34,
+  "issues": [
+    {
+      "issue_id": "2026-08-22-the-window",
+      "issue_slug": "2026-08-22-the-window",
+      "issue_date": "2026-08-22",
+      "kicker": "Vol. 1 · Issue 01",
+      "title": "The crash is a window, not a date",
+      "source_page": "public/issue-pages/2026-08-22-the-window.html",
+      "source_body": "public/issues/2026-08-22-the-window.body.html",
+      "horizon_quotes": [
+        "weights through 16 September were twenty / fifty / thirty, bull / base / bear",
+        "through 16 September were twenty / fifty / thirty, bull / base / bear."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty, bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-24-second-probe",
+      "issue_slug": "2026-08-24-second-probe",
+      "issue_date": "2026-08-24",
+      "kicker": "Vol. 1 · Issue 02",
+      "title": "A second probe of eighty",
+      "source_page": "public/issue-pages/2026-08-24-second-probe.html",
+      "source_body": "public/issues/2026-08-24-second-probe.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-25-bang-stopped",
+      "issue_slug": "2026-08-25-bang-stopped",
+      "issue_date": "2026-08-25",
+      "kicker": "Vol. 1 · Issue 03",
+      "title": "His short is already dead",
+      "source_page": "public/issue-pages/2026-08-25-bang-stopped.html",
+      "source_body": "public/issues/2026-08-25-bang-stopped.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-26-full-bench",
+      "issue_slug": "2026-08-26-full-bench",
+      "issue_date": "2026-08-26",
+      "kicker": "Vol. 1 · Issue 04",
+      "title": "The bench on Bang, hours before Nvidia",
+      "source_page": "public/issue-pages/2026-08-26-full-bench.html",
+      "source_body": "public/issues/2026-08-26-full-bench.body.html",
+      "horizon_quotes": [
+        "Weights through 16 September Bull 20: never tags 72",
+        "through 16 September Bull 20: never tags 72."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bull 20:",
+          "label": "Bull",
+          "published_probability_pct": 20.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Base 50:",
+          "label": "Base",
+          "published_probability_pct": 50.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bear 30:",
+          "label": "Bear",
+          "published_probability_pct": 30.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-27-after-the-prints",
+      "issue_slug": "2026-08-27-after-the-prints",
+      "issue_date": "2026-08-27",
+      "kicker": "Vol. 1 · Issue 05",
+      "title": "The prints landed. The box did not move.",
+      "source_page": "public/issue-pages/2026-08-27-after-the-prints.html",
+      "source_body": "public/issues/2026-08-27-after-the-prints.body.html",
+      "horizon_quotes": [
+        "weights through 16 September stay twenty / fifty / thirty, bull / base / bear",
+        "through 16 September stay twenty / fifty / thirty, bull / base / bear."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty, bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-27-september-box",
+      "issue_slug": "2026-08-27-september-box",
+      "issue_date": "2026-08-27",
+      "kicker": "Vol. 1 · Issue 06",
+      "title": "September is a box, not a date",
+      "source_page": "public/issue-pages/2026-08-27-september-box.html",
+      "source_body": "public/issues/2026-08-27-september-box.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty-five / twenty-five, bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 55.0,
+            "bear": 25.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-warsh-morning",
+      "issue_slug": "2026-08-28-warsh-morning",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 07",
+      "title": "Warsh morning: Nvidia is done, the box is not",
+      "source_page": "public/issue-pages/2026-08-28-warsh-morning.html",
+      "source_body": "public/issues/2026-08-28-warsh-morning.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-what-voo-owns",
+      "issue_slug": "2026-08-28-what-voo-owns",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 08 · Desk",
+      "title": "Desk note: VOO already owns the Nvidia day",
+      "source_page": "public/issue-pages/2026-08-28-what-voo-owns.html",
+      "source_body": "public/issues/2026-08-28-what-voo-owns.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-x-bang-scalp-long",
+      "issue_slug": "2026-08-28-x-bang-scalp-long",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 09",
+      "title": "Bang’s 77,777 long is a limit, not a chase",
+      "source_page": "public/issue-pages/2026-08-28-x-bang-scalp-long.html",
+      "source_body": "public/issues/2026-08-28-x-bang-scalp-long.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-y-thirty-eight-floor",
+      "issue_slug": "2026-08-28-y-thirty-eight-floor",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 10",
+      "title": "$38k is a viral line, not a measured bottom",
+      "source_page": "public/issue-pages/2026-08-28-y-thirty-eight-floor.html",
+      "source_body": "public/issues/2026-08-28-y-thirty-eight-floor.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-z-warsh-social-tape",
+      "issue_slug": "2026-08-28-z-warsh-social-tape",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 11",
+      "title": "Warsh printed. Social still wants 71k or 100k.",
+      "source_page": "public/issue-pages/2026-08-28-z-warsh-social-tape.html",
+      "source_body": "public/issues/2026-08-28-z-warsh-social-tape.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty-five / forty-five / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 25.0,
+            "base": 45.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-28-zz-bang-clear-map",
+      "issue_slug": "2026-08-28-zz-bang-clear-map",
+      "issue_date": "2026-08-28",
+      "kicker": "Vol. 1 · Issue 12",
+      "title": "Bang’s clear map: 78.8k, then 71.7–72.3k",
+      "source_page": "public/issue-pages/2026-08-28-zz-bang-clear-map.html",
+      "source_body": "public/issues/2026-08-28-zz-bang-clear-map.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-30-stall-not-a-floor",
+      "issue_slug": "2026-08-30-stall-not-a-floor",
+      "issue_date": "2026-08-30",
+      "kicker": "Vol. 1 · Issue 13",
+      "title": "The $77–80k stall is not a floor",
+      "source_page": "public/issue-pages/2026-08-30-stall-not-a-floor.html",
+      "source_body": "public/issues/2026-08-30-stall-not-a-floor.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bull (20%)",
+          "label": "Bull",
+          "published_probability_pct": 20.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Base (45%)",
+          "label": "Base",
+          "published_probability_pct": 45.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bear (35%)",
+          "label": "Bear",
+          "published_probability_pct": 35.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / forty-five / thirty-five , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 45.0,
+            "bear": 35.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-31-two-tapes",
+      "issue_slug": "2026-08-31-two-tapes",
+      "issue_date": "2026-08-31",
+      "kicker": "Vol. 1 · Issue 14",
+      "title": "Two tapes: AI bid, Bitcoin still in the $77–80k stall",
+      "source_page": "public/issue-pages/2026-08-31-two-tapes.html",
+      "source_body": "public/issues/2026-08-31-two-tapes.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bull (20%)",
+          "label": "Bull",
+          "published_probability_pct": 20.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Base (50%)",
+          "label": "Base",
+          "published_probability_pct": 50.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bear (30%)",
+          "label": "Bear",
+          "published_probability_pct": 30.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bull (30%)",
+          "label": "Bull",
+          "published_probability_pct": 30.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_named_weight",
+          "quote": "Bear (20%)",
+          "label": "Bear",
+          "published_probability_pct": 20.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "prose_bull_base_bear",
+          "quote": "twenty / fifty / thirty , bull / base / bear",
+          "published_probability_pct": {
+            "bull": 20.0,
+            "base": 50.0,
+            "bear": 30.0
+          },
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-08-31-zz-price-of-waiting",
+      "issue_slug": "2026-08-31-zz-price-of-waiting",
+      "issue_date": "2026-08-31",
+      "kicker": "Vol. 1 · Issue 15",
+      "title": "The price of waiting: what See’s teaches about Bitcoin near $79k",
+      "source_page": "public/issue-pages/2026-08-31-zz-price-of-waiting.html",
+      "source_body": "public/issues/2026-08-31-zz-price-of-waiting.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-01-crash-stack-on-trial",
+      "issue_slug": "2026-09-01-crash-stack-on-trial",
+      "issue_date": "2026-09-01",
+      "kicker": "Vol. 1 · Issue 16",
+      "title": "The crash stack on trial: waiting near $79k is not a $46k ticket",
+      "source_page": "public/issue-pages/2026-09-01-crash-stack-on-trial.html",
+      "source_body": "public/issues/2026-09-01-crash-stack-on-trial.body.html",
+      "horizon_quotes": [
+        "through ~30 Sep / FOMC week",
+        "Horizon soft; reassess on Daily closes."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Base case — 55%",
+          "published_probability_pct": 55.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Bear case — 30%",
+          "published_probability_pct": 30.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Panic / tail case — 15%",
+          "published_probability_pct": 15.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "Event",
+            "Desk touch probability"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "Event": "BTC $72k",
+                "Desk touch probability": "~40%"
+              }
+            },
+            {
+              "published_cells": {
+                "Event": "BTC $60k",
+                "Desk touch probability": "~25%"
+              }
+            },
+            {
+              "published_cells": {
+                "Event": "BTC $50k",
+                "Desk touch probability": "~15%"
+              }
+            },
+            {
+              "published_cells": {
+                "Event": "BTC $46k",
+                "Desk touch probability": "~12%"
+              }
+            },
+            {
+              "published_cells": {
+                "Event": "BTC ~$40k",
+                "Desk touch probability": "~5%"
+              }
+            },
+            {
+              "published_cells": {
+                "Event": "October-2025-style sudden liquidation / dislocation",
+                "Desk touch probability": "~15%"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "PENGU touch (conditional on BTC ~$46k)",
+            "Desk probability"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "$0.0025",
+                "Desk probability": "~55%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "$0.00188",
+                "Desk probability": "~40%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "$0.0015",
+                "Desk probability": "~30%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "$0.0012",
+                "Desk probability": "~20%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "$0.0010",
+                "Desk probability": "~15%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch (conditional on BTC ~$46k)": "Below $0.0010",
+                "Desk probability": "~10%"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-02-four-year-cycle-on-trial",
+      "issue_slug": "2026-09-02-four-year-cycle-on-trial",
+      "issue_date": "2026-09-02",
+      "kicker": "Vol. 1 · Issue 17",
+      "title": "Four-year cycle on trial: is 2026 rhyming with 2018 — or has Bitcoin changed?",
+      "source_page": "public/issue-pages/2026-09-02-four-year-cycle-on-trial.html",
+      "source_body": "public/issues/2026-09-02-four-year-cycle-on-trial.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Base — 50%",
+          "published_probability_pct": 50.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Bear — 35%",
+          "published_probability_pct": 35.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "heading_scenario_weight",
+          "quote": "Panic — 15%",
+          "published_probability_pct": 15.0,
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "Level",
+            "Touch (desk)",
+            "Expected reaction",
+            "Confirms continuation lower",
+            "Invalidates continuation",
+            "Path style"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "Level": "~$77k (live)",
+                "Touch (desk)": "~70% already tagged / retesting",
+                "Expected reaction": "Two-way if held on Daily",
+                "Confirms continuation lower": "Daily acceptance below",
+                "Invalidates continuation": "Daily reclaim/hold $80k",
+                "Path style": "Orderly unless books thin"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "$75.6k",
+                "Touch (desk)": "~48%",
+                "Expected reaction": "Channel-fail magnet",
+                "Confirms continuation lower": "Acceptance below after $77k Daily lose",
+                "Invalidates continuation": "Fast reclaim above $77–78k",
+                "Path style": "Mostly orderly"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "$71.7–72.3k",
+                "Touch (desk)": "~45%",
+                "Expected reaction": "Bang deeper TP / bias zone",
+                "Confirms continuation lower": "Daily acceptance below ~$72k",
+                "Invalidates continuation": "Reclaim and hold $78.8k+",
+                "Path style": "Can turn nonlinear if leverage"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "Low-$60ks",
+                "Touch (desk)": "~28%",
+                "Expected reaction": "Retest of prior low region",
+                "Confirms continuation lower": "Breakdown of $72k with stress",
+                "Invalidates continuation": "Structure holds $72k and reclaims $80k",
+                "Path style": "Mixed"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "$50k",
+                "Touch (desk)": "~16%",
+                "Expected reaction": "Panic / macro stress node",
+                "Confirms continuation lower": "$60s fail with flow/vol",
+                "Invalidates continuation": "No $60s acceptance",
+                "Path style": "Often nonlinear"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "$46k",
+                "Touch (desk)": "see horizons below",
+                "Expected reaction": "Deep crash node",
+                "Confirms continuation lower": "Stacked stress + $50k",
+                "Invalidates continuation": "Two Dailies >$80k, no $72k tag",
+                "Path style": "Tail / cascade"
+              }
+            },
+            {
+              "published_cells": {
+                "Level": "~$40k",
+                "Touch (desk)": "~6%",
+                "Expected reaction": "Disorderly tail",
+                "Confirms continuation lower": "Full liquidity failure",
+                "Invalidates continuation": "Any held reclaim of mid-structure",
+                "Path style": "Nonlinear"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "Item",
+            "Old",
+            "New",
+            "Direction",
+            "New evidence",
+            "Confidence"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "Item": "Base",
+                "Old": "55%",
+                "New": "50%",
+                "Direction": "Down",
+                "New evidence": "24h low $76,454 tests through talked $77k floor",
+                "Confidence": "Medium — still no Daily acceptance"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "Bear",
+                "Old": "30%",
+                "New": "35%",
+                "Direction": "Up",
+                "New evidence": "Same $77k test; majors soft with BTC",
+                "Confidence": "Medium"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "Panic / tail",
+                "Old": "15%",
+                "New": "15%",
+                "Direction": "Unchanged",
+                "New evidence": "No new OI/funding/ETF cascade evidence",
+                "Confidence": "High that we should not invent a cascade"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC $72k touch",
+                "Old": "~40%",
+                "New": "~45%",
+                "Direction": "Up",
+                "New evidence": "Floor test raises process-path odds",
+                "Confidence": "Medium"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC $60k touch",
+                "Old": "~25%",
+                "New": "~28%",
+                "Direction": "Up",
+                "New evidence": "Inherited from higher $72k odds",
+                "Confidence": "Low–medium"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC $50k touch",
+                "Old": "~15%",
+                "New": "~16%",
+                "Direction": "Up slightly",
+                "New evidence": "Inherited; no new stress series",
+                "Confidence": "Low"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC $46k (Sep/FOMC)",
+                "Old": "~12%",
+                "New": "~13%",
+                "Direction": "Up slightly",
+                "New evidence": "Floor test only",
+                "Confidence": "Low"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC $46k (through Q4 2026)",
+                "Old": "(not frozen separately)",
+                "New": "~22%",
+                "Direction": "New longer-horizon line",
+                "New evidence": "Longer time + cycle prior as weak additive",
+                "Confidence": "Low — tiny sample"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "BTC ~$40k",
+                "Old": "~5%",
+                "New": "~6%",
+                "Direction": "Up slightly",
+                "New evidence": "Inherited tail",
+                "Confidence": "Low"
+              }
+            },
+            {
+              "published_cells": {
+                "Item": "Oct-2025-style dislocation",
+                "Old": "~15%",
+                "New": "~15%",
+                "Direction": "Unchanged",
+                "New evidence": "No pulled liq map",
+                "Confidence": "High we should not raise it on narrative"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "Question",
+            "Desk"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "Question": "Probability low-$60ks were already the cycle bottom",
+                "Desk": "~40%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "Probability ~$60k → ~$80k was primarily a bear-market relief rally",
+                "Desk": "~35%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "Probability four-year cycle remains materially useful",
+                "Desk": "~35%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "Probability four-year cycle has structurally weakened",
+                "Desk": "~45%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "Probability of a major Q4 BTC decline",
+                "Desk": "~40%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC $72k touch",
+                "Desk": "~45%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC $60k touch",
+                "Desk": "~28%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC $50k touch",
+                "Desk": "~16%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC $46k through Sep/FOMC horizon",
+                "Desk": "~13%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC $46k through end of Q4 2026",
+                "Desk": "~22%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "BTC ~$40k touch",
+                "Desk": "~6%"
+              }
+            },
+            {
+              "published_cells": {
+                "Question": "Sudden nonlinear liquidation event",
+                "Desk": "~15%"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "If S&P…",
+            "BTC $46k touch (desk, through Q4)"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "If S&P…": "Falls 5–10%",
+                "BTC $46k touch (desk, through Q4)": "~18%"
+              }
+            },
+            {
+              "published_cells": {
+                "If S&P…": "Falls 10–15%",
+                "BTC $46k touch (desk, through Q4)": "~28%"
+              }
+            },
+            {
+              "published_cells": {
+                "If S&P…": "Falls 15–20%",
+                "BTC $46k touch (desk, through Q4)": "~40%"
+              }
+            },
+            {
+              "published_cells": {
+                "If S&P…": "Falls 20–25% rapidly",
+                "BTC $46k touch (desk, through Q4)": "~55%"
+              }
+            },
+            {
+              "published_cells": {
+                "If S&P…": "Falls >25% with credit/liquidity stress",
+                "BTC $46k touch (desk, through Q4)": "~70%"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        },
+        {
+          "kind": "published_probability_table",
+          "headers": [
+            "PENGU touch",
+            "Desk probability"
+          ],
+          "rows": [
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00333",
+                "Desk probability": "~60%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00288",
+                "Desk probability": "~52%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00250",
+                "Desk probability": "~48%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00188",
+                "Desk probability": "~38%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00168",
+                "Desk probability": "~32%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00150",
+                "Desk probability": "~28%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00120",
+                "Desk probability": "~20%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "$0.00100",
+                "Desk probability": "~15%"
+              }
+            },
+            {
+              "published_cells": {
+                "PENGU touch": "Below $0.00100",
+                "Desk probability": "~10%"
+              }
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-03-yen-carry-sleeve",
+      "issue_slug": "2026-09-03-yen-carry-sleeve",
+      "issue_date": "2026-09-03",
+      "kicker": "Vol. 1 · Issue 18",
+      "title": "Japan hit 3%. The yen ripped. Bitcoin did not act like a carry trade.",
+      "source_page": "public/issue-pages/2026-09-03-yen-carry-sleeve.html",
+      "source_body": "public/issues/2026-09-03-yen-carry-sleeve.body.html",
+      "horizon_quotes": [
+        "Three scenarios through 30 September (post Round 2) Desk freeze after gap-fill (corr panel + Sep 3 experiment + quiet funding/stables)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Base — dual-beta chop",
+                "Weight": "50%",
+                "Path": "BTC mostly two-way; DXY/risk owns daily; yen loads headlines only; BOJ without cascade",
+                "Confirm": "Corr panel stays near zero / DXY-led; funding/stables quiet",
+                "Invalidate": "Return corr BTC–USDJPY flips sustainably positive with BTC down on yen-strength days"
+              },
+              "published_probability_pct": 50.0,
+              "published_weight_text": "50%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear — episodic unwind",
+                "Weight": "30%",
+                "Path": "Hawkish BOJ / disorderly yen → cross-asset de-grossing; BTC sold as 24/7 liquidity",
+                "Confirm": "USDJPY ↓ hard with BTC ↓ and funding/OI stress; preferably while DXY is not also collapsing",
+                "Invalidate": "Yen rips again and BTC ignores it (Sep 3 repeat)"
+              },
+              "published_probability_pct": 30.0,
+              "published_weight_text": "30%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bull — BOJ relief / dollar ease",
+                "Weight": "20%",
+                "Path": "Hold or dovish path; USDJPY stabilizes; BTC trades as risk/dollar asset higher",
+                "Confirm": "BOJ hold + USDJPY stable/higher + no stablecoin drain",
+                "Invalidate": "Hawkish surprise + yen disorder + BTC break of structure"
+              },
+              "published_probability_pct": 20.0,
+              "published_weight_text": "20%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-04-eighty-one-probe",
+      "issue_slug": "2026-09-04-eighty-one-probe",
+      "issue_date": "2026-09-04",
+      "kicker": "Vol. 1 · Issue 19",
+      "title": "$82k and $77k in the same day is a probe, not a stall break",
+      "source_page": "public/issue-pages/2026-09-04-eighty-one-probe.html",
+      "source_body": "public/issues/2026-09-04-eighty-one-probe.body.html",
+      "horizon_quotes": [
+        "Three scenarios through 16 September Desk freeze after the live pull",
+        "through 16 September Desk freeze after the live pull.",
+        "through 16 September 2026 (FOMC week)."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Base — probe / chop",
+                "Weight": "50%",
+                "Path": "Repeat $81–82k tests without Daily acceptance through $81.5k; $77–81k two-way into FOMC week",
+                "Confirm": "Closes cluster under $81.5k; $80k optional weak tick only",
+                "Invalidate": "Two Daily closes >$81.5k holding $80k"
+              },
+              "published_probability_pct": 50.0,
+              "published_weight_text": "50%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear — fail the reclaim",
+                "Weight": "30%",
+                "Path": "Reject $81–82k; Daily lose $80k then $77k → $75.6k → $71.7–72.3k",
+                "Confirm": "Daily close <$77k",
+                "Invalidate": "Daily hold >$80k then close >$81.5k"
+              },
+              "published_probability_pct": 30.0,
+              "published_weight_text": "30%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bull — stall break",
+                "Weight": "20%",
+                "Path": "Daily hold >$80k and Daily close/hold >$81–81.5k; then extension above $82.1k is allowed",
+                "Confirm": "Two Dailies >$81.5k, retest holds $80k",
+                "Invalidate": "Close back <$80k after the probe"
+              },
+              "published_probability_pct": 20.0,
+              "published_weight_text": "20%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-06-may-highs-still-live",
+      "issue_slug": "2026-09-06-may-highs-still-live",
+      "issue_date": "2026-09-06",
+      "kicker": "Vol. 1 · Issue 20",
+      "title": "May's $82.8k weekly high is still unprinted",
+      "source_page": "public/issue-pages/2026-09-06-may-highs-still-live.html",
+      "source_body": "public/issues/2026-09-06-may-highs-still-live.body.html",
+      "horizon_quotes": [
+        "Three scenarios through 27 September Desk freeze after the live pull",
+        "Through 16 September, Issue 19’s two Daily gates are still the stall ladder."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Base — chop / local-high sweeps",
+                "Weight": "50%",
+                "Path": "Repeat $80–82.3k tests without a weekly close through May $82,792; $77–82k two-way through CPI/FOMC",
+                "Confirm": "Closes cluster under $81.5k; weekly high stays below $82,792",
+                "Invalidate": "Two Daily closes >$81.5k holding $80k, then weekly close >$82,792"
+              },
+              "published_probability_pct": 50.0,
+              "published_weight_text": "50%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear — $74–76k first",
+                "Weight": "30%",
+                "Path": "Daily lose $77k → $75.6k / $74–76k sweep, then the inherited $71.7–72.3k map if $75.6k fails",
+                "Confirm": "Daily close <$77k",
+                "Invalidate": "Daily hold >$80k then two Dailies >$81.5k"
+              },
+              "published_probability_pct": 30.0,
+              "published_weight_text": "30%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bull — clean May break",
+                "Weight": "20%",
+                "Path": "Reclaim $80k, two Dailies >$81.5k holding $80k, then weekly close through $82,792 and continuation",
+                "Confirm": "Weekly close >$82,792 after the Daily ladder",
+                "Invalidate": "Daily close back <$80k after the reclaim, or Daily <$77k"
+              },
+              "published_probability_pct": 20.0,
+              "published_weight_text": "20%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-07-crash-is-the-tail",
+      "issue_slug": "2026-09-07-crash-is-the-tail",
+      "issue_date": "2026-09-07",
+      "kicker": "Vol. 1 · Issue 21",
+      "title": "Crash is the tail, not the base",
+      "source_page": "public/issue-pages/2026-09-07-crash-is-the-tail.html",
+      "source_body": "public/issues/2026-09-07-crash-is-the-tail.body.html",
+      "horizon_quotes": [
+        "Three scenarios through 27 September Desk freeze after the live pull"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Base — no crash / chop",
+                "Weight": "45%",
+                "Path": "$77–82k two-way; local-high sweeps; May $82,792 still unprinted",
+                "Confirm": "Daily closes hold >$77k; weekly high stays below $82,792",
+                "Invalidate": "Daily close <$77k, or two Dailies >$81.5k holding $80k then weekly close >$82,792"
+              },
+              "published_probability_pct": 45.0,
+              "published_weight_text": "45%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Correction, not crash",
+                "Weight": "40%",
+                "Path": "10–20% toward $74–76k / $71.7–72.3k; 2026 low $57,748 still holds",
+                "Confirm": "Daily close <$77k without acceptance through $57,748",
+                "Invalidate": "Daily close <$57,748, or two Dailies >$81.5k holding $80k"
+              },
+              "published_probability_pct": 40.0,
+              "published_weight_text": "40%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Crash — new cycle low",
+                "Weight": "15%",
+                "Path": "Daily acceptance through $57,748; Issue 16 $46k tail can be discussed only after that print",
+                "Confirm": "Daily close <$57,748 with failed bounce",
+                "Invalidate": "Daily hold >$77k through CPI/FOMC, or two Dailies >$81.5k holding $80k"
+              },
+              "published_probability_pct": 15.0,
+              "published_weight_text": "15%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-11-twenty-five-looked-strong",
+      "issue_slug": "2026-09-11-twenty-five-looked-strong",
+      "issue_date": "2026-09-11",
+      "kicker": "Vol. 1 · Issue 22",
+      "title": "2025 looked strong the night before the wick",
+      "source_page": "public/issue-pages/2026-09-11-twenty-five-looked-strong.html",
+      "source_body": "public/issues/2026-09-11-twenty-five-looked-strong.body.html",
+      "horizon_quotes": [
+        "Four paths through 27 Sep.",
+        "Four scenarios through 27 September Desk freeze after the live pull"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "BTC path",
+            "PENGU (expected / panic wick)",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Bull breakout",
+                "Weight": "15%",
+                "BTC path": "Acceptance through $83–86k after the Daily ladder",
+                "PENGU (expected / panic wick)": "$0.009–0.013 / $0.006",
+                "Confirm": "Two Dailies >$81.5k holding $80k, then weekly close >$82,792, then hold >$83k",
+                "Invalidate": "Daily close back <$80k after the reclaim"
+              },
+              "published_probability_pct": 15.0,
+              "published_weight_text": "15%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Range / relief",
+                "Weight": "35%",
+                "BTC path": "Rebound $79–82k; stay inside the larger stall",
+                "PENGU (expected / panic wick)": "$0.007–0.010 / $0.005",
+                "Confirm": "Daily hold >$77k then tag $79–82k without weekly May break",
+                "Invalidate": "Daily close <$77k, or weekly close >$82,792"
+              },
+              "published_probability_pct": 35.0,
+              "published_weight_text": "35%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear continuation",
+                "Weight": "40%",
+                "BTC path": "Daily lose $77k, then $72k, toward the low-$60s",
+                "PENGU (expected / panic wick)": "$0.004–0.007 / $0.002–0.003",
+                "Confirm": "Daily close <$77k, then Daily <$72k",
+                "Invalidate": "Daily reclaim >$80k that holds"
+              },
+              "published_probability_pct": 40.0,
+              "published_weight_text": "40%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Nonlinear liquidation",
+                "Weight": "10%",
+                "BTC path": "External catalyst; rapid move toward $50–46k",
+                "PENGU (expected / panic wick)": "overshoot; wick toward $0.00168 or below",
+                "Confirm": "Gap + failed bounce through $57,748 with stress we can actually pull",
+                "Invalidate": "Quiet closes above $77k through FOMC week"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-17-dont-skip-to-28k",
+      "issue_slug": "2026-09-17-dont-skip-to-28k",
+      "issue_date": "2026-09-17",
+      "kicker": "Vol. 1 · Issue 23",
+      "title": "Don't skip to $28k",
+      "source_page": "public/issue-pages/2026-09-17-dont-skip-to-28k.html",
+      "source_body": "public/issues/2026-09-17-dont-skip-to-28k.body.html",
+      "horizon_quotes": [
+        "Four paths through 16 Oct.",
+        "Four scenarios through 16 October Desk freeze after the live pull",
+        "through 16 September)."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Bull repair",
+                "Weight": "15%",
+                "Path": "Reclaim $77k, then $80–82k; May weekly still the HTF break",
+                "Confirm": "Two Dailies >$81.5k holding $80k, then weekly close >$82,792",
+                "Invalidate": "Daily close back <$77k after the reclaim, or Daily <$72k"
+              },
+              "published_probability_pct": 15.0,
+              "published_weight_text": "15%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base — next door",
+                "Weight": "40%",
+                "Path": "Test $71.7–72.3k / DMA50; bounce; stay above $57,748",
+                "Confirm": "Tag $72k without Daily acceptance through it, or lose it briefly and reclaim",
+                "Invalidate": "Two Dailies >$81.5k holding $80k, or Daily close <$62k"
+              },
+              "published_probability_pct": 40.0,
+              "published_weight_text": "40%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear continuation",
+                "Weight": "35%",
+                "Path": "Daily lose $72k, then $62–65k, toward $57,748",
+                "Confirm": "Daily close <$72k, then Daily <$65k",
+                "Invalidate": "Daily reclaim >$77k that holds"
+              },
+              "published_probability_pct": 35.0,
+              "published_weight_text": "35%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Extreme tail",
+                "Weight": "10%",
+                "Path": "$28–35k only after the full door stack plus forced selling",
+                "Confirm": "Daily <$57,748 with failed bounce and pulled stress (ETF/OI/credit)",
+                "Invalidate": "Quiet hold of $72k, or June low reclaimed and held"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-18-the-bid-went-missing",
+      "issue_slug": "2026-09-18-the-bid-went-missing",
+      "issue_date": "2026-09-18",
+      "kicker": "Vol. 1 · Issue 24",
+      "title": "The bid went missing",
+      "source_page": "public/issue-pages/2026-09-18-the-bid-went-missing.html",
+      "source_body": "public/issues/2026-09-18-the-bid-went-missing.body.html",
+      "horizon_quotes": [
+        "Four paths through 16 Oct.",
+        "Four scenarios through 16 October Desk freeze after the live pull plus the 18 September packet",
+        "through 16 September; 17 September Yahoo row missing)."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Bull repair",
+                "Weight": "12%",
+                "Path": "Two Dailies >$76.7k into $78–82k; May weekly still the HTF break",
+                "Confirm": "Two Dailies >$76.7k, then two Dailies >$81.5k holding $80k, weekly >$82,792, with ETF/CVD improving",
+                "Invalidate": "Daily close back <$76.7k after the reclaim, or Daily <$74.6k that fails to reclaim"
+              },
+              "published_probability_pct": 12.0,
+              "published_weight_text": "12%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base — next pool",
+                "Weight": "38%",
+                "Path": "Take or tag $74.6k, then test $71.3–72k / DMA50; bounce; stay above $57,748",
+                "Confirm": "Tag $74.6k–$72k without Daily acceptance through $71.3k",
+                "Invalidate": "Two Dailies >$81.5k holding $80k, or Daily close <$65k"
+              },
+              "published_probability_pct": 38.0,
+              "published_weight_text": "38%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Bear continuation",
+                "Weight": "40%",
+                "Path": "Lose $74.6k then $72k, toward $62–65k / $57,748",
+                "Confirm": "Daily close <$72k, then Daily <$65k",
+                "Invalidate": "Two Dailies >$76.7k that hold with ETF repair"
+              },
+              "published_probability_pct": 40.0,
+              "published_weight_text": "40%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Extreme tail",
+                "Weight": "10%",
+                "Path": "$28–35k only after the full door stack plus forced selling",
+                "Confirm": "Daily <$57,748 with failed bounce and pulled stress (ETF/OI/credit still expanding)",
+                "Invalidate": "Quiet hold of $72k, or June low reclaimed and held"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-22-the-87k-door",
+      "issue_slug": "2026-09-22-the-87k-door",
+      "issue_date": "2026-09-22",
+      "kicker": "Vol. 1 · Issue 25",
+      "title": "The $87k move cleared the door, not the room",
+      "source_page": "public/issue-pages/2026-09-22-the-87k-door.html",
+      "source_body": "public/issues/2026-09-22-the-87k-door.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-23-still-early-shape",
+      "issue_slug": "2026-09-23-still-early-shape",
+      "issue_date": "2026-09-23",
+      "kicker": "Vol. 1 · Issue 26",
+      "title": "Still early, but the shape is showing",
+      "source_page": "public/issue-pages/2026-09-23-still-early-shape.html",
+      "source_body": "public/issues/2026-09-23-still-early-shape.body.html",
+      "horizon_quotes": [],
+      "extracted_forecasts": [],
+      "extraction": "no_quantitative_forecast_extracted",
+      "status": [
+        "no_quantitative_forecast_extracted"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-26-87k-rejection",
+      "issue_slug": "2026-09-26-87k-rejection",
+      "issue_date": "2026-09-26",
+      "kicker": "Vol. 1 · Issue 27",
+      "title": "Bitcoin's $87K Rejection: The 2026 Cycle Is Starting to Show Its Shape",
+      "source_page": "public/issue-pages/2026-09-26-87k-rejection.html",
+      "source_body": "public/issues/2026-09-26-87k-rejection.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December, director synthesis, sum 100."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "20%",
+                "Path": "Hold $82–83k, reclaim $86k, treat $87.4k as a digestion",
+                "Confirm": "Two UTC closes >$86k with ETF persistence and orderly OI",
+                "Invalidate": "Daily close <$82k, then loss of $80k without flow repair"
+              },
+              "published_probability_pct": 20.0,
+              "published_weight_text": "20%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / orderly re-range",
+                "Weight": "50%",
+                "Path": "Digest $82–86k while leverage finishes resetting",
+                "Confirm": "Repeated closes inside the box; mixed but non-redemptive flows",
+                "Invalidate": "Two closes >$86k, or accepted loss of $80k then $77k"
+              },
+              "published_probability_pct": 50.0,
+              "published_weight_text": "50%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "22%",
+                "Path": "$82k, then $80k, then $77k, toward $74–76k / $71–72k",
+                "Confirm": "Daily close <$82k without a 48-hour reclaim, then $80k/$77k",
+                "Invalidate": "Reclaim $86k with flow repair"
+              },
+              "published_probability_pct": 22.0,
+              "published_weight_text": "22%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "8%",
+                "Path": "Only after $57.7k fails with forced selling; ~$38k is a reference, not a target",
+                "Confirm": "Daily <$57.7k with failed reclaim plus pulled ETF/OI/credit stress",
+                "Invalidate": "Hold of $82–83k into a durable $86k reclaim"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-09-30-the-crash-that-doesnt-wait",
+      "issue_slug": "2026-09-30-the-crash-that-doesnt-wait",
+      "issue_date": "2026-09-30",
+      "kicker": "Vol. 1 · Issue 28",
+      "title": "The Crash That Doesn't Wait for You",
+      "source_page": "public/issue-pages/2026-09-30-the-crash-that-doesnt-wait.html",
+      "source_body": "public/issues/2026-09-30-the-crash-that-doesnt-wait.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December, director synthesis, sum 100."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "18%",
+                "Path": "Hold $82–83k, reclaim $86k, treat $87.4k as digestion",
+                "Confirm": "Two UTC closes >$86k with ETF persistence and orderly OI",
+                "Invalidate": "Daily close <$82k, then loss of $80k without flow repair"
+              },
+              "published_probability_pct": 18.0,
+              "published_weight_text": "18%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / orderly re-range",
+                "Weight": "48%",
+                "Path": "Digest $82–86k while yields and leverage finish arguing",
+                "Confirm": "Repeated closes inside the box; mixed but non-redemptive flows",
+                "Invalidate": "Two closes >$86k, or accepted loss of $80k then $77k"
+              },
+              "published_probability_pct": 48.0,
+              "published_weight_text": "48%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "26%",
+                "Path": "Gates fail; some may fail in one event rather than as a staircase",
+                "Confirm": "Daily close <$82k without a 48-hour reclaim, then $80k/$77k — or a continuous flush through several gates",
+                "Invalidate": "Reclaim $86k with flow repair"
+              },
+              "published_probability_pct": 26.0,
+              "published_weight_text": "26%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "8%",
+                "Path": "Only after $57.7k fails with forced selling; ~$38k is a reference, not a target",
+                "Confirm": "Daily <$57.7k with failed reclaim plus pulled ETF/OI/credit stress",
+                "Invalidate": "Hold of $82–83k into a durable $86k reclaim"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-10-05-the-shock-ran",
+      "issue_slug": "2026-10-05-the-shock-ran",
+      "issue_date": "2026-10-05",
+      "kicker": "Vol. 1 · Issue 29",
+      "title": "The Shock Ran. The Door Held.",
+      "source_page": "public/issue-pages/2026-10-05-the-shock-ran.html",
+      "source_body": "public/issues/2026-10-05-the-shock-ran.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December, director synthesis, sum 100."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "22%",
+                "Path": "Second close >$86k, then $87.4k as digestion rather than a cap",
+                "Confirm": "Two UTC closes >$86k with ETF persistence, weekday volume, orderly OI",
+                "Invalidate": "Failure to hold $86k, then close <$82k without a 48-hour reclaim"
+              },
+              "published_probability_pct": 22.0,
+              "published_weight_text": "22%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / orderly re-range",
+                "Weight": "48%",
+                "Path": "Chop $82–87k while yields and the second close argue",
+                "Confirm": "Repeated closes inside the box; mixed flows",
+                "Invalidate": "Two strong closes >$86k, or accepted loss of $82k then $80k"
+              },
+              "published_probability_pct": 48.0,
+              "published_weight_text": "48%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "22%",
+                "Path": "Gates fail, possibly several in one event",
+                "Confirm": "Daily close <$82k without reclaim, then $80k/$77k — or a continuous flush",
+                "Invalidate": "Reclaim $86k with flow and volume"
+              },
+              "published_probability_pct": 22.0,
+              "published_weight_text": "22%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "8%",
+                "Path": "Only after $57.7k fails with forced selling; ~$38k is a reference",
+                "Confirm": "Daily <$57.7k with failed reclaim plus pulled ETF/OI/credit stress",
+                "Invalidate": "Hold of $82–83k into a durable $86k/$87.4k reclaim"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-10-16-channels-opened-panic-did-not",
+      "issue_slug": "2026-10-16-channels-opened-panic-did-not",
+      "issue_date": "2026-10-16",
+      "kicker": "Vol. 1 · Issue 30",
+      "title": "The Channels Opened. Panic Did Not.",
+      "source_page": "public/issue-pages/2026-10-16-channels-opened-panic-did-not.html",
+      "source_body": "public/issues/2026-10-16-channels-opened-panic-did-not.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December."
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "16%",
+                "Path": "June low remains the cycle low. This is consolidation before another advance.",
+                "Confirm": "Two UTC closes >$86k with weekday volume, persistent ETF creations, alt breadth actually measured above 40%",
+                "Invalidate": "A daily close <$80k without a 48-hour reclaim"
+              },
+              "published_probability_pct": 16.0,
+              "published_weight_text": "16%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / controlled correction",
+                "Weight": "42%",
+                "Path": "Chop $80–84k. $82k is a membrane. Yields and oil argue; panic does not complete.",
+                "Confirm": "Repeated closes in the box; mixed flows; VIX and credit fail to trend with crypto",
+                "Invalidate": "Two strong closes >$86k, or accepted loss of $80k then $77k"
+              },
+              "published_probability_pct": 42.0,
+              "published_weight_text": "42%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "32%",
+                "Path": "Building toward a deeper Q4 decline. $72k is the working next pool if $80k is accepted.",
+                "Confirm": "Daily close <$80k without reclaim, then $77k — or a continuous flush through several gates",
+                "Invalidate": "Reclaim $86k with flow and volume"
+              },
+              "published_probability_pct": 32.0,
+              "published_weight_text": "32%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57.7k fails with forced selling. ~$35k is an extreme wildcard, not the base case.",
+                "Confirm": "Daily <$57.7k with failed reclaim plus pulled ETF/OI/credit stress and a verified transmission event",
+                "Invalidate": "Durable $86k/$87.4k reclaim while $80k holds on closes"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-10-23-the-outflow-printed",
+      "issue_slug": "2026-10-23-the-outflow-printed",
+      "issue_date": "2026-10-23",
+      "kicker": "Vol. 1 · Issue 31",
+      "title": "The Outflow Printed. The Door Did Not.",
+      "source_page": "public/issue-pages/2026-10-23-the-outflow-printed.html",
+      "source_body": "public/issues/2026-10-23-the-outflow-printed.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "12%",
+                "Path": "June low remains the cycle low. 22 October is noise inside a range that still resolves higher.",
+                "Confirm": "Two weekday UTC closes above $86k, with creations the next session does not immediately reverse",
+                "Invalidate": "A daily close below $80k without a 48-hour reclaim"
+              },
+              "published_probability_pct": 12.0,
+              "published_weight_text": "12%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / controlled correction",
+                "Weight": "46%",
+                "Path": "Chop $80–84k. $82k stays a membrane. Vol and the Nasdaq argue. Panic does not complete.",
+                "Confirm": "$80k holds on closes. Flows stay mixed. Credit and DVOL fail to trend with the Nasdaq",
+                "Invalidate": "Accepted loss of $80k, or two weekday closes above $86k"
+              },
+              "published_probability_pct": 46.0,
+              "published_weight_text": "46%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "32%",
+                "Path": "The book above $80k breaks and the next pool is $77k, then $72k only after that.",
+                "Confirm": "Daily close below $80k without a 48-hour reclaim, then $77k",
+                "Invalidate": "Reclaim of $86k with creations that price respects"
+              },
+              "published_probability_pct": 32.0,
+              "published_weight_text": "32%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57.7k fails with forced selling. Around $35k remains an extreme wildcard.",
+                "Confirm": "Daily close below $57.7k with a failed reclaim, plus ETF, OI and credit stress together",
+                "Invalidate": "$80k holds on closes and $86k is reclaimed"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-10-30-the-door-printed",
+      "issue_slug": "2026-10-30-the-door-printed",
+      "issue_date": "2026-10-30",
+      "kicker": "Vol. 1 · Issue 32",
+      "title": "The Door Printed. Panic Did Not.",
+      "source_page": "public/issue-pages/2026-10-30-the-door-printed.html",
+      "source_body": "public/issues/2026-10-30-the-door-printed.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "8%",
+                "Path": "The July low remains the cycle low. 29 October is a one-day close that is reclaimed inside the window.",
+                "Confirm": "A UTC close back above $80k on 30 or 31 October, then two weekday closes above $86k with creations the next session does not reverse",
+                "Invalidate": "30 October and 31 October both close below $80k"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / contained break",
+                "Weight": "34%",
+                "Path": "The $80k close sticks. Chop under $80k and above $77k. Panic does not complete.",
+                "Confirm": "Closes stay under $80k. $77k is not accepted. The 29 October OAS, when published, does not widen with the Nasdaq",
+                "Invalidate": "A daily close below $77k without a 48-hour reclaim, or two weekday closes above $86k"
+              },
+              "published_probability_pct": 34.0,
+              "published_weight_text": "34%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "48%",
+                "Path": "The book above $80k breaks and the next pool is $77k, then $72k only after that.",
+                "Confirm": "No close back above $80k through 31 October, then a daily close below $77k",
+                "Invalidate": "A close back above $80k inside the window, or a later reclaim of $86k with creations that price respects"
+              },
+              "published_probability_pct": 48.0,
+              "published_weight_text": "48%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57,718 fails with forced selling. Around $35k remains an extreme wildcard.",
+                "Confirm": "Daily close below $57,718 with a failed reclaim, plus ETF, OI and credit stress together",
+                "Invalidate": "$77k holds on closes and $80k is reclaimed"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-11-06-the-reclaim-lasted-one-close",
+      "issue_slug": "2026-11-06-the-reclaim-lasted-one-close",
+      "issue_date": "2026-11-06",
+      "kicker": "Vol. 1 · Issue 33",
+      "title": "The Reclaim Lasted One Close.",
+      "source_page": "public/issue-pages/2026-11-06-the-reclaim-lasted-one-close.html",
+      "source_body": "public/issues/2026-11-06-the-reclaim-lasted-one-close.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Model A / bull repair",
+                "Weight": "8%",
+                "Path": "4 November showed $80,000 can be traded back through. Repair still needs the close to stick, and then $86,000.",
+                "Confirm": "A UTC close back above $77,000 on 6 or 7 November, then two weekday closes above $80,000, and only after that the old $86,000 test",
+                "Invalidate": "6 and 7 November both close below $77,000"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / zone holds",
+                "Weight": "30%",
+                "Path": "The $74,000 to $76,000 band was tagged and not accepted. $77,000 is reclaimed inside the new window. 5 November does not get a second vol day.",
+                "Confirm": "A UTC close back above $77,000 on 6 or 7 November. No close under $74,000. The next VIX cash close is not another 28",
+                "Invalidate": "6 and 7 November both close below $77,000, or a daily close under $74,000"
+              },
+              "published_probability_pct": 30.0,
+              "published_weight_text": "30%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Model B / structural failure",
+                "Weight": "52%",
+                "Path": "The $80,000 window failed and the one-day reclaim failed. The next argument is acceptance of $77,000, then of the band. $72,000 comes only after that.",
+                "Confirm": "No close back above $77,000 through 7 November, then a daily close through the $74,000 to $76,000 band",
+                "Invalidate": "A close back above $77,000 inside the window, or a later reclaim of $80,000 that gets a second weekday close"
+              },
+              "published_probability_pct": 52.0,
+              "published_weight_text": "52%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57,718 fails with forced selling. Around $35,000 remains an extreme wildcard.",
+                "Confirm": "Daily close below $57,718 with a failed reclaim, plus ETF, open interest, and credit stress together",
+                "Invalidate": "The band holds on closes and $77,000 is reclaimed"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-11-13-the-window-closed",
+      "issue_slug": "2026-11-13-the-window-closed",
+      "issue_date": "2026-11-13",
+      "kicker": "Vol. 1 · Issue 34",
+      "title": "The Window Closed. Panic Did Not.",
+      "source_page": "public/issue-pages/2026-11-13-the-window-closed.html",
+      "source_body": "public/issues/2026-11-13-the-window-closed.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Repair",
+                "Weight": "12%",
+                "Path": "$72,000 is reclaimed inside the window, and a later close reclaims $74,000. $77,000 and $80,000 remain later doors.",
+                "Confirm": "A UTC close back above $72,000 on 13 or 14 November, then a completed close above $74,000",
+                "Invalidate": "13 and 14 November both close below $72,000"
+              },
+              "published_probability_pct": 12.0,
+              "published_weight_text": "12%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / window holds",
+                "Weight": "32%",
+                "Path": "$72,000 is reclaimed inside the window. $74,000 is not accepted. The July low is not the next sentence.",
+                "Confirm": "A UTC close back above $72,000 on 13 or 14 November, without a completed close above $74,000",
+                "Invalidate": "13 and 14 November both close below $72,000"
+              },
+              "published_probability_pct": 32.0,
+              "published_weight_text": "32%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Structural",
+                "Weight": "46%",
+                "Path": "The $77,000 window failed and the $74,000 window failed. One close under $72,000 is the first half. If the window fails, that door is met. The next sentence is still not $57,718.",
+                "Confirm": "13 and 14 November both close below $72,000",
+                "Invalidate": "A UTC close back above $72,000 on 13 or 14 November"
+              },
+              "published_probability_pct": 46.0,
+              "published_weight_text": "46%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57,718 fails with forced selling. Around $35,000 remains an extreme wildcard.",
+                "Confirm": "Daily close below $57,718 with a failed reclaim, plus ETF outflows, open-interest stress, and credit widening together",
+                "Invalidate": "The $72,000 window is reclaimed and the high-yield OAS stays inside the range already printed"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-11-20-the-window-failed",
+      "issue_slug": "2026-11-20-the-window-failed",
+      "issue_date": "2026-11-20",
+      "kicker": "Vol. 1 · Issue 35",
+      "title": "The Window Failed. Credit Did Not.",
+      "source_page": "public/issue-pages/2026-11-20-the-window-failed.html",
+      "source_body": "public/issues/2026-11-20-the-window-failed.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Repair",
+                "Weight": "8%",
+                "Path": "The 15 November low is reclaimed inside the window, and a later close reclaims $72,000. $77,000 and $80,000 remain later doors.",
+                "Confirm": "A UTC close back above $61,946 on 20 or 21 November, then a completed close above $72,000",
+                "Invalidate": "20 and 21 November both close below $61,946"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / shelf holds",
+                "Weight": "32%",
+                "Path": "The 15 November low is reclaimed inside the window. $72,000 is not accepted. The July low is not the next sentence.",
+                "Confirm": "A UTC close back above $61,946 on 20 or 21 November, without a completed close above $72,000",
+                "Invalidate": "20 and 21 November both close below $61,946"
+              },
+              "published_probability_pct": 32.0,
+              "published_weight_text": "32%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Structural",
+                "Weight": "50%",
+                "Path": "The $72,000 window failed. One close under the 15 November low is the first half of a shelf that was not written in advance. If the window fails, that local shelf is met. The next sentence is still not $57,718. The comparison already on the tape is the 2 July close.",
+                "Confirm": "20 and 21 November both close below $61,946",
+                "Invalidate": "A UTC close back above $61,946 on 20 or 21 November"
+              },
+              "published_probability_pct": 50.0,
+              "published_weight_text": "50%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only after $57,718 fails with forced selling. Around $35,000 remains an extreme wildcard.",
+                "Confirm": "Daily close below $57,718 with a failed reclaim, plus ETF outflows, open-interest stress, and credit widening through 3.48% together",
+                "Invalidate": "The 15 November low is reclaimed and the high-yield OAS stays inside the range already printed"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-11-27-the-shelf-failed",
+      "issue_slug": "2026-11-27-the-shelf-failed",
+      "issue_date": "2026-11-27",
+      "kicker": "Vol. 1 · Issue 36",
+      "title": "The Shelf Failed. Credit Went Through.",
+      "source_page": "public/issue-pages/2026-11-27-the-shelf-failed.html",
+      "source_body": "public/issues/2026-11-27-the-shelf-failed.body.html",
+      "horizon_quotes": [
+        "Four paths through 15 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Repair",
+                "Weight": "10%",
+                "Path": "A completed close gets back above the 2 July close. The 15 November low is a later door. $72,000 remains further out.",
+                "Confirm": "A UTC close above $61,484",
+                "Invalidate": "A UTC close below $58,523.93"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / June close holds",
+                "Weight": "42%",
+                "Path": "The 30 June close continues to hold on the UTC close. Price can stay under the 2 July close. The next sentence is not $57,718.",
+                "Confirm": "Completed closes remain at or above $58,523.93",
+                "Invalidate": "A UTC close below $58,523.93"
+              },
+              "published_probability_pct": 42.0,
+              "published_weight_text": "42%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Structural",
+                "Weight": "36%",
+                "Path": "The shelf is already met. The next close is the 30 June close. If that close fails, grade it as met. The tail door is still a separate sentence.",
+                "Confirm": "A UTC close below $58,523.93",
+                "Invalidate": "Completed closes remain at or above $58,523.93, or a UTC close gets back above $61,484"
+              },
+              "published_probability_pct": 36.0,
+              "published_weight_text": "36%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "12%",
+                "Path": "Only after $57,718 fails on a close, with a failed reclaim. The level has been traded. Around $35,000 remains an extreme wildcard.",
+                "Confirm": "Daily close below $57,718 with a failed reclaim. The high-yield OAS is already through 3.48% on the latest print",
+                "Invalidate": "No UTC close goes below $57,717.55, and the 30 June close holds"
+              },
+              "published_probability_pct": 12.0,
+              "published_weight_text": "12%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-12-04-the-june-close-failed",
+      "issue_slug": "2026-12-04-the-june-close-failed",
+      "issue_date": "2026-12-04",
+      "kicker": "Vol. 1 · Issue 37",
+      "title": "June's Close Failed. Credit Tightened.",
+      "source_page": "public/issue-pages/2026-12-04-the-june-close-failed.html",
+      "source_body": "public/issues/2026-12-04-the-june-close-failed.body.html",
+      "horizon_quotes": [
+        "Four paths through 18 December.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Scenario",
+            "Weight",
+            "Path",
+            "Confirm",
+            "Invalidate"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Scenario": "Reclaim",
+                "Weight": "14%",
+                "Path": "A completed close gets back above the 30 June close. The 2 July close remains further out. $61,946 remains further out.",
+                "Confirm": "A UTC close above $58,523.93",
+                "Invalidate": "A second UTC close below $57,717.55"
+              },
+              "published_probability_pct": 14.0,
+              "published_weight_text": "14%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Base / under June, tail not next",
+                "Weight": "42%",
+                "Path": "The June close stays lost on the completed days in hand. The next sentence is not $35,000, and $50,000 is not appointed.",
+                "Confirm": "Completed closes remain under $58,523.93, without a transmission print that would promote the tail",
+                "Invalidate": "A UTC close above $58,523.93"
+              },
+              "published_probability_pct": 42.0,
+              "published_weight_text": "42%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "July low not reclaimed",
+                "Weight": "34%",
+                "Path": "The tail door already failed on 3 December. The next completed closes stay under $57,717.55. That grades the reclaim. It does not grade $35,000.",
+                "Confirm": "Completed closes remain below $57,717.55",
+                "Invalidate": "A UTC close above $57,717.55"
+              },
+              "published_probability_pct": 34.0,
+              "published_weight_text": "34%"
+            },
+            {
+              "published_cells": {
+                "Scenario": "Severe tail",
+                "Weight": "10%",
+                "Path": "Only with a transmission event after the price condition, which has already printed. Around $35,000 remains an extreme wildcard.",
+                "Confirm": "The July-low close is already in. A failed reclaim, plus credit or cash equities that travel with a further decline",
+                "Invalidate": "A UTC close back above $57,717.55, and no widening of the high-yield print through the 20 November reading of 3.76%"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "published_horizon_language_recorded_not_scored",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "published_horizon_language_recorded_not_scored",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-12-11-the-july-low-was-not-reclaimed",
+      "issue_slug": "2026-12-11-the-july-low-was-not-reclaimed",
+      "issue_date": "2026-12-11",
+      "kicker": "Vol. 1 · Issue 38",
+      "title": "The July Low Was Not Reclaimed. Credit Widened.",
+      "source_page": "public/issue-pages/2026-12-11-the-july-low-was-not-reclaimed.html",
+      "source_body": "public/issues/2026-12-11-the-july-low-was-not-reclaimed.body.html",
+      "horizon_quotes": [
+        "They are not a calendar. A reader can score them by the closes, not by a date.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Path",
+            "Weight",
+            "Claim",
+            "Confirms",
+            "Invalidates"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Path": "July low reclaimed",
+                "Weight": "10%",
+                "Claim": "A later UTC close gets back above $57,717.55. That reopens the tail door. It also means $50,000 was reclaimed.",
+                "Confirms": "A UTC close above $57,717.55",
+                "Invalidates": "Completed closes remain below $57,717.55"
+              },
+              "published_probability_pct": 10.0,
+              "published_weight_text": "10%"
+            },
+            {
+              "published_cells": {
+                "Path": "Above $50,000, July low not",
+                "Weight": "22%",
+                "Claim": "A UTC close gets back above $50,000, and completed closes stay under $57,717.55. 9 December already did this once.",
+                "Confirms": "A UTC close above $50,000 without a close above $57,717.55",
+                "Invalidates": "A UTC close above $57,717.55, or closes that stay under $50,000"
+              },
+              "published_probability_pct": 22.0,
+              "published_weight_text": "22%"
+            },
+            {
+              "published_cells": {
+                "Path": "Under $50,000",
+                "Weight": "60%",
+                "Claim": "The one-close reclaim stands as the last one. Completed closes stay under $50,000. The 5 December low is not closed under.",
+                "Confirms": "Completed closes remain below $50,000 and no close goes under $40,810.66",
+                "Invalidates": "A UTC close above $50,000, or a UTC close under $40,810.66"
+              },
+              "published_probability_pct": 60.0,
+              "published_weight_text": "60%"
+            },
+            {
+              "published_cells": {
+                "Path": "Severe tail",
+                "Weight": "8%",
+                "Claim": "A completed close goes under the 5 December low of $40,810.66. That grades the low. It does not grade $35,000.",
+                "Confirms": "A UTC close under $40,810.66",
+                "Invalidates": "No completed close goes under $40,810.66"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+      "issue_slug": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+      "issue_date": "2026-12-18",
+      "kicker": "Vol. 1 · Issue 39",
+      "title": "The $50,000 Close Was Not Reclaimed. Credit Went Through.",
+      "source_page": "public/issue-pages/2026-12-18-the-fifty-thousand-close-was-not-reclaimed.html",
+      "source_body": "public/issues/2026-12-18-the-fifty-thousand-close-was-not-reclaimed.body.html",
+      "horizon_quotes": [
+        "They are not a calendar. A reader can score them by the closes, not by a date.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Path",
+            "Weight",
+            "Claim",
+            "Confirms",
+            "Invalidates"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Path": "July low reclaimed",
+                "Weight": "8%",
+                "Claim": "A later UTC close gets back above $57,717.55. That reopens the tail door. It also means $50,000 was reclaimed.",
+                "Confirms": "A UTC close above $57,717.55",
+                "Invalidates": "Completed closes remain below $57,717.55"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            },
+            {
+              "published_cells": {
+                "Path": "Above $50,000, July low not",
+                "Weight": "20%",
+                "Claim": "A UTC close gets back above $50,000, and completed closes stay under $57,717.55. 9 December already did this once, before the seven closes under.",
+                "Confirms": "A UTC close above $50,000 without a close above $57,717.55",
+                "Invalidates": "A UTC close above $57,717.55, or closes that stay under $50,000"
+              },
+              "published_probability_pct": 20.0,
+              "published_weight_text": "20%"
+            },
+            {
+              "published_cells": {
+                "Path": "Under $50,000",
+                "Weight": "64%",
+                "Claim": "The failed reclaim stands. Completed closes stay under $50,000. The 5 December low is not closed under.",
+                "Confirms": "Completed closes remain below $50,000 and no close goes under $40,810.66",
+                "Invalidates": "A UTC close above $50,000, or a UTC close under $40,810.66"
+              },
+              "published_probability_pct": 64.0,
+              "published_weight_text": "64%"
+            },
+            {
+              "published_cells": {
+                "Path": "Severe tail",
+                "Weight": "8%",
+                "Claim": "A completed close goes under the 5 December low of $40,810.66, the figure Issue 38 wrote. That grades the low. It does not grade $35,000.",
+                "Confirms": "A UTC close under $40,810.66",
+                "Invalidates": "No completed close goes under $40,810.66"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    },
+    {
+      "issue_id": "2026-12-25-the-fifty-thousand-wick-printed",
+      "issue_slug": "2026-12-25-the-fifty-thousand-wick-printed",
+      "issue_date": "2026-12-25",
+      "kicker": "Vol. 1 · Issue 40",
+      "title": "The $50,000 Wick Printed. The Close Did Not.",
+      "source_page": "public/issue-pages/2026-12-25-the-fifty-thousand-wick-printed.html",
+      "source_body": "public/issues/2026-12-25-the-fifty-thousand-wick-printed.body.html",
+      "horizon_quotes": [
+        "They are not a calendar. A reader can score them by the closes, not by a date.",
+        "What to watch next (24–72 hours)"
+      ],
+      "extracted_forecasts": [
+        {
+          "kind": "scenario_weight_table",
+          "headers": [
+            "Path",
+            "Weight",
+            "Claim",
+            "Confirms",
+            "Invalidates"
+          ],
+          "outcomes": [
+            {
+              "published_cells": {
+                "Path": "July low reclaimed",
+                "Weight": "8%",
+                "Claim": "A later UTC close gets back above $57,717.55. That reopens the tail door. It also means $50,000 was reclaimed.",
+                "Confirms": "A UTC close above $57,717.55",
+                "Invalidates": "Completed closes remain below $57,717.55"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            },
+            {
+              "published_cells": {
+                "Path": "Above $50,000, July low not",
+                "Weight": "26%",
+                "Claim": "A UTC close gets back above $50,000, and completed closes stay under $57,717.55. 9 December already did this once. 25 December has traded it and has not closed.",
+                "Confirms": "A UTC close above $50,000 without a close above $57,717.55",
+                "Invalidates": "A UTC close above $57,717.55, or closes that stay under $50,000"
+              },
+              "published_probability_pct": 26.0,
+              "published_weight_text": "26%"
+            },
+            {
+              "published_cells": {
+                "Path": "Under $50,000",
+                "Weight": "58%",
+                "Claim": "The failed reclaim stands. Completed closes stay under $50,000. The 5 December low is not closed under. A wick is not a close.",
+                "Confirms": "Completed closes remain below $50,000 and no close goes under $40,810.66",
+                "Invalidates": "A UTC close above $50,000, or a UTC close under $40,810.66"
+              },
+              "published_probability_pct": 58.0,
+              "published_weight_text": "58%"
+            },
+            {
+              "published_cells": {
+                "Path": "Severe tail",
+                "Weight": "8%",
+                "Claim": "A completed close goes under the 5 December low of $40,810.66, the figure Issue 38 wrote. That grades the low. It does not grade $35,000.",
+                "Confirms": "A UTC close under $40,810.66",
+                "Invalidates": "No completed close goes under $40,810.66"
+              },
+              "published_probability_pct": 8.0,
+              "published_weight_text": "8%"
+            }
+          ],
+          "status": [
+            "legacy_not_prospectively_recorded",
+            "unscorable",
+            "unscorable_no_fixed_horizon",
+            "no_outcome_assigned"
+          ]
+        }
+      ],
+      "extraction": "faithful_quote_from_repo_html",
+      "status": [
+        "legacy_not_prospectively_recorded",
+        "unscorable",
+        "unscorable_no_fixed_horizon",
+        "no_outcome_assigned"
+      ],
+      "outcomes_assigned": false,
+      "scores_assigned": false
+    }
+  ]
+}
