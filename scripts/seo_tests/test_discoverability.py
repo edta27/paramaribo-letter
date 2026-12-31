@@ -137,6 +137,37 @@ class ResearchDataDocsTests(unittest.TestCase):
         self.assertNotIn("vercel.app", html)
 
 
+class LedgerCountTests(unittest.TestCase):
+    def test_data_gap_resolution_does_not_count_as_resolved(self):
+        import sys
+
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_feeds
+        import verify_public_ledgers
+
+        records = [
+            {"type": "issue", "payload": {"forecast_id": "FI-BTC-1", "asset": "BTC"}},
+            {"type": "issue", "payload": {"forecast_id": "FI-PENGU-1", "asset": "PENGU"}},
+            {
+                "type": "resolution",
+                "payload": {"forecast_id": "FI-BTC-1", "status": "data_gap", "outcome": None},
+            },
+            {
+                "type": "resolution",
+                "payload": {"forecast_id": "FI-PENGU-1", "outcome": 1},
+            },
+        ]
+        counts = verify_public_ledgers.fi_counts(records)
+        self.assertEqual(counts["issued"], 2)
+        self.assertEqual(counts["resolved"], 1)
+        self.assertEqual(counts["open"], 1)
+        self.assertEqual(counts["btc_resolved"], 0)
+
+        latest = build_feeds._latest_resolutions(records)
+        self.assertFalse(build_feeds._is_completed_resolution(latest["FI-BTC-1"]))
+        self.assertTrue(build_feeds._is_completed_resolution(latest["FI-PENGU-1"]))
+
+
 class ForecastIntelligenceNoJsTests(unittest.TestCase):
     def test_first_html_has_static_summary(self):
         html = (PUBLIC / "forecast-intelligence.html").read_text(encoding="utf-8")

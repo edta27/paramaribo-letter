@@ -302,20 +302,37 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
     print(f"wrote {LLMS_FULL_PATH.relative_to(ROOT)}")
 
 
+def _latest_resolutions(records: list[dict]) -> dict[str, dict]:
+    latest: dict[str, dict] = {}
+    for rec in records:
+        if rec.get("type") != "resolution":
+            continue
+        payload = rec.get("payload") or {}
+        fid = payload.get("forecast_id")
+        if fid:
+            latest[fid] = payload
+    return latest
+
+
+def _is_completed_resolution(payload: dict | None) -> bool:
+    """A data_gap row is an attempted resolution, not a completed forecast."""
+    return bool(payload) and payload.get("status") != "data_gap"
+
+
 def _ledger_counts(path: Path) -> dict[str, int]:
     data = json.loads(path.read_text(encoding="utf-8"))
     records = data.get("records") or []
-    issued = [r for r in records if r.get("type") in ("issue", "revision")]
-    resolved_ids = {
+    issued_ids = {
         r.get("payload", {}).get("forecast_id")
         for r in records
-        if r.get("type") == "resolution" and r.get("payload", {}).get("forecast_id")
+        if r.get("type") in ("issue", "revision") and r.get("payload", {}).get("forecast_id")
     }
-    issued_ids = {r.get("payload", {}).get("forecast_id") for r in issued if r.get("payload", {}).get("forecast_id")}
+    latest = _latest_resolutions(records)
+    resolved_ids = {fid for fid in issued_ids if _is_completed_resolution(latest.get(fid))}
     return {
         "entries": len(records),
         "issued": len(issued_ids),
-        "resolved": len(issued_ids & resolved_ids),
+        "resolved": len(resolved_ids),
         "open": len(issued_ids - resolved_ids),
     }
 

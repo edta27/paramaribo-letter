@@ -75,36 +75,39 @@ def verify_public_export(path: Path, jsonl_records: list[dict[str, Any]], label:
     return errors
 
 
+def _latest_resolutions(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    latest: dict[str, dict[str, Any]] = {}
+    for rec in records:
+        if rec.get("type") != "resolution":
+            continue
+        payload = rec.get("payload") or {}
+        fid = payload.get("forecast_id")
+        if fid:
+            latest[fid] = payload
+    return latest
+
+
+def _is_completed_resolution(payload: dict[str, Any] | None) -> bool:
+    """A data_gap row is an attempted resolution, not a completed forecast."""
+    return bool(payload) and payload.get("status") != "data_gap"
+
+
 def fi_counts(records: list[dict[str, Any]]) -> dict[str, int]:
-    issued_ids = {
-        rec["payload"]["forecast_id"]
+    issued = {
+        rec["payload"]["forecast_id"]: rec["payload"]
         for rec in records
         if rec.get("type") in ("issue", "revision") and rec.get("payload", {}).get("forecast_id")
     }
-    resolved_ids = {
-        rec["payload"]["forecast_id"]
-        for rec in records
-        if rec.get("type") == "resolution" and rec.get("payload", {}).get("forecast_id")
-    }
-    btc_issued = sum(
-        1
-        for rec in records
-        if rec.get("type") in ("issue", "revision") and rec.get("payload", {}).get("asset") == "BTC"
-    )
-    pengu_issued = sum(
-        1
-        for rec in records
-        if rec.get("type") in ("issue", "revision") and rec.get("payload", {}).get("asset") == "PENGU"
-    )
-    btc_resolved = sum(
-        1
-        for rec in records
-        if rec.get("type") == "resolution" and str(rec.get("payload", {}).get("forecast_id", "")).find("-BTC-") >= 0
-    )
+    issued_ids = set(issued)
+    latest = _latest_resolutions(records)
+    resolved_ids = {fid for fid in issued_ids if _is_completed_resolution(latest.get(fid))}
+    btc_issued = sum(1 for payload in issued.values() if payload.get("asset") == "BTC")
+    pengu_issued = sum(1 for payload in issued.values() if payload.get("asset") == "PENGU")
+    btc_resolved = sum(1 for fid in resolved_ids if issued[fid].get("asset") == "BTC")
     return {
         "records": len(records),
         "issued": len(issued_ids),
-        "resolved": len(issued_ids & resolved_ids),
+        "resolved": len(resolved_ids),
         "open": len(issued_ids - resolved_ids),
         "btc_issued": btc_issued,
         "pengu_issued": pengu_issued,
