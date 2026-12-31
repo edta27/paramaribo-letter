@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/forecast_intelligence/**'
+      - 'scripts/tail_risk_eval/**'
       - 'scripts/build_forecast_intelligence.py'
       - 'public/forecast-intelligence.js'
       - 'public/fi-stress.js'
