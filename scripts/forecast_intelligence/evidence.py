@@ -67,9 +67,13 @@ FRESHNESS = {
 }
 
 # Corroboration tolerance by metric: list of (max time gap in hours, relative tolerance).
+# Daily closes use the same BTC tolerance as live prices. The metrics stay separate so a
+# completed UTC close is never scored against a later intraday print.
 CORROBORATION_RULES: dict[str, list[tuple[float, float]]] = {
     "btc_price_usd": [(12, 0.03), (36, 0.06)],
+    "btc_daily_close_usd": [(12, 0.03), (36, 0.06)],
     "pengu_price_usd": [(12, 0.06), (36, 0.12)],
+    "pengu_daily_close_usd": [(12, 0.06), (36, 0.12)],
     "default": [(48, 0.05)],
 }
 
@@ -308,13 +312,68 @@ def record_index(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {r["id"]: r for r in report["records"]}
 
 
-def reference_check(report: dict[str, Any], record_id: str) -> dict[str, Any]:
-    """Controller gate: a forecast reference price must exist, be fresh and not conflict."""
+def _reference_comparisons(report: dict[str, Any], rec: dict[str, Any]) -> list[dict[str, Any]]:
+    metric = rec.get("metric")
+    block = (report.get("corroboration") or {}).get(metric) or {}
+    records = record_index(report)
+    details = []
+    for comparison in block.get("comparisons") or []:
+        left, right = records.get(comparison.get("a"), {}), records.get(comparison.get("b"), {})
+        details.append({
+            "a": comparison.get("a"), "b": comparison.get("b"),
+            "a_value": left.get("value"), "b_value": right.get("value"),
+            "a_observed_at": left.get("observed_at"), "b_observed_at": right.get("observed_at"),
+            "gap_hours": comparison.get("gap_hours"), "divergence": comparison.get("divergence"),
+            "tolerance": comparison.get("tolerance"), "result": comparison.get("result"),
+            "relation": comparison.get("relation"),
+        })
+    return details
+
+
+def _conflict_reason(record_id: str, rec: dict[str, Any], comparisons: list[dict[str, Any]]) -> str:
+    parts = [f"{record_id} conflicts with another source"]
+    for item in comparisons:
+        if item.get("result") != "conflict":
+            continue
+        parts.append(
+            f"{item['a']}={item['a_value']} @ {item['a_observed_at']} vs "
+            f"{item['b']}={item['b_value']} @ {item['b_observed_at']}: "
+            f"divergence {item['divergence']} > tolerance {item['tolerance']} "
+            f"(gap {item['gap_hours']}h)"
+        )
+    if rec.get("value") is not None:
+        parts.append(f"{record_id} value {rec['value']} observed_at {rec.get('observed_at')}")
+    return "; ".join(parts)
+
+
+def reference_check(report: dict[str, Any], record_id: str, *, require_peer: bool = False) -> dict[str, Any]:
+    """Controller gate: a forecast reference price must exist, be fresh and not conflict.
+
+    require_peer keeps the BTC daily-close gate fail-closed when the independent same-day
+    close is missing or not comparable. Live/intraday prices are a different metric and
+    cannot clear or poison this check.
+    """
     rec = record_index(report).get(record_id)
     if rec is None:
         return {"ok": False, "reason": f"{record_id} is not in the evidence packet"}
+    comparisons = _reference_comparisons(report, rec)
+    payload = {
+        "record_id": record_id,
+        "value": rec.get("value"),
+        "observed_at": rec.get("observed_at"),
+        "freshness": rec.get("freshness"),
+        "age_hours": rec.get("age_hours"),
+        "corroboration": rec.get("corroboration"),
+        "metric": rec.get("metric"),
+        "comparisons": comparisons,
+    }
     if rec["freshness"] != "fresh":
-        return {"ok": False, "reason": f"{record_id} is {rec['freshness']}"}
+        return {**payload, "ok": False, "reason": f"{record_id} is {rec['freshness']}"}
     if rec["corroboration"] == "conflict":
-        return {"ok": False, "reason": f"{record_id} conflicts with another source"}
-    return {"ok": True, "reason": f"{record_id} fresh ({rec['age_hours']}h) · {rec['corroboration'] or 'single source'}"}
+        return {**payload, "ok": False, "reason": _conflict_reason(record_id, rec, comparisons)}
+    if require_peer and rec.get("corroboration") not in ("corroborated", "partially_corroborated"):
+        status = rec.get("corroboration") or "single source"
+        return {**payload, "ok": False,
+                "reason": f"{record_id} has no comparable same-day daily close ({status})"}
+    return {**payload, "ok": True,
+            "reason": f"{record_id} fresh ({rec['age_hours']}h) · {rec['corroboration'] or 'single source'}"}
