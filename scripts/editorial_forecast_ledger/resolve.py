@@ -162,8 +162,8 @@ def resolve_forecast(forecast: dict[str, Any], price_data: dict[str, Any], now: 
 
     mismatch = price_file_matches(forecast, price_data)
     if mismatch:
-        return {"forecast_id": fid, "status": "unscorable", "reason": mismatch,
-                "resolved_at": now.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        # A wrong venue or product is an input error, not a terminal forecast outcome.
+        return {"forecast_id": fid, "status": "pending", "reason": mismatch,
                 "counted_as_correct": False}
 
     bars = closes_by_day(price_data)

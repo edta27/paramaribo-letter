@@ -90,7 +90,8 @@ class ResolveScoreTests(unittest.TestCase):
         prices = week_prices([95] * 7)
         prices["source"] = "bitstamp"
         result = resolve_forecast(mece_forecast(), prices, AFTER)
-        self.assertEqual(result["status"], "unscorable")
+        self.assertEqual(result["status"], "pending")
         self.assertIn("does not match", result["reason"])
-        self.assertTrue(result["resolved_at"].endswith("Z"))
         self.assertFalse(result["counted_as_correct"])
+        good = resolve_forecast(mece_forecast(), week_prices([95] * 7), AFTER)
+        self.assertEqual(good["status"], "resolved")
