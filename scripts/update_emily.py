@@ -205,6 +205,7 @@ def carry_forward_rows(
         copied["stale"] = True
         copied["carried_from"] = str(anchor)
         copied["source"] = FRED_CARRY_SOURCE
+        copied["observation_date"] = str(row.get("observation_date") or row["date"])
         current[key] = copied
         carried.append(key)
     return carried
@@ -227,6 +228,7 @@ def carry_forward_block(
     copied["stale"] = True
     copied["carried_from"] = str(anchor)
     copied["source"] = FRED_CARRY_SOURCE
+    copied["observation_date"] = str(row.get("observation_date") or row["date"])
     return copied
 
 
@@ -711,7 +713,8 @@ def fred_series(series_id: str) -> dict[str, Any]:
     start = (datetime.now(timezone.utc).date() - timedelta(days=45)).isoformat()
     query = urlencode({"id": series_id, "cosd": start})
     text = fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?{query}").decode("utf-8")
-    if not text.strip() or text.lstrip()[:1] == "<":
+    stripped = text.lstrip("\ufeff").lstrip()
+    if not stripped or stripped[:1] == "<":
         raise RuntimeError(f"FRED {series_id} did not return a CSV (feed unavailable)")
     reader = csv.DictReader(io.StringIO(text))
     values: list[tuple[str, float]] = []
@@ -1368,7 +1371,7 @@ def main() -> None:
         f"window.EMILY_LIVE={payload};\n",
         encoding="utf-8",
     )
-    save_history({
+    history_row = {
         "updated_at": snapshot["updated_at"],
         "btc_dominance": market["dominance"],
         "rotation": rotation,
@@ -1382,7 +1385,27 @@ def main() -> None:
         "treasury_total_btc": treasury["total_holdings_btc"] if treasury else None,
         "treasury_top_holder_share_pct": treasury["top_holder_share_pct"] if treasury else None,
         "btc_price_usd": market["btc"]["price"],
-    })
+    }
+    stale_macro = {
+        key: {
+            "value": row["value"],
+            "date": row["date"],
+            "observation_date": row.get("observation_date") or row["date"],
+            "stale": True,
+        }
+        for key, row in macro.items()
+        if isinstance(row, dict) and row.get("stale")
+    }
+    if stale_macro or (isinstance(consumer, dict) and consumer.get("stale")):
+        history_row["fred_carry"] = {"stale": True, "macro": stale_macro}
+        if isinstance(consumer, dict) and consumer.get("stale"):
+            history_row["fred_carry"]["consumer"] = {
+                "score": consumer.get("score"),
+                "date": consumer.get("date"),
+                "observation_date": consumer.get("observation_date") or consumer.get("date"),
+                "stale": True,
+            }
+    save_history(history_row)
     print(
         f"Emily updated {snapshot['updated_at']} {quality} "
         f"rotation={rotation} vulnerability={vulnerability} active={active}"

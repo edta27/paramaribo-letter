@@ -25,6 +25,28 @@ test("emily.js renders the live snapshot and links to Forecast Intelligence", as
   assert.ok(!/>undefined</.test(root.innerHTML));
 });
 
+test("emily.js marks carried FRED prints stale with the original observation date", async () => {
+  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
+  const payload = liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, "");
+  const data = JSON.parse(payload);
+  data.macro.vix = { ...data.macro.vix, stale: true, observation_date: data.macro.vix.date };
+  data.consumer = { ...data.consumer, stale: true, observation_date: data.consumer.date };
+  const root = { innerHTML: "" };
+  const els = {};
+  const document = { getElementById: (id) => (id === "emily-live-root" ? root : (els[id] = els[id] || { innerHTML: "", textContent: "" })) };
+  const history = JSON.parse(fs.readFileSync(path.join(pub, "emily-history.json"), "utf8"));
+  const ctx = { window: {}, document, fetch: async () => ({ ok: true, json: async () => history }), Intl, Date, Math, Number, String, Array, JSON, Object, console };
+  ctx.window = ctx;
+  ctx.EMILY_LIVE = data;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(pub, "emily-research-ledger.js"), "utf8"), ctx, { filename: "emily-research-ledger.js" });
+  vm.runInContext(fs.readFileSync(path.join(pub, "emily.js"), "utf8"), ctx, { filename: "emily.js" });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(root.innerHTML.includes("stale, original observation"));
+  assert.ok(root.innerHTML.includes(data.macro.vix.date));
+  assert.ok(root.innerHTML.includes("Carried stale prints"));
+});
+
 test("every public script still parses", () => {
   const files = fs.readdirSync(pub).filter((f) => f.endsWith(".js"));
   for (const f of files) {

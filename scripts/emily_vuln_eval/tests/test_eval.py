@@ -34,7 +34,6 @@ from emily_vuln_eval.reconstruct import reconstruct_origin
 from emily_vuln_eval.data import load_fear_greed, load_stablecoins
 
 UNTOUCHED = [
-    "scripts/update_emily.py",
     "public/emily-history.json",
     "public/emily-live.js",
     "public/catalog.json",
