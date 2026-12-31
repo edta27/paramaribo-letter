@@ -1189,7 +1189,7 @@ def main() -> None:
     published = published_snapshot()
     carried_macro = carry_forward_rows(macro, published, [key for key, _, _ in MACRO_SERIES], now)
     carried_consumer = False
-    if not consumer_series:
+    if consumer is None:
         carried_consumer_row = carry_forward_block(published, "consumer", now)
         if carried_consumer_row:
             consumer = carried_consumer_row

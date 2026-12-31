@@ -301,6 +301,18 @@ class FredCarryTests(unittest.TestCase):
         self.assertEqual(history[0], history_seed()[0])
         self.assertEqual(history[1], history_seed()[1])
 
+    def test_partial_consumer_outage_carries_published_consumer_block(self) -> None:
+        self.run_main(EMILY, self.csv_fetch({"PSAVERT": HTML_MAINTENANCE}))
+        live = read_live(self.live)
+        self.assertTrue(live["consumer"]["stale"])
+        self.assertEqual(live["consumer"]["observation_date"], "2026-11-01")
+        self.assertEqual(live["consumer"]["score"], 55)
+        self.assertFalse(live["macro"]["vix"].get("stale"))
+        history = json.loads(self.history.read_text(encoding="utf-8"))
+        self.assertEqual(history[-1]["fred_carry"]["consumer"]["observation_date"], "2026-11-01")
+        self.assertEqual(history[0], history_seed()[0])
+        self.assertEqual(history[1], history_seed()[1])
+
     def test_expiry_after_seven_days_treats_series_as_gap(self) -> None:
         expired = (NOW - timedelta(days=7, seconds=1)).isoformat().replace("+00:00", "Z")
         write_live(self.live, published_snapshot(expired))
