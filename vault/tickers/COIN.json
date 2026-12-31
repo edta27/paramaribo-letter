@@ -1,7 +1,7 @@
 {
   "ticker": "COIN",
-  "updated_at": "2026-12-31T17:55:05Z",
-  "price": 93.991,
+  "updated_at": "2026-12-31T23:28:49Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185165826000005/xslF345X06/form4-11242026_041106.xml"
     }
   ],
-  "error": null,
-  "prev_close": 98.23,
-  "change": -4.239,
-  "change_pct": -4.315,
-  "currency": "USD",
-  "exchange": "NMS",
-  "volume": 4170643,
-  "quote_source": "yahoo-v8"
+  "error": "quote missing"
 }
