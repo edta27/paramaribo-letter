@@ -70,7 +70,7 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - URL: https://www.paramariboletter.com/editorial-forecast-ledger.json
 - Canonical chain: `research/editorial-forecast-ledger/ledger.jsonl`.
 - Purpose: Prospective editorial forecast ledger, separate from Forecast Intelligence.
-- Cadence: updated when editorial ledger tools export the public file. It is not currently written by `publish_letter.py`.
+- Cadence: appended by `scripts/publish_letter.py` when a new issue is published, and rewritten when editorial ledger tools export or resolve the public file. Historical issues are not backfilled.
 - Fields: `ledger`, `ledger_version`, `separate_from`, `generated_at`, `entries`, `head_hash`, `hash_rule`, `issued_forecasts`, `score_summary`, `records`.
 - `score_summary` includes `n_resolved`, `n_pending`, `n_unscorable`, `n_data_gap`, Brier and log-score fields, baseline fields, and a `note`.
 - Integrity: same hash rule as the FI ledger. Verify with `PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify`.

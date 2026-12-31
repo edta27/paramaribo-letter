@@ -95,9 +95,11 @@ From the repository root:
 python3 -m unittest discover -s scripts/forecast_intelligence/tests -t scripts
 PYTHONPATH=scripts python3 -m unittest discover -s scripts/editorial_forecast_ledger/tests -t scripts
 python3 -m unittest discover -s scripts/seo_tests -p 'test_*.py'
+PYTHONPATH=scripts python3 -m unittest discover -s scripts/emily_vuln_eval/tests -t scripts
 node --test scripts/forecast_intelligence/tests_js/*.test.js
 node --test scripts/seo_tests/*.test.mjs
 python3 scripts/audit_research_site.py --scope all
+python3 scripts/verify_public_ledgers.py
 ```
 
 These tests are local. They do not need network access.
@@ -138,12 +140,14 @@ Known limitations:
 
 High-level path from draft to live site:
 
-1. Issue source files are added under `public/issues/`. The publisher never deletes an older issue.
-2. `python3 scripts/publish_letter.py --rebuild` rebuilds `catalog.json`, `catalog.js`, prerendered issue pages, topic hubs, `sitemap.xml`, `feed.xml`, `llms.txt`, and the Forecast Intelligence static summary. Do not hand-edit those generated files.
-3. A push to `main` deploys `public/` on Vercel.
-4. If `public/catalog.json` on `main` changes and the featured issue id is new, the **Notify letter subscribers** GitHub Action emails subscribers. Merging a catalog change can therefore send mail. Do not run `scripts/publish_letter.py --notify` unless that send is intended.
-5. If issue files land on `main` without the publisher step, **Rebuild generated site pages** regenerates the site files and does not send subscriber email.
-6. Forecast Intelligence refreshes on a schedule after Emily. On `main` it may append FI ledger records. It does not write `public/catalog.json`.
+1. Issue source files are added under `public/issues/`. The publisher never deletes an older issue. Future issues should also add `public/issues/{id}.forecasts.json` with structured editorial forecasts and a UTC `freeze_at`.
+2. `python3 scripts/publish_letter.py --dry-run` plans the editorial ledger writes and does not change the catalog, issue files, or ledger.
+3. `python3 scripts/publish_letter.py --rebuild` records prospective editorial forecasts at the issue freeze timestamp, then rebuilds `catalog.json`, `catalog.js`, prerendered issue pages, topic hubs, `sitemap.xml`, `feed.xml`, `llms.txt`, and the Forecast Intelligence static summary. Do not hand-edit those generated files. Historical issues are not backfilled. Forecasts that lack a measurable event or fixed horizon are flagged and stored as unscorable. Invalid or duplicate ledger entries abort the publish.
+4. After a horizon ends, resolve due editorial forecasts from a recorded price file with `PYTHONPATH=scripts python3 -m editorial_forecast_ledger resolve --prices path/to/closes.json --write`. That path uses the existing Brier and log scores and regenerates `public/editorial-forecast-ledger.json`.
+5. A push to `main` deploys `public/` on Vercel.
+6. If `public/catalog.json` on `main` changes and the featured issue id is new, the **Notify letter subscribers** GitHub Action emails subscribers. Merging a catalog change can therefore send mail. Do not run `scripts/publish_letter.py --notify` unless that send is intended.
+7. If issue files land on `main` without the publisher step, **Rebuild generated site pages** regenerates the site files, records any new issue's editorial forecasts, and does not send subscriber email.
+8. Forecast Intelligence refreshes on a schedule after Emily. On `main` it may append FI ledger records. It does not write `public/catalog.json`.
 
 Research data documentation: [docs/research-data.md](docs/research-data.md) and the public page [https://www.paramariboletter.com/research-data](https://www.paramariboletter.com/research-data).
 

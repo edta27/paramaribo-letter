@@ -262,6 +262,66 @@ def validate_issue_timing(payload: dict[str, Any], recorded_at: Any) -> list[str
     return problems
 
 
+FLAGGABLE_PROBLEM_MARKERS = (
+    "missing fixed evaluation horizon",
+    "missing horizon.start",
+    "missing horizon.end",
+    "horizon.start must be a utc iso 8601 timestamp",
+    "horizon.end must be a utc iso 8601 timestamp",
+    "missing measurable event definition",
+    "event missing",
+    "missing resolution rule and data source",
+    "missing resolution rule",
+    "missing resolution data source",
+)
+
+
+def is_flaggable_problem(problem: str) -> bool:
+    """True when a live-entry problem is a missing event, horizon, or resolution source.
+
+    Those drafts are recorded as flagged/unscorable. Other schema failures stay fatal.
+    """
+    text = problem.lower()
+    return any(marker in text for marker in FLAGGABLE_PROBLEM_MARKERS)
+
+
+def classify_forecast_problems(problems: list[str]) -> tuple[list[str], list[str]]:
+    flaggable = [p for p in problems if is_flaggable_problem(p)]
+    fatal = [p for p in problems if not is_flaggable_problem(p)]
+    return flaggable, fatal
+
+
+def validate_flagged(payload: dict[str, Any]) -> list[str]:
+    """A flagged record quotes the published forecast and does not invent conditions."""
+    problems: list[str] = []
+    if not isinstance(payload, dict):
+        return ["flagged payload must be an object"]
+    for key in ("forecast_id", "issue_id", "issue_slug"):
+        if not payload.get(key):
+            problems.append(f"flagged record missing {key}")
+    flags = payload.get("flags")
+    if not isinstance(flags, list) or not flags:
+        problems.append("flagged record missing flags")
+    status = payload.get("status")
+    if status not in {"flagged", "unscorable"}:
+        problems.append("flagged record status must be flagged or unscorable")
+    if payload.get("counted_as_correct") is True:
+        problems.append("flagged records must never count as correct")
+    if payload.get("scores"):
+        problems.append("flagged records must not carry scores")
+    if payload.get("outcome_id"):
+        problems.append("flagged records must not assign an outcome")
+    freeze = payload.get("freeze_at") or payload.get("issued_at")
+    _check_timestamp(freeze, "freeze_at", problems)
+    submitted = payload.get("submitted")
+    if isinstance(submitted, dict):
+        # The submitted draft is stored as published. Invented horizon timestamps
+        # would show up as a complete valid forecast, which a flagged row must not be.
+        if not validate_forecast(submitted) and payload.get("extraction") != "html_flag_only":
+            problems.append("flagged record stores a forecast that already validates; record it as an issue instead")
+    return problems
+
+
 def validate_resolution(payload: dict[str, Any], forecast: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     if payload.get("forecast_id") != forecast.get("forecast_id"):

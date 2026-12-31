@@ -20,10 +20,12 @@ RESEARCH = ROOT / "research"
 LEDGER_DIR = RESEARCH / "editorial-forecast-ledger"
 LEDGER_PATH = LEDGER_DIR / "ledger.jsonl"
 LEGACY_PATH = LEDGER_DIR / "legacy-register.json"
+HISTORICAL_ISSUE_IDS_PATH = LEDGER_DIR / "historical-issue-ids.json"
 PUBLIC_LEDGER_PATH = PUBLIC / "editorial-forecast-ledger.json"
 PUBLIC_LEGACY_PATH = PUBLIC / "editorial-forecast-legacy-register.json"
 ISSUES_DIR = PUBLIC / "issues"
 ISSUE_PAGES_DIR = PUBLIC / "issue-pages"
+LEDGER_OPENED_AT = "2026-12-31T12:00:00Z"
 
 GENESIS = "0" * 64
 ISO_TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")

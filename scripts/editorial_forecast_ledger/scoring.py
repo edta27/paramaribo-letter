@@ -113,7 +113,7 @@ def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Average scores over resolved rows only. Empty input stays empty."""
     resolved = [r for r in rows if r.get("status") == "resolved" and r.get("scores")]
     pending = sum(1 for r in rows if r.get("status") == "pending")
-    unscorable = sum(1 for r in rows if r.get("status") in {"unscorable", "legacy_unscorable"})
+    unscorable = sum(1 for r in rows if r.get("status") in {"unscorable", "legacy_unscorable", "flagged"})
     data_gap = sum(1 for r in rows if r.get("status") == "data_gap")
     n = len(resolved)
     if n == 0:

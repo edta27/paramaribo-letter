@@ -141,6 +141,8 @@ def related_html(row: dict, rows: list[dict], topic_links: str = "") -> str:
 def load_issues() -> list[dict]:
     rows = []
     for path in ISSUES.glob("*.json"):
+        if path.name.endswith(".forecasts.json"):
+            continue
         meta = json.loads(path.read_text())
         issue_id = meta.get("id") or ""
         if not ID_OK.match(issue_id):
