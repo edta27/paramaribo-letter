@@ -38,9 +38,16 @@ def load_issue(meta_path: Path) -> dict:
     return meta
 
 
+def is_issue_metadata(path: Path) -> bool:
+    """Issue metadata is `{id}.json`. `{id}.forecasts.json` is a ledger sidecar."""
+    return path.suffix == ".json" and not path.name.endswith(".forecasts.json")
+
+
 def list_issues() -> list[dict]:
     rows = []
     for path in ISSUES.glob("*.json"):
+        if not is_issue_metadata(path):
+            continue
         rows.append(load_issue(path))
     rows.sort(key=lambda r: (r.get("date") or "", r.get("id") or ""), reverse=True)
     return rows

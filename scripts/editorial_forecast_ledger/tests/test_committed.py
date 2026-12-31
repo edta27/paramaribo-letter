@@ -21,7 +21,11 @@ class CommittedLedgerTests(unittest.TestCase):
     def test_legacy_register_covers_forty_issues_without_scores(self):
         data = json.loads(LEGACY_PATH.read_text(encoding="utf-8"))
         self.assertEqual(data["issue_count"], 40)
-        self.assertEqual(len(list((ROOT / "public" / "issues").glob("*.json"))), 40)
+        issue_meta = [
+            path for path in (ROOT / "public" / "issues").glob("*.json")
+            if not path.name.endswith(".forecasts.json")
+        ]
+        self.assertEqual(len(issue_meta), 40)
         for issue in data["issues"]:
             self.assertFalse(issue["outcomes_assigned"])
             self.assertFalse(issue["scores_assigned"])

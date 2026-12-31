@@ -118,6 +118,25 @@ class PublishResolveTests(unittest.TestCase):
         self.assertEqual(again["skipped_existing"], [issue_id])
         self.assertEqual(len(load(self.ledger)), 2)
 
+    def test_changed_freeze_after_record_fails_closed(self):
+        issue_id = "2027-01-02-freeze-rewrite"
+        forecast = mece_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-FREEZE-1")
+        self._write_issue(
+            issue_id,
+            "<p>Structured fixture with explicit issuance clocks.</p>",
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
+        )
+        self._record(issue_ids=[issue_id])
+        before = self.ledger.read_text(encoding="utf-8")
+        sidecar = self.issues / f"{issue_id}.forecasts.json"
+        payload = json.loads(sidecar.read_text(encoding="utf-8"))
+        payload["freeze_at"] = "2026-12-31T15:00:00Z"
+        sidecar.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        with self.assertRaises(PublishLedgerError):
+            self._record(issue_ids=[issue_id])
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), before)
+        self.assertEqual(load(self.ledger)[1]["recorded_at"], "2026-12-31T14:05:00Z")
+
     def test_missing_horizon_is_flagged_not_invented(self):
         issue_id = "2027-01-02-flagged-issue"
         forecast = mece_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-FLAG-1")
@@ -264,6 +283,24 @@ class PublishResolveTests(unittest.TestCase):
         )
         self.assertEqual(result["written"], 0)
         self.assertEqual(load(self.ledger)[-1]["type"], "flagged")
+
+    def test_forecasts_sidecar_is_not_treated_as_issue_metadata(self):
+        import sys
+
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import publish_letter
+
+        sidecar = self.issues / "2027-01-02-sidecar.forecasts.json"
+        sidecar.write_text('{"freeze_at":"2027-01-02T14:05:00Z","forecasts":[]}\n', encoding="utf-8")
+        self.assertFalse(publish_letter.is_issue_metadata(sidecar))
+        self.assertTrue(publish_letter.is_issue_metadata(self.issues / "2027-01-02-sidecar.json"))
+
+        source = (ROOT / "scripts" / "publish_letter.py").read_text(encoding="utf-8")
+        self.assertIn("is_issue_metadata", source)
+        render = (ROOT / "scripts" / "render_issue_html.py").read_text(encoding="utf-8")
+        topics = (ROOT / "scripts" / "build_topics.py").read_text(encoding="utf-8")
+        self.assertIn('endswith(".forecasts.json")', render)
+        self.assertIn('endswith(".forecasts.json")', topics)
 
     def test_publish_letter_dry_run_does_not_touch_catalog_or_ledger(self):
         import subprocess

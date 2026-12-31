@@ -156,8 +156,11 @@ Future issues should ship structured forecasts in
 ```
 
 The same list may also live on the issue JSON as `editorial_forecasts`. The
-freeze clock may be `freeze_at` on the sidecar or issue JSON, or an As-of UTC
-time in the issue body. A missing freeze timestamp fails closed.
+sidecar is not issue metadata: catalog, issue-page, and topic builders skip
+`*.forecasts.json`. The freeze clock may be `freeze_at` on the sidecar or issue
+JSON, or an As-of UTC time in the issue body. A missing freeze timestamp fails
+closed. After a forecast is recorded, changing that issue's freeze clock fails
+closed even when the forecast already names `issued_at`.
 
 When `scripts/publish_letter.py` publishes or rebuilds:
 

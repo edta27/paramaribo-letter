@@ -62,6 +62,8 @@ def load_topics() -> list[dict]:
 def load_issues() -> list[dict]:
     rows = []
     for path in ISSUES.glob("*.json"):
+        if path.name.endswith(".forecasts.json"):
+            continue
         meta = json.loads(path.read_text())
         body_path = path.with_suffix(".body.html")
         meta["body"] = body_path.read_text() if body_path.exists() else ""

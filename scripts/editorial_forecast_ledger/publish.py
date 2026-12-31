@@ -347,10 +347,15 @@ def record_published_issues(
                     f"{issue_id}: ledger already has forecasts {existing_ids}; refusing to rewrite or add a different set"
                 )
             for rec, item in zip(existing, issue_plan):
-                if rec["type"] != item["type"] or rec["payload"] != item["payload"]:
+                if (
+                    rec["type"] != item["type"]
+                    or rec["payload"] != item["payload"]
+                    or rec["recorded_at"] != item["recorded_at"]
+                ):
                     raise PublishLedgerError(
                         f"{issue_id}: recorded forecast {rec['payload'].get('forecast_id')} "
-                        "does not match the published draft; refusing to rewrite history"
+                        "does not match the published draft or freeze timestamp; "
+                        "refusing to rewrite history"
                     )
             skipped_existing.append(issue_id)
             continue
