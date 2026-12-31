@@ -12,7 +12,7 @@ from typing import Any
 
 from .data import load_ohlc, FIXTURE_ROOT
 from .models import realized_vol
-from .stats import gbm_min_quantile, gbm_touch_prob, sample_stdev
+from .stats import gbm_min_quantile, gbm_touch_prob, sample_stdev, zero_price_growth_drift
 
 # Published audit calendar: Monday close, Tuesday gap, Wednesday-Tuesday lows.
 AUDIT_WEEKS = [
@@ -59,9 +59,11 @@ def reconstruct_audit_asset(rows: list[dict[str, Any]], asset: str) -> dict[str,
         spot = rows[t]["close"]
         sigma = realized_vol(closes, t, 90)
         # Audit: integrate the one-day gap and the seven-day window => 8-day continuous min.
+        # Published rule: geometric Brownian motion with zero expected price growth.
         horizon = 8
-        median_low = gbm_min_quantile(spot, sigma, horizon, 0.50)
-        q20 = gbm_min_quantile(spot, sigma, horizon, 0.20)
+        mu = zero_price_growth_drift(sigma)
+        median_low = gbm_min_quantile(spot, sigma, horizon, 0.50, mu=mu)
+        q20 = gbm_min_quantile(spot, sigma, horizon, 0.20, mu=mu)
         actual = min(r["low"] for r in window)
         drop = actual / spot - 1.0
         # Realized vol in the forecast window vs the 90-day estimate.
@@ -80,7 +82,7 @@ def reconstruct_audit_asset(rows: list[dict[str, Any]], asset: str) -> dict[str,
             "drop_pct": drop * 100.0,
             "signed_pct_error": (median_low / actual - 1.0) * 100.0,
             "q20_breached": actual < q20,
-            "p_drop_20": gbm_touch_prob(spot, spot * 0.8, sigma, horizon),
+            "p_drop_20": gbm_touch_prob(spot, spot * 0.8, sigma, horizon, mu=mu),
             "window_vol": win_vol,
             "vol_ratio_window_to_90d": None if not win_vol or not sigma else win_vol / sigma,
             "tail20": drop <= -0.20,

@@ -280,6 +280,7 @@ def controller_horizon_coverage(asset: str, rows: list[dict[str, Any]]) -> dict[
             spot = pm.prices[t]
             future = pm.prices[t + 1:t + h + 1]
             fmin = min(future)
+            end_close = pm.prices[t + h]
             ln_q05 = pm.ln_quantile(spot, sigma, h, 0.05)
             idx = pm.eligible(t, h)
             fhs_q = pm.fhs_quantiles(t, h, (0.05, 0.50), idx) if idx else None
@@ -287,6 +288,7 @@ def controller_horizon_coverage(asset: str, rows: list[dict[str, Any]]) -> dict[
                 "segment": segment,
                 "origin": origin.isoformat(),
                 "fmin": fmin,
+                "end_close": end_close,
                 "ln_q05": ln_q05,
                 "fhs_q05": None if not fhs_q else fhs_q[0.05],
                 "touch_20": 1 if fmin <= spot * 0.8 else 0,
@@ -296,8 +298,10 @@ def controller_horizon_coverage(asset: str, rows: list[dict[str, Any]]) -> dict[
         horizon_out = {}
         for segment in ("development", "test"):
             seg = [r for r in recs if r["segment"] == segment]
-            ln_hits = [1.0 if r["fmin"] >= r["ln_q05"] else 0.0 for r in seg]
-            fhs_hits = [1.0 if r["fhs_q05"] is not None and r["fmin"] >= r["fhs_q05"] else 0.0 for r in seg if r["fhs_q05"] is not None]
+            # Live FI quantiles are terminal-close quantiles. Coverage uses the horizon-end close.
+            # Path minima are scored separately through the 20% touch probabilities.
+            ln_hits = [1.0 if r["end_close"] >= r["ln_q05"] else 0.0 for r in seg]
+            fhs_hits = [1.0 if r["fhs_q05"] is not None and r["end_close"] >= r["fhs_q05"] else 0.0 for r in seg if r["fhs_q05"] is not None]
             ln_pairs = [(r["p_ln_20"], r["touch_20"]) for r in seg]
             fhs_pairs = [(r["p_fhs_20"], r["touch_20"]) for r in seg if r["p_fhs_20"] is not None]
             horizon_out[segment] = {

@@ -17,7 +17,15 @@ from tail_risk_eval.protocol import (
     PROTOCOL_ID,
     WEEKLY_LOW_QUANTILES,
 )
-from tail_risk_eval.stats import gbm_min_quantile, pinball, student_t_cdf, student_t_ppf, wilson_interval
+from tail_risk_eval.models import fi_fhs_low_quantiles
+from tail_risk_eval.stats import (
+    gbm_min_quantile,
+    pinball,
+    student_t_cdf,
+    student_t_ppf,
+    wilson_interval,
+    zero_price_growth_drift,
+)
 from forecast_intelligence.forecast import PriceModels
 
 
@@ -91,6 +99,26 @@ class MetricTests(unittest.TestCase):
         self.assertLess(q20, q50)
         self.assertLess(q50, 100.0)
 
+    def test_zero_price_growth_lowers_the_audit_minimum(self):
+        sigma = 0.06
+        mu = zero_price_growth_drift(sigma)
+        drifted = gbm_min_quantile(100.0, sigma, 8, 0.50, mu=mu)
+        zero_log = gbm_min_quantile(100.0, sigma, 8, 0.50, mu=0.0)
+        self.assertLess(drifted, zero_log)
+
+    def test_published_pengu_week_matches_zero_price_growth(self):
+        # Coinbase Monday 2026-01-05 close and 90-day sigma reconstruct the published
+        # 2026-01-07 audit levels only under zero expected price growth and an 8-day window.
+        rows = load_ohlc(FIXTURE_ROOT / "pengu-usd-coinbase.csv")
+        by_date = {r["date"]: i for i, r in enumerate(rows)}
+        t = by_date[date(2026, 1, 5)]
+        closes = [r["close"] for r in rows]
+        from tail_risk_eval.models import realized_vol
+        sigma = realized_vol(closes, t, 90)
+        mu = zero_price_growth_drift(sigma)
+        q20 = gbm_min_quantile(rows[t]["close"], sigma, 8, 0.20, mu=mu)
+        self.assertAlmostEqual(q20, 0.010110, places=5)
+
 
 class LeakageTests(unittest.TestCase):
     def test_forecast_origin_ignores_future_prices(self):
@@ -118,6 +146,18 @@ class LeakageTests(unittest.TestCase):
         self.assertEqual(out["window_end"], rows[t]["date"] + timedelta(days=7))
         expected = min(r["low"] for r in rows[t + 1:t + 8])
         self.assertEqual(out["weekly_low"], expected)
+
+    def test_fhs_weekly_low_pool_includes_mirrored_maxima(self):
+        rows = _synth_rows(date(2020, 1, 6), 260)
+        series = [(r["date"], r["close"]) for r in rows]
+        pm = PriceModels(series)
+        t = 210
+        qs = fi_fhs_low_quantiles(pm, t, (0.05, 0.50), "PENGU")
+        self.assertIsNotNone(qs)
+        self.assertLess(qs[0.05], qs[0.50])
+        # A mirrored pool is symmetric around zero in log space, so the median weekly
+        # minimum cannot sit above spot.
+        self.assertLessEqual(qs[0.50], rows[t]["close"] * (1.0 + 1e-12))
 
     def test_realized_vol_uses_only_past_closes(self):
         rows = _synth_rows(date(2020, 1, 6), 120)

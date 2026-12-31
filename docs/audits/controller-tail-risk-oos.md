@@ -37,21 +37,31 @@ PENGU 2026 is chronological out-of-sample for these frozen rules. It is **not** 
 
 A data-quality screen was added after development diagnostics found one Coinbase BTC-USD bad tick: 2017-04-15 low `0.06` against a Bitstamp low of `1165`. A bar is unusable if its low is below 5% of the session body. That screen is not a model parameter. The 10 October 2025 PENGU wick remains usable. BTC development origin counts below exclude the contaminated week.
 
+## Review corrections after the first scores
+
+Vercel Agent Review on PR #47 identified three reconstruction errors. The frozen splits and benchmark parameters were not changed. The evaluation was rerun after these formula corrections.
+
+1. The published weekly-low audit uses geometric Brownian motion with **zero expected price growth**, so the log drift is `-σ²/2`. The first reconstruction used zero log-return drift. That raised the reconstructed lows and the crash-week errors. Coinbase prices now recover the published 2026-01-07 PENGU 20% level `0.010110` to five decimals. Live FI-LN-1 remains zero log-return drift, matching `forecast.py`.
+2. The first 30/90-day coverage calculation compared terminal-close 5% quantiles with path minima and treated 95% as the nominal rate. Live FI quantiles are horizon-end close quantiles. Coverage now uses the terminal close. Touch probabilities still use path minima.
+3. The first weekly FI-FHS-1 reconstruction pooled only original path minima. Live FI-FHS-1 mirrors every path. Weekly-low quantiles and 20% drop probabilities now use the original-plus-mirrored pool.
+
+Changed headline numbers and the conclusions that moved are listed in the sections below.
+
 ## Diagnosis: what produced the tail misses
 
-The 48-week rule was reconstructed on Coinbase OHLC with the published calendar (Monday close, Tuesday gap, Wednesday-Tuesday lows, 8-day continuous minimum). Equibles prices from the published page are not reused. The question is whether the same rule still misses large drawdowns.
+The 48-week rule was reconstructed on Coinbase OHLC with the published calendar (Monday close, Tuesday gap, Wednesday-Tuesday lows, 8-day continuous minimum, zero expected price growth). Equibles prices from the published page are not reused. The question is whether the same rule still misses large drawdowns.
 
 | Reconstruction on Coinbase | PENGU | BTC |
 |---|---|---|
 | Weeks scored | 48 | 48 |
 | Weeks with >20% drop from Monday close | 9 | 2 |
 | Median forecast too high in those weeks | 9 / 9 | 2 / 2 |
-| Mean signed error in those weeks | 23.1% | 33.0% |
-| Maximum signed error | 32.6% | 40.3% |
+| Mean signed error in those weeks | 22.4% | 32.9% |
+| Maximum signed error | 31.9% | 40.1% |
 | 20th-percentile level also breached | 9 / 9 | 2 / 2 |
 | Mean absolute error in the other weeks | 5.2% | 3.8% |
 
-The published Equibles figures were 22.4% average and 31.4% maximum on the nine PENGU weeks. Coinbase does not match Equibles tick for tick, and it still produces the same failure.
+The first reconstruction, which used zero log-return drift, reported 23.1% average and 32.6% maximum PENGU crash-week error. After the drift correction those figures are 22.4% and 31.9%. The published Equibles figures were 22.4% average and 31.4% maximum. The 9/9 miss and the 9/9 breach of the 20th percentile did not change.
 
 ### Hypotheses
 
@@ -76,8 +86,8 @@ The audit page states that the price source and comparison rules were chosen aft
 **Intraday low versus close. Supported as a definition mismatch.**  
 The 48-week audit scores daily lows. Live Controller events use daily UTC closes. Intraday lows are deeper than closes, so a close-based range understates traded lows.
 
-**Live lognormal ranges too narrow. Supported on the existing FI holdout and on this weekly reconstruction.**  
-The published FI backtest already records FI-LN-1 90% close ranges covering 82% of holdout outcomes. On this evaluation's BTC test origins, the live 30-day FI-LN-1 5th percentile of the close path covered 87.2% of outcomes (Wilson 95% interval 82.5% to 90.7%, n = 257 overlapping windows) against a 95% nominal rate.
+**Live lognormal ranges too narrow. Supported on the existing FI holdout. Weaker, but still present, on this weekly-origin reconstruction after the coverage fix.**  
+The published FI backtest already records FI-LN-1 90% close ranges covering 82% of holdout outcomes. The first version of this note compared the live 30-day FI-LN-1 terminal-close 5% quantile with path minima and reported 87.2% coverage. That comparison was invalid. After scoring the horizon-end close, BTC 30-day FI-LN-1 5% coverage is 91.1% (Wilson 95% interval 86.9% to 94.0%, n = 257 overlapping windows) against a 95% nominal rate. The lower tail is still a bit narrow. The earlier 87.2% figure overstated the gap.
 
 ## Held-out weekly-low results
 
@@ -89,10 +99,10 @@ n = 260 overlapping Monday windows. About 8 of those weeks dropped more than 20%
 
 | Method | Point MAE | 5% quantile coverage | 20% quantile coverage | 5% pinball | Mean P(drop ≥ 20%) | Brier |
 |---|---|---|---|---|---|---|
-| Audit 90-day GBM median / quantiles | 4.06% [3.31, 4.71] | 90.4% [86.5, 94.2] | 80.4% | 0.0107 [0.0073, 0.0135] | 0.5% | 0.0304 |
+| Audit 90-day GBM median / quantiles | 4.07% [3.33, 4.71] | 90.8% [86.9, 94.6] | 80.4% | 0.0107 [0.0072, 0.0134] | 0.5% | 0.0304 |
 | FI-LN-1 blended vol | 4.03% [3.27, 4.67] | 90.8% [87.3, 94.6] | 80.0% | 0.0107 [0.0073, 0.0134] | 0.6% | 0.0302 |
-| FI-FHS-1 close-path minima | 4.72% [3.73, 5.61] | 89.6% [86.2, 93.8] | 64.6% | 0.0114 [0.0075, 0.0142] | 1.6% | 0.0299 |
-| FI ensemble | 4.13% [3.26, 4.89] | 90.8% [87.3, 94.6] | 76.2% | 0.0109 [0.0073, 0.0136] | 1.1% | 0.0300 |
+| FI-FHS-1 close-path minima | 4.44% [3.51, 5.28] | 91.5% [88.1, 95.4] | 71.5% | 0.0108 [0.0074, 0.0132] | 2.0% | 0.0298 |
+| FI ensemble | 4.07% [3.23, 4.81] | 91.2% [87.7, 95.0] | 77.7% | 0.0107 [0.0073, 0.0132] | 1.3% | 0.0299 |
 | Historical simulation, 365 days | 4.08% [3.31, 4.76] | 92.7% [89.2, 95.4] | 80.4% | 0.0095 [0.0073, 0.0113] | 3.0% | 0.0296 |
 | EWMA normal | 4.06% [3.26, 4.72] | 90.0% [86.9, 94.2] | 80.4% | 0.0112 [0.0075, 0.0140] | 0.7% | 0.0300 |
 | Student-t, df = 5 | 4.22% [3.33, 5.01] | 87.7% [83.8, 92.3] | 75.4% | 0.0115 [0.0076, 0.0145] | 0.5% | 0.0303 |
@@ -100,7 +110,7 @@ n = 260 overlapping Monday windows. About 8 of those weeks dropped more than 20%
 
 On BTC intraday lows, the normal models' 5% weekly-low quantile covered about 90% to 91% of weeks, below the 95% nominal rate. Historical simulation over 365 days was closer to nominal coverage and had the lowest 5% pinball loss. The pinball intervals overlap, so this is not a sharp ranking. The clearer miss is probability: FI-LN-1 assigned a mean 0.6% chance to a 20% weekly-low drop, against a 3.1% realized rate. Historical simulation assigned 3.0%.
 
-FI-FHS-1 is estimated on closes. When it is scored against intraday lows, its 20% weekly-low quantile covered only 64.6% of weeks. That is partly a close-versus-low mismatch.
+FI-FHS-1 is estimated on closes. After restoring the live mirrored pool, its 20% weekly-low quantile covered 71.5% of BTC test weeks against intraday lows, up from 64.6% in the unmirrored reconstruction. That is still below the 80% nominal rate. Part of the remaining gap is the close-versus-low mismatch.
 
 The naive worst-drop rule is a poor median forecast and a less-bad crash floor: in the eight BTC test weeks with >20% drops, its mean signed error was 7.2%, against about 27% for the GBM median.
 
@@ -111,8 +121,8 @@ n = 260. Five weeks had a close-to-close weekly minimum more than 20% below the 
 | Method | Point MAE | 5% quantile coverage | 5% pinball |
 |---|---|---|---|
 | FI-LN-1 | 4.26% [3.64, 4.74] | 94.6% [91.9, 97.3] | 0.0090 |
-| FI-FHS-1 | 3.89% [3.21, 4.48] | 93.1% [90.0, 96.5] | 0.0096 |
-| FI ensemble | 3.86% [3.24, 4.36] | 94.2% [91.5, 97.3] | 0.0092 |
+| FI-FHS-1 | 3.82% [3.18, 4.36] | 94.2% [91.5, 97.3] | 0.0095 |
+| FI ensemble | 3.90% [3.27, 4.39] | 94.6% [91.9, 97.3] | 0.0092 |
 | Historical simulation, 365 days | 3.89% [3.23, 4.43] | 93.5% [90.4, 96.2] | 0.0087 |
 | Student-t, df = 5 | 3.84% [3.19, 4.36] | 93.1% [90.4, 96.2] | 0.0091 |
 
@@ -124,16 +134,16 @@ n = 51 overlapping Monday windows. Seven weeks dropped more than 20% from the Mo
 
 | Method | Point MAE | 5% quantile coverage | 20% quantile coverage | 5% pinball | Mean P(drop ≥ 20%) | Brier |
 |---|---|---|---|---|---|---|
-| Audit 90-day GBM | 7.69% [5.41, 9.30] | 92.2% [86.3, 98.0] | 76.5% | 0.0125 [0.0081, 0.0156] | 10.2% | 0.1205 |
+| Audit 90-day GBM | 7.62% [5.49, 9.23] | 92.2% [86.3, 98.0] | 76.5% | 0.0123 [0.0082, 0.0151] | 11.4% | 0.1202 |
 | FI-LN-1 blended vol | 7.77% [5.46, 9.41] | 90.2% [82.4, 98.0] | 72.5% | 0.0131 [0.0086, 0.0169] | 11.0% | 0.1210 |
-| FI-FHS-1 | 8.58% [5.53, 10.52] | 88.2% [80.4, 98.0] | 64.7% | 0.0145 [0.0076, 0.0197] | 6.4% | 0.1263 |
-| FI ensemble | 7.99% [5.23, 9.77] | 90.2% [82.4, 98.0] | 68.6% | 0.0137 [0.0081, 0.0182] | 8.7% | 0.1229 |
+| FI-FHS-1 | 8.89% [5.79, 10.91] | 90.2% [82.4, 98.0] | 64.7% | 0.0131 [0.0080, 0.0173] | 7.1% | 0.1242 |
+| FI ensemble | 8.04% [5.20, 9.87] | 90.2% [82.4, 98.0] | 66.7% | 0.0131 [0.0082, 0.0170] | 9.1% | 0.1220 |
 | Historical simulation, 365 days | 7.78% [6.11, 9.16] | 94.1% [88.2, 100] | 82.4% | 0.0139 [0.0121, 0.0152] | 19.7% | 0.1262 |
 | EWMA normal | 7.67% [5.16, 9.36] | 90.2% [82.4, 98.0] | 70.6% | 0.0137 [0.0079, 0.0179] | 9.5% | 0.1251 |
 | Student-t, df = 5 | 8.74% [5.64, 10.78] | 88.2% [80.4, 96.1] | 66.7% | 0.0147 [0.0080, 0.0199] | 7.1% | 0.1234 |
 | Naive last 12-week worst drop | 16.75% [13.05, 20.92] | n/a | n/a | n/a | n/a | n/a |
 
-PENGU test intervals are wide. Historical simulation covered the 5% and 20% weekly-low quantiles more often than FI-LN-1. It also **over**-predicted 20% drops (mean probability 19.7% versus a 13.7% base rate) and did not win on Brier score. The audit GBM median remained about 24% too high in the seven test weeks with >20% drops. The naive 12-week worst-drop rule again had worse MAE and a smaller crash-week error (4.4%).
+PENGU test intervals are wide. Historical simulation covered the 5% and 20% weekly-low quantiles more often than FI-LN-1. It also **over**-predicted 20% drops (mean probability 19.7% versus a 13.7% base rate) and did not win on Brier score. The audit GBM median remained about 23% too high in the seven test weeks with >20% drops. The naive 12-week worst-drop rule again had worse MAE and a smaller crash-week error (4.4%).
 
 ### PENGU, close weekly minima, test
 
@@ -141,16 +151,16 @@ n = 51. FI-LN-1 5% coverage was 96.1% [90.2, 100]. Close-based PENGU weekly lows
 
 ### Live Controller 30-day and 90-day close ranges, test origins
 
-These scores use the published FI-LN-1 and FI-FHS-1 close-path quantiles, not the weekly-low reconstruction.
+These scores use the published FI-LN-1 and FI-FHS-1 terminal-close quantiles. Coverage is the share of origins whose horizon-end close stayed at or above the 5% quantile. Path minima are used only for the 20% touch columns.
 
 | Asset | Horizon | n | FI-LN-1 5% coverage | FI-FHS-1 5% coverage | Realized 20% close-touch rate | FI-LN-1 mean touch probability |
 |---|---|---|---|---|---|---|
-| BTC | 30 days | 257 | 87.2% | 91.1% | 12.5% | 10.1% |
-| BTC | 90 days | 248 | 90.3% | 97.2% | 31.5% | 32.6% |
-| PENGU | 30 days | 48 | 85.4% | 95.8% | 47.9% | 37.3% |
+| BTC | 30 days | 257 | 91.1% | 95.7% | 12.5% | 10.1% |
+| BTC | 90 days | 248 | 94.0% | 99.6% | 31.5% | 32.6% |
+| PENGU | 30 days | 48 | 87.5% | 95.8% | 47.9% | 37.3% |
 | PENGU | 90 days | 39 | 92.3% | 94.9% | 48.7% | 60.7% |
 
-FI-LN-1 30-day lower-tail coverage is below 95% for both assets. FI-FHS-1 is closer to nominal or wider. PENGU 90-day samples are small, and overlapping 90-day windows are strongly dependent.
+The first version of this table used path minima and reported BTC 30-day FI-LN-1 coverage of 87.2% and FI-FHS-1 coverage of 91.1%. Those figures were too low for a terminal-close quantile. After the correction, FI-LN-1 30-day lower-tail coverage is still below 95% for both assets. FI-FHS-1 is closer to nominal or wider. PENGU 90-day samples are small, and overlapping 90-day windows are strongly dependent. Touch rates and Brier scores did not change, because those already used path minima.
 
 ## How the current methods compare with the benchmarks
 
@@ -167,8 +177,8 @@ None of these comparisons is a reason to change the live Controller in this pull
 - The 9/9 PENGU miss is real on a second public venue. It is produced by scoring a **median weekly-low** forecast, from a **normal** model, against **crash-week traded lows**.
 - The same normal model's 20th percentile also failed in those crash weeks. The miss is not only a point-forecast labelling problem.
 - BTC crash weeks show volatility lag and near-zero normal-model tail probabilities. PENGU crash weeks more often look like jumps that a 90-day normal window does not price.
-- Live FI-LN-1 lower-tail close ranges remain too narrow at the 30-day horizon on the held-out weekly origins.
-- Live FI-FHS-1 is wider on close ranges and too shallow when its close-path minima are scored against traded weekly lows.
+- Live FI-LN-1 30-day terminal-close 5% coverage is below 95% on the held-out weekly origins (BTC 91.1%, PENGU 87.5%). The earlier path-minimum comparison overstated that gap.
+- Live FI-FHS-1 is wider on terminal-close ranges. Its mirrored weekly-low quantiles are still too shallow when scored against traded weekly lows.
 - The live ledger still cannot calibrate these probabilities. Four correlated PENGU resolutions are not a tail sample.
 
 ## What the evidence does not support
@@ -185,6 +195,7 @@ None of these comparisons is a reason to change the live Controller in this pull
 - One Coinbase BTC bad tick was screened after it was found. The screen is disclosed above.
 - Weekly origins overlap. Block bootstrap reduces, and does not remove, that dependence.
 - Student-t weekly minima were simulated on closes. Normal weekly minima used the continuous-minimum formula. Those two constructions are not identical.
+- The audit reconstruction uses zero expected price growth. Live FI-LN-1 and the EWMA-normal benchmark use zero log-return drift, matching the live FI code. Those are different published rules, not interchangeable labels.
 - GARCH(1,1) was not separately estimated. EWMA with `λ = 0.94` is the RiskMetrics special case already used by FI-FHS-1.
 - No paid data, no Equibles re-download, and no live ledger writes.
 

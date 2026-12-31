@@ -28,6 +28,7 @@ from .stats import (
     gbm_touch_prob,
     log_returns_from_closes,
     sample_stdev,
+    zero_price_growth_drift,
 )
 
 
@@ -144,10 +145,10 @@ def scaled_hs_quantiles(rows: Sequence[dict[str, Any]], t: int, sig: Sequence[fl
 
 
 def gbm_quantiles(spot: float, sigma: float | None, qs: Sequence[float],
-                  horizon: int = WEEKLY_HORIZON_DAYS) -> dict[float, float] | None:
+                  horizon: int = WEEKLY_HORIZON_DAYS, mu: float = 0.0) -> dict[float, float] | None:
     if sigma is None or sigma <= VOL_SCALE_FLOOR:
         return None
-    return {q: gbm_min_quantile(spot, sigma, horizon, q) for q in qs}
+    return {q: gbm_min_quantile(spot, sigma, horizon, q, mu=mu) for q in qs}
 
 
 def student_t_min_draws(sigma: float, df: float = STUDENT_T_DF_FIXED, horizon: int = WEEKLY_HORIZON_DAYS,
@@ -259,12 +260,17 @@ def fi_fhs_low_quantiles(pm: PriceModels, t: int, qs: Sequence[float], asset: st
     scaled = []
     for i in idx:
         base, s = pm.lp[i], pm.sig[i]
-        lo = 0.0
+        lo = hi = 0.0
         for k in range(1, horizon + 1):
             v = (pm.lp[i + k] - base) / s
             if v < lo:
                 lo = v
+            if v > hi:
+                hi = v
+        # Live FI-FHS-1 drops up/down asymmetry by pooling each path with its mirror.
+        # The mirrored path's minimum is the negative of the original maximum.
         scaled.append(lo)
+        scaled.append(-hi)
     spot = pm.prices[t]
     s_now = pm.sig[t]
     out = {}
@@ -293,11 +299,12 @@ def forecast_origin(rows: Sequence[dict[str, Any]], t: int, asset: str, pm: Pric
     sigma_blend = blended_vol(closes, t)
     methods: dict[str, Any] = {}
 
+    audit_mu = None if sigma90 is None else zero_price_growth_drift(sigma90)
     methods["audit_gbm90"] = {
-        "quantiles": gbm_quantiles(spot, sigma90, qs),
-        "point": None if sigma90 is None else gbm_min_quantile(spot, sigma90, WEEKLY_HORIZON_DAYS, 0.50),
+        "quantiles": None if audit_mu is None else gbm_quantiles(spot, sigma90, qs, mu=audit_mu),
+        "point": None if sigma90 is None else gbm_min_quantile(spot, sigma90, WEEKLY_HORIZON_DAYS, 0.50, mu=audit_mu),
         "sigma": sigma90,
-        "p_drop_20": None if sigma90 is None else gbm_touch_prob(spot, spot * 0.8, sigma90, WEEKLY_HORIZON_DAYS),
+        "p_drop_20": None if sigma90 is None else gbm_touch_prob(spot, spot * 0.8, sigma90, WEEKLY_HORIZON_DAYS, mu=audit_mu),
     }
     methods["audit_prior_7d_low"] = {"point": audit_prior_7d_low(rows, t), "quantiles": None, "p_drop_20": None}
     methods["audit_median_12w_decline"] = {"point": audit_median_12w_decline(rows, t), "quantiles": None, "p_drop_20": None}
@@ -317,16 +324,21 @@ def forecast_origin(rows: Sequence[dict[str, Any]], t: int, asset: str, pm: Pric
         horizon = WEEKLY_HORIZON_DAYS
         idx = [i for i in range(pm.fhs_start, max(pm.fhs_start, t - horizon + 1)) if pm.sig[i] and i + horizon <= t]
         hits = 0
+        x = math.log(0.8) / pm.sig[t]
         for i in idx:
             base, s = pm.lp[i], pm.sig[i]
-            lo = 0.0
+            lo = hi = 0.0
             for k in range(1, horizon + 1):
                 v = (pm.lp[i + k] - base) / s
                 if v < lo:
                     lo = v
-            if lo <= math.log(0.8) / pm.sig[t]:
+                if v > hi:
+                    hi = v
+            if lo <= x:
                 hits += 1
-        p_fhs_20 = hits / len(idx) if idx else None
+            if hi >= -x:
+                hits += 1
+        p_fhs_20 = hits / (2 * len(idx)) if idx else None
     methods["fi_fhs"] = {
         "quantiles": fhs_q,
         "point": None if not fhs_q else fhs_q[0.50],

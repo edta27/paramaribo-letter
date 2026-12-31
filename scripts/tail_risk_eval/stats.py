@@ -110,23 +110,49 @@ def student_t_cdf(x: float, df: float) -> float:
     return 0.5 + mass if x > 0 else 0.5 - mass
 
 
-def gbm_min_quantile(spot: float, sigma: float, horizon_days: float, q: float) -> float:
-    """q-quantile of the continuous minimum of driftless lognormal GBM.
+def gbm_min_cdf(log_level: float, sigma: float, horizon_days: float, mu: float = 0.0) -> float:
+    """P(minimum log-price <= log_level) for BM with drift mu. log_level is relative to spot."""
+    if log_level >= 0:
+        return 1.0
+    if sigma <= 0 or horizon_days <= 0:
+        return 0.0
+    sT = sigma * math.sqrt(horizon_days)
+    first = norm_cdf((log_level - mu * horizon_days) / sT)
+    expo = 2.0 * mu * log_level / (sigma * sigma)
+    second = math.exp(expo) * norm_cdf((log_level + mu * horizon_days) / sT) if expo < 50 else 1.0
+    return min(1.0, first + second)
 
-    P(M_T <= m) = 2 * Phi(m / (sigma * sqrt(T))) for m < 0 in log space, so the
-    q-quantile of the log-minimum is sigma*sqrt(T)*Phi^{-1}(q/2).
+
+def gbm_min_quantile(spot: float, sigma: float, horizon_days: float, q: float, mu: float = 0.0) -> float:
+    """q-quantile of the continuous minimum of lognormal GBM.
+
+    Default mu=0 is zero log-return drift, matching live FI-LN-1.
+    The published weekly-low audit uses zero expected price growth, mu=-sigma^2/2.
     """
     if q <= 0 or q >= 1:
         raise ValueError("q must be in (0, 1)")
-    z = norm_ppf(q / 2.0)
-    return spot * math.exp(sigma * math.sqrt(horizon_days) * z)
+    if mu == 0.0:
+        z = norm_ppf(q / 2.0)
+        return spot * math.exp(sigma * math.sqrt(horizon_days) * z)
+    lo, hi = -12.0, 0.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if gbm_min_cdf(mid, sigma, horizon_days, mu) < q:
+            lo = mid
+        else:
+            hi = mid
+    return spot * math.exp(0.5 * (lo + hi))
 
 
-def gbm_touch_prob(spot: float, level: float, sigma: float, horizon_days: float) -> float:
+def gbm_touch_prob(spot: float, level: float, sigma: float, horizon_days: float, mu: float = 0.0) -> float:
     if level >= spot:
         return 1.0
-    m = math.log(level / spot)
-    return min(1.0, 2.0 * norm_cdf(m / (sigma * math.sqrt(horizon_days))))
+    return gbm_min_cdf(math.log(level / spot), sigma, horizon_days, mu)
+
+
+def zero_price_growth_drift(sigma: float) -> float:
+    """Log drift that makes E[S_T] = S_0."""
+    return -0.5 * sigma * sigma
 
 
 def scaled_student_t_quantile(df: float, q: float) -> float:
