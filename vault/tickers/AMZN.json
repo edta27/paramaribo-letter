@@ -1,7 +1,7 @@
 {
   "ticker": "AMZN",
-  "updated_at": "2026-12-30T23:36:38Z",
-  "price": null,
+  "updated_at": "2026-12-31T17:55:06Z",
+  "price": 267.77,
   "filings": [
     {
       "form": "8-K",
@@ -34,5 +34,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 273.24,
+  "change": -5.47,
+  "change_pct": -2.002,
+  "currency": "USD",
+  "exchange": "NMS",
+  "volume": 8515526,
+  "quote_source": "yahoo-v8"
 }
