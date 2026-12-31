@@ -1,6 +1,6 @@
 const { listAllContacts, sendEmail, requireEnv } = require("../lib/resend");
 
-const SITE = process.env.SITE_URL || "https://paramaribo-letter.vercel.app";
+const SITE = process.env.SITE_URL || "https://www.paramariboletter.com";
 
 function authorized(req) {
   const secret = process.env.NOTIFY_SECRET;

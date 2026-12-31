@@ -99,9 +99,28 @@ def audit():
         for url in urls:
             if not url.startswith(SITE + "/"):
                 add("seo", "warning", f"Sitemap URL outside canonical domain: {url}")
-        for slug in ("forecast-intelligence", "research-standards", "charts", "topics"):
+        for slug in (
+            "forecast-intelligence",
+            "research-standards",
+            "charts",
+            "topics",
+            "agents",
+            "emily",
+            "cases",
+            "desk",
+            "btc-pengu-forecast-audit",
+        ):
             if SITE + "/" + slug not in urls:
                 add("seo", "warning", f"Sitemap missing /{slug}.")
+        catalog = load_json(PUBLIC / "catalog.json", "editorial")
+        if isinstance(catalog, list):
+            missing_issues = [
+                row.get("id")
+                for row in catalog
+                if isinstance(row, dict) and f"{SITE}/issue?id={row.get('id')}" not in urls
+            ]
+            if missing_issues:
+                add("seo", "error", f"Sitemap missing {len(missing_issues)} catalog issue URLs.")
     except (OSError, ET.ParseError) as exc:
         add("seo", "error", f"Sitemap unreadable: {exc}")
     for name in ("index", "forecast-intelligence", "research-standards", "charts"):
