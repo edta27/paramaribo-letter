@@ -1,45 +1,38 @@
 {
   "ticker": "NBIS",
-  "updated_at": "2026-10-21T20:27:12Z",
-  "price": 171.0,
+  "updated_at": "2026-12-31T17:55:04Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
-      "filing_date": "2026-10-21",
-      "accession": "0001513845-26-000136",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000136/xslF345X06/form4.xml"
+      "filing_date": "2026-12-03",
+      "accession": "0001513845-26-000160",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000160/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-10-20",
-      "accession": "0001513845-26-000134",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000134/xslF345X06/form4.xml"
+      "filing_date": "2026-12-03",
+      "accession": "0001513845-26-000158",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000158/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-10-19",
-      "accession": "0001513845-26-000132",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000132/xslF345X06/form4.xml"
+      "filing_date": "2026-11-20",
+      "accession": "0001513845-26-000156",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000156/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-10-16",
-      "accession": "0001513845-26-000130",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000130/xslF345X06/form4.xml"
+      "filing_date": "2026-11-17",
+      "accession": "0001513845-26-000151",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000151/xslF345X06/form4.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-10-13",
-      "accession": "0001513845-26-000128",
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000128/xslF345X06/form4.xml"
+      "filing_date": "2026-11-13",
+      "accession": "0001513845-26-000149",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000149/xslF345X06/form4.xml"
     }
   ],
-  "error": null,
-  "prev_close": 171.57,
-  "change": -0.57,
-  "change_pct": -0.332,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 19090447.226664,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

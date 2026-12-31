@@ -1,45 +1,45 @@
 {
   "ticker": "AMZN",
-  "updated_at": "2026-10-21T20:27:14Z",
-  "price": 263.3969,
+  "updated_at": "2026-12-31T17:55:06Z",
+  "price": 267.77,
   "filings": [
     {
-      "form": "4",
-      "filing_date": "2026-10-05",
-      "accession": "0001936006-26-000026",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000026/xslF345X06/wk-form4_1791230893.xml"
-    },
-    {
       "form": "8-K",
-      "filing_date": "2026-09-14",
-      "accession": "0001104659-26-107526",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926107526/tm2624614d5_8k.htm"
+      "filing_date": "2026-12-04",
+      "accession": "0001104659-26-134848",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-09",
-      "accession": "0001284323-26-000002",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000128432326000002/xslF345X06/wk-form4_1788987268.xml"
+      "filing_date": "2026-12-03",
+      "accession": "0001018724-26-000060",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000060/xslF345X06/wk-form4_1796333012.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-09",
-      "accession": "0001595602-26-000007",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000159560226000007/xslF345X06/wk-form4_1788986939.xml"
+      "filing_date": "2026-11-24",
+      "accession": "0001374545-26-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000137454526000012/xslF345X06/wk-form4_1795563957.xml"
     },
     {
-      "form": "8-K",
-      "filing_date": "2026-09-09",
-      "accession": "0001018724-26-000036",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000036/amzn-20260908.htm"
+      "form": "4",
+      "filing_date": "2026-11-24",
+      "accession": "0002024813-26-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000202481326000012/xslF345X06/wk-form4_1795563607.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-11-24",
+      "accession": "0001936006-26-000032",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
     }
   ],
   "error": null,
-  "prev_close": 262.37,
-  "change": 1.0269,
-  "change_pct": 0.391,
+  "prev_close": 273.24,
+  "change": -5.47,
+  "change_pct": -2.002,
   "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 30791909.228095,
-  "quote_source": "nasdaq-stocks"
+  "exchange": "NMS",
+  "volume": 8515526,
+  "quote_source": "yahoo-v8"
 }

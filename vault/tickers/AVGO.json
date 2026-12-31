@@ -1,45 +1,38 @@
 {
   "ticker": "AVGO",
-  "updated_at": "2026-10-21T20:27:10Z",
-  "price": 337.22,
+  "updated_at": "2026-12-31T17:55:02Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
-      "filing_date": "2026-09-25",
-      "accession": "0001104659-26-110983",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926110983/xslF345X06/tm2626134-1_4seq1.xml"
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000104",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-17",
-      "accession": "0001730168-26-000084",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000084/xslF345X06/wk-form4_1789683021.xml"
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000102",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-17",
-      "accession": "0001730168-26-000082",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000082/xslF345X06/wk-form4_1789682754.xml"
+      "filing_date": "2026-12-23",
+      "accession": "0001608425-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml"
     },
     {
-      "form": "10-Q",
-      "filing_date": "2026-09-10",
-      "accession": "0001730168-26-000080",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0001730168-26-000100",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml"
     },
     {
-      "form": "8-K",
-      "filing_date": "2026-09-02",
-      "accession": "0001730168-26-000076",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm"
+      "form": "4",
+      "filing_date": "2026-12-17",
+      "accession": "0001730168-26-000098",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
     }
   ],
-  "error": null,
-  "prev_close": 337.8,
-  "change": -0.58,
-  "change_pct": -0.172,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 16910227.53386,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

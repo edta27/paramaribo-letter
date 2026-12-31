@@ -1,5 +1,95 @@
 [
   {
+    "id": "2026-12-25-the-fifty-thousand-wick-printed",
+    "date": "2026-12-25",
+    "kicker": "Vol. 1 \u00b7 Issue 40",
+    "title": "The $50,000 Wick Printed. The Close Did Not.",
+    "dek": "Seven closes after 17 December stayed under $50,000. 24 December closed at $49,181. 25 December traded $50,681 and has not closed. High-yield OAS printed 3.55% on 23 December.",
+    "cover": "images/cover-the-fifty-thousand-wick-printed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-12-18-the-fifty-thousand-close-was-not-reclaimed",
+    "date": "2026-12-18",
+    "kicker": "Vol. 1 \u00b7 Issue 39",
+    "title": "The $50,000 Close Was Not Reclaimed. Credit Went Through.",
+    "dek": "Seven closes stayed under $50,000. 17 December closed at $44,771. High-yield OAS printed 3.89% on 16 December.",
+    "cover": "images/cover-the-fifty-thousand-close-was-not-reclaimed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-12-11-the-july-low-was-not-reclaimed",
+    "date": "2026-12-11",
+    "kicker": "Vol. 1 \u00b7 Issue 38",
+    "title": "The July Low Was Not Reclaimed. Credit Widened.",
+    "dek": "Seven closes stayed under $57,717.55. 9 December closed at $50,439. 10 December closed at $46,884. High-yield OAS printed 3.65% on 9 December.",
+    "cover": "images/cover-the-july-low-was-not-reclaimed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-12-04-the-june-close-failed",
+    "date": "2026-12-04",
+    "kicker": "Vol. 1 \u00b7 Issue 37",
+    "title": "June's Close Failed. Credit Tightened.",
+    "dek": "3 December closed at $52,753, under the 30 June close and under the 1 July low. High-yield OAS printed 3.48% on 2 December.",
+    "cover": "images/cover-the-june-close-failed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-11-27-the-shelf-failed",
+    "date": "2026-11-27",
+    "kicker": "Vol. 1 \u00b7 Issue 36",
+    "title": "The Shelf Failed. Credit Went Through.",
+    "dek": "20 and 21 November both closed under $61,946. 20 November closed at $58,815, $291 above the 30 June close. High-yield OAS printed 3.76% on 20 November.",
+    "cover": "images/cover-the-shelf-failed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-11-20-the-window-failed",
+    "date": "2026-11-20",
+    "kicker": "Vol. 1 \u00b7 Issue 35",
+    "title": "The Window Failed. Credit Did Not.",
+    "dek": "13 and 14 November both closed under $72,000, and neither traded it. 19 November closed at $61,913, and the VIX cash close was 28.44. High-yield OAS did not go through 3.48%.",
+    "cover": "images/cover-the-window-failed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-11-13-the-window-closed",
+    "date": "2026-11-13",
+    "kicker": "Vol. 1 \u00b7 Issue 34",
+    "title": "The Window Closed. Panic Did Not.",
+    "dek": "6 and 7 November both closed under $77,000. 12 November closed at $71,370, and the new 48-hour test of $72,000 is open. The VIX cash close was 18.70. Credit tightened.",
+    "cover": "images/cover-the-window-closed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-11-06-the-reclaim-lasted-one-close",
+    "date": "2026-11-06",
+    "kicker": "Vol. 1 \u00b7 Issue 33",
+    "title": "The Reclaim Lasted One Close.",
+    "dek": "Bitcoin failed the 48-hour test of $80,000. 4 November closed back above it, at $80,428. 5 November closed at $75,969, and the VIX cash close was 28.18. The new window is open.",
+    "cover": "images/cover-the-reclaim-lasted-one-close.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-10-30-the-door-printed",
+    "date": "2026-10-30",
+    "kicker": "Vol. 1 \u00b7 Issue 32",
+    "title": "The Door Printed. Panic Did Not.",
+    "dek": "Bitcoin closed at $77,780 on 29 October, the first daily close under $80,000 since 17 September. The 48-hour reclaim is not in. Credit's latest print tightened, and this is still not a panic.",
+    "cover": "images/cover-the-door-printed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
+    "id": "2026-10-23-the-outflow-printed",
+    "date": "2026-10-23",
+    "kicker": "Vol. 1 \u00b7 Issue 31",
+    "title": "The Outflow Printed. The Door Did Not.",
+    "dek": "Bitcoin closed at $81,307 on 22 October after US spot Bitcoin ETFs shed $635.6 million. $80,000 was not accepted. VIX is back above 19, the 10-year fell 17 basis points, and this is still not a panic.",
+    "cover": "images/cover-the-outflow-printed.png",
+    "byline": "The Paramaribo Letter"
+  },
+  {
     "id": "2026-10-16-channels-opened-panic-did-not",
     "date": "2026-10-16",
     "kicker": "Vol. 1 \u00b7 Issue 30",

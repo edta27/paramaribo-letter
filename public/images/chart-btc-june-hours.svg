@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">The low was $50,730. The close was $52,753.</title>
+<desc id="desc">Hourly Coinbase BTC-USD candles for 3 December 2026. The June close breaks in the 05:00 UTC hour. The day closes under it.</desc>
+<rect width="1200" height="740" fill="#0e1721"/>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:28px;font-weight:700;fill:#e6edf3}.sub{font-size:15px;fill:#9eb0c1}.axis{font-size:13px;fill:#9eb0c1}.note{font-size:12px;fill:#9eb0c1}.label{font-size:13px;font-weight:600;fill:#e6edf3}</style>
+<text x="56" y="48" class="title">The low was $50,730. The close was $52,753.</text>
+<text x="56" y="76" class="sub">Coinbase hourly UTC candles · 3 Dec 00:00 through 23:00 · 4 Dec is not plotted</text>
+<rect x="94.0" y="108.0" width="980.0" height="510.0" rx="8" fill="#122131" stroke="#2a3b4d"/>
+<line x1="94.0" y1="575.5" x2="1074.0" y2="575.5" stroke="#2a3b4d"/>
+<text x="82.0" y="579.5" class="axis" text-anchor="end">$50k</text>
+<line x1="94.0" y1="405.5" x2="1074.0" y2="405.5" stroke="#2a3b4d"/>
+<text x="82.0" y="409.5" class="axis" text-anchor="end">$54k</text>
+<line x1="94.0" y1="235.5" x2="1074.0" y2="235.5" stroke="#2a3b4d"/>
+<text x="82.0" y="239.5" class="axis" text-anchor="end">$58k</text>
+<line x1="94.0" y1="213.2" x2="1074.0" y2="213.2" stroke="#f1b56f" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="217.2" class="label" fill="#f1b56f">30 Jun close</text>
+<line x1="94.0" y1="247.5" x2="1074.0" y2="247.5" stroke="#ef8d8d" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1082.0" y="251.5" class="label" fill="#ef8d8d">1 Jul low</text>
+<line x1="118.0" y1="184.1" x2="118.0" y2="199.1" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="111.0" y="185.0" width="14" height="14.1" fill="#79d3a3" opacity="0.92"/>
+<text x="118.0" y="646.0" class="axis" text-anchor="middle">00</text>
+<line x1="157.1" y1="169.7" x2="157.1" y2="191.1" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="150.1" y="173.8" width="14" height="11.2" fill="#79d3a3" opacity="0.92"/>
+<line x1="196.3" y1="169.0" x2="196.3" y2="184.1" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="189.3" y="173.8" width="14" height="9.3" fill="#ef8d8d" opacity="0.92"/>
+<line x1="235.4" y1="177.0" x2="235.4" y2="185.4" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="228.4" y="180.3" width="14" height="2.7" fill="#79d3a3" opacity="0.92"/>
+<line x1="274.5" y1="177.1" x2="274.5" y2="211.0" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="267.5" y="180.3" width="14" height="29.0" fill="#ef8d8d" opacity="0.92"/>
+<line x1="313.7" y1="205.8" x2="313.7" y2="289.5" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="306.7" y="209.3" width="14" height="80.0" fill="#ef8d8d" opacity="0.92"/>
+<text x="313.7" y="646.0" class="axis" text-anchor="middle">05</text>
+<line x1="352.8" y1="255.8" x2="352.8" y2="320.5" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="345.8" y="282.7" width="14" height="6.7" fill="#79d3a3" opacity="0.92"/>
+<line x1="391.9" y1="276.9" x2="391.9" y2="330.6" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="384.9" y="282.8" width="14" height="35.2" fill="#ef8d8d" opacity="0.92"/>
+<line x1="431.0" y1="305.4" x2="431.0" y2="329.7" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="424.0" y="318.1" width="14" height="11.5" fill="#ef8d8d" opacity="0.92"/>
+<line x1="470.2" y1="325.5" x2="470.2" y2="489.1" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="463.2" y="329.6" width="14" height="122.3" fill="#ef8d8d" opacity="0.92"/>
+<text x="470.2" y="646.0" class="axis" text-anchor="middle">09</text>
+<line x1="509.3" y1="408.9" x2="509.3" y2="461.1" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="502.3" y="451.9" width="14" height="4.7" fill="#ef8d8d" opacity="0.92"/>
+<line x1="548.4" y1="444.5" x2="548.4" y2="476.7" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="541.4" y="456.7" width="14" height="17.1" fill="#ef8d8d" opacity="0.92"/>
+<line x1="587.6" y1="470.5" x2="587.6" y2="544.5" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="580.6" y="473.6" width="14" height="46.9" fill="#ef8d8d" opacity="0.92"/>
+<text x="587.6" y="646.0" class="axis" text-anchor="middle">12</text>
+<line x1="626.7" y1="460.2" x2="626.7" y2="523.1" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="619.7" y="473.9" width="14" height="46.4" fill="#79d3a3" opacity="0.92"/>
+<line x1="665.8" y1="418.9" x2="665.8" y2="485.9" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="658.8" y="460.2" width="14" height="13.8" fill="#79d3a3" opacity="0.92"/>
+<line x1="705.0" y1="374.5" x2="705.0" y2="473.8" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="698.0" y="379.9" width="14" height="80.5" fill="#79d3a3" opacity="0.92"/>
+<line x1="744.1" y1="362.8" x2="744.1" y2="408.2" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="737.1" y="379.9" width="14" height="26.0" fill="#ef8d8d" opacity="0.92"/>
+<text x="744.1" y="646.0" class="axis" text-anchor="middle">16</text>
+<line x1="783.2" y1="398.1" x2="783.2" y2="459.8" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="776.2" y="405.9" width="14" height="53.4" fill="#ef8d8d" opacity="0.92"/>
+<line x1="822.3" y1="457.2" x2="822.3" y2="516.0" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="815.3" y="459.3" width="14" height="41.0" fill="#ef8d8d" opacity="0.92"/>
+<line x1="861.5" y1="490.7" x2="861.5" y2="537.4" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="854.5" y="500.6" width="14" height="21.3" fill="#ef8d8d" opacity="0.92"/>
+<line x1="900.6" y1="431.3" x2="900.6" y2="529.8" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="893.6" y="471.4" width="14" height="50.4" fill="#79d3a3" opacity="0.92"/>
+<line x1="939.7" y1="385.6" x2="939.7" y2="494.7" stroke="#79d3a3" stroke-width="1.4"/>
+<rect x="932.7" y="420.0" width="14" height="51.4" fill="#79d3a3" opacity="0.92"/>
+<line x1="978.9" y1="394.3" x2="978.9" y2="430.6" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="971.9" y="420.0" width="14" height="2.0" fill="#ef8d8d" opacity="0.92"/>
+<line x1="1018.0" y1="417.2" x2="1018.0" y2="464.5" stroke="#ef8d8d" stroke-width="1.4"/>
+<rect x="1011.0" y="421.3" width="14" height="37.2" fill="#ef8d8d" opacity="0.92"/>
+<text x="1018.0" y="646.0" class="axis" text-anchor="middle">23</text>
+<text x="104.0" y="693" class="note">05:00 UTC low $56,730. 12:00 UTC low $50,730. 23:00 UTC close $52,753. Hours are UTC.</text>
+<text x="1074.0" y="718" class="note" text-anchor="end">Source: Coinbase Exchange · retrieved 4 Dec 2026 · 8:04 a.m. CT / 14:04 UTC</text>
+</svg>

@@ -1,14 +1,7 @@
 {
   "ticker": "SPY",
-  "updated_at": "2026-10-21T20:27:13Z",
-  "price": 773.33,
+  "updated_at": "2026-12-31T17:55:05Z",
+  "price": null,
   "filings": [],
-  "error": null,
-  "prev_close": 773.17,
-  "change": 0.16,
-  "change_pct": 0.021,
-  "currency": "USD",
-  "exchange": "PSE",
-  "volume": 31441428.282978,
-  "quote_source": "nasdaq-etf"
+  "error": "quote missing"
 }

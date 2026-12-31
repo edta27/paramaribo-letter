@@ -156,6 +156,7 @@
       <a href="#emily-research">Research protocol</a>
       <a href="#emily-rules">Decision rules</a>
       <a href="#emily-method">Method</a>
+      <a href="/forecast-intelligence">Forecast Intelligence →</a>
     </nav>
 
     <section class="emily-hero" id="emily-summary">
@@ -170,6 +171,21 @@
       ${metric("Panic vulnerability", s.vulnerability, `${s.vulnerability_band}. Can a future shock travel quickly?`, s.vulnerability_slug, `Panic vulnerability ${s.vulnerability} out of 100`)}
       ${metric("Active panic", s.active, `${s.active_band}. Is synchronized panic visible now?`, s.active_slug, `Active panic ${s.active} out of 100`)}
     </section>
+
+    <a class="emily-fi-link" href="/forecast-intelligence">
+      <span>New · Forecast Intelligence</span>
+      <strong>Regimes, liquidity and credit, conditional forecasts, an independent Challenger and a ledger that keeps the misses.</strong>
+    </a>
+
+    <a class="emily-fi-link" href="/forecast-intelligence#fi-systemic">
+      <span>Systemic Crisis Monitor</span>
+      <strong>Check market thresholds, credit conditions and BTC and PENGU stress scenarios →</strong>
+    </a>
+
+    <a class="emily-fi-link" href="/btc-pengu-forecast-audit">
+      <span>Forecast audit · December 15, 2026</span>
+      <strong>BTC and PENGU weekly lows · Explore the 48-week backtest →</strong>
+    </a>
 
     <section class="emily-change" aria-labelledby="emily-change-title">
       <div class="emily-change-head">
@@ -384,12 +400,13 @@
       <article class="emily-panel">
         <div class="feed-kicker">Competing models</div>
         <h2>Two questions, not one answer</h2>
-        <p>The trend can be repairing while the cycle low remains unresolved. Emily keeps those questions separate.</p>
+        <p>${esc(research.models_intro || "The trend can be repairing while the cycle low remains unresolved. Emily keeps those questions separate.")}</p>
         <div class="emily-model-stack">
           ${(research.competing_models || []).map((item) => `
-            <section class="emily-model-card">
+            <section class="emily-model-card${item.tone ? ` emily-model-card--${esc(item.tone)}` : ""}">
               <div class="emily-model-card-head"><span>${esc(item.label)}</span><strong>${esc(item.state)}</strong></div>
               <h3>${esc(item.title)}</h3>
+              ${item.outcome ? `<p class="emily-model-outcome"><strong>Outcome:</strong> ${esc(item.outcome)}</p>` : ""}
               <p><strong>Confirmation:</strong> ${esc(item.confirmation)}</p>
               <p><strong>Failure:</strong> ${esc(item.failure)}</p>
             </section>`).join("")}

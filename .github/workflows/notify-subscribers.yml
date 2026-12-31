@@ -61,5 +61,5 @@ jobs:
             echo "NOTIFY_SECRET not set — skip notify (add the GitHub secret to enable)."
             exit 0
           fi
-          export SITE_URL="${SITE_URL:-https://paramaribo-letter.vercel.app}"
+          export SITE_URL="${SITE_URL:-https://www.paramariboletter.com}"
           python3 scripts/notify_subscribers.py --issue-id "${{ steps.detect.outputs.issue_id }}"

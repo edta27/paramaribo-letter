@@ -1,45 +1,38 @@
 {
   "ticker": "WYFI",
-  "updated_at": "2026-10-21T20:27:12Z",
-  "price": 11.799,
+  "updated_at": "2026-12-31T17:55:03Z",
+  "price": null,
   "filings": [
     {
-      "form": "4",
-      "filing_date": "2026-10-16",
-      "accession": "0001213900-26-110436",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026110436/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-16",
-      "accession": "0001213900-26-110434",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026110434/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-16",
-      "accession": "0001213900-26-110433",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026110433/xslF345X06/ownership.xml"
+      "form": "8-K",
+      "filing_date": "2026-12-23",
+      "accession": "0001213900-26-132512",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/ea0316414-8k_whitefiber.htm"
     },
     {
       "form": "8-K",
-      "filing_date": "2026-09-14",
-      "accession": "0001213900-26-099424",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026099424/ea0305257-8k_white.htm"
+      "filing_date": "2026-12-22",
+      "accession": "0001213900-26-131969",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm"
+    },
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-02",
+      "accession": "0001213900-26-126093",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026126093/ea0314198-8k_whitefiber.htm"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-01",
-      "accession": "0001213900-26-096352",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026096352/xslF345X06/ownership.xml"
+      "filing_date": "2026-11-13",
+      "accession": "0001213900-26-119667",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026119667/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-11-10",
+      "accession": "0001213900-26-118218",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026118218/xslF345X06/ownership.xml"
     }
   ],
-  "error": null,
-  "prev_close": 11.66,
-  "change": 0.139,
-  "change_pct": 1.192,
-  "currency": "USD",
-  "exchange": "NASDAQ-CM",
-  "volume": 2617637.329934,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

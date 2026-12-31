@@ -1,0 +1,27 @@
+name: Forecast validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/forecast_intelligence/**'
+      - 'scripts/tail_risk_eval/**'
+      - 'scripts/build_forecast_intelligence.py'
+      - 'public/forecast-intelligence.js'
+      - 'public/fi-stress.js'
+      - '.github/workflows/forecast-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python3 -m unittest discover -s scripts/forecast_intelligence/tests -t scripts
+      - run: node --test scripts/forecast_intelligence/tests_js/*.test.js

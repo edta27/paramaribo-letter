@@ -1,45 +1,38 @@
 {
   "ticker": "AMD",
-  "updated_at": "2026-10-21T20:27:11Z",
-  "price": 552.4063,
+  "updated_at": "2026-12-31T17:55:03Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
-      "filing_date": "2026-10-19",
-      "accession": "0000002488-26-000184",
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000184/xslF345X06/wk-form4_1792441001.xml"
+      "filing_date": "2026-12-17",
+      "accession": "0000002488-26-000231",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000231/xslF345X06/wk-form4_1797542491.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-17",
+      "accession": "0000002488-26-000229",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/xslF345X06/wk-form4_1797542349.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-15",
+      "accession": "0000002488-26-000227",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000227/xslF345X06/wk-form4_1797369424.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-15",
+      "accession": "0000002488-26-000225",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/xslF345X06/wk-form4_1797369095.xml"
     },
     {
       "form": "8-K",
-      "filing_date": "2026-09-28",
-      "accession": "0000002488-26-000182",
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000182/amd-20260926.htm"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-09-17",
-      "accession": "0000002488-26-000180",
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000180/xslF345X06/wk-form4_1789676486.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-09-14",
-      "accession": "0000002488-26-000178",
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000178/xslF345X06/wk-form4_1789417189.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-08-27",
-      "accession": "0001452385-26-000008",
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000145238526000008/xslF345X06/wk-form4_1787864688.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0000002488-26-000223",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
     }
   ],
-  "error": null,
-  "prev_close": 552.72,
-  "change": -0.3137,
-  "change_pct": -0.057,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 17696878.119587,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

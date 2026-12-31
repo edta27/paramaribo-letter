@@ -1,8 +1,26 @@
 {
   "ticker": "IREN",
-  "updated_at": "2026-10-21T20:27:11Z",
-  "price": 27.99,
+  "updated_at": "2026-12-31T17:55:03Z",
+  "price": null,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-01",
+      "accession": "0001140361-26-046374",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126046374/ef20086906_8k.htm"
+    },
+    {
+      "form": "10-Q",
+      "filing_date": "2026-11-05",
+      "accession": "0001878848-26-000066",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm"
+    },
+    {
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession": "0001878848-26-000065",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/iren-20261105.htm"
+    },
     {
       "form": "10-K",
       "filing_date": "2026-08-27",
@@ -14,32 +32,7 @@
       "filing_date": "2026-08-27",
       "accession": "0001878848-26-000051",
       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/iren-20260827.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-08-13",
-      "accession": "0001140361-26-032638",
-      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_8k.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-08-04",
-      "accession": "0001140361-26-031053",
-      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126031053/ny20079234x2_8k.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-07-20",
-      "accession": "0001140361-26-028871",
-      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126028871/ef20078253_8k.htm"
     }
   ],
-  "error": null,
-  "prev_close": 27.84,
-  "change": 0.15,
-  "change_pct": 0.539,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 49789324.165605,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

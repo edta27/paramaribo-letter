@@ -36,6 +36,7 @@ Read, in order:
 - the latest 3–4 public/issues/*.json + *.body.html
 - research/forecast-ledger.csv (last IR- row)
 - prompts/run-paramaribo-letter.md
+- prompts/editorial-readability.md (binding reader-first summary and source consistency checklist)
 - prompts/README.md (lenses; do not invent a new agent roster)
 - .codex/agents/ (especially research-director.toml, risk-red-team.toml)
 - in the website checkout (see step 5): scripts/publish_letter.py, which builds the prerendered issue pages, homepage feed, topic hubs, sitemap and feed. The copy in this repo only rebuilds the catalog.
@@ -134,6 +135,8 @@ Required:
 - Append one row to research/forecast-ledger.csv (new IR-YYYY-MM-DDX; do not edit old rows except to score expired ones if the brief asks)
 - Update public/index.html meta description, og:description, twitter:description, the thesis card, and subscribe hook to the new call. Make this edit in the website checkout's index.html (step 5), never by carrying this repo's index.html over: the website copy has generated feed and topics blocks this repo lacks. charts.js will overwrite the homepage thesis from charts/catalog.json[0] at runtime — still keep index.html consistent.
 
+Body must begin with the reader-first summary defined in prompts/editorial-readability.md, followed by the full evidence and scenarios.
+
 Body must include:
 - as-of timestamp + primary spot print + last COMPLETED UTC daily
 - central answer
@@ -175,7 +178,7 @@ The live site is github.com/edta27/paramaribo-letter (git remote `website`). It 
      public/issue-pages/{id}.html exists
      catalog.json[0] is the new id; sitemap.xml and feed.xml include it
      git status shows no unexpected changes to vercel.json, styles.css, shell.js or subscribe.js
-   If the issue moved the support/resistance map, update the "as of Issue NN" intro for bitcoin-support-resistance in scripts/topics.json and rerun the rebuild.
+   Every issue: check whether it moved the support/resistance map. If it did, rewrite the "As of Issue NN" intro for bitcoin-support-resistance in scripts/topics.json. If it did not, set "levels_checked_through": NN on that topic. Then rerun the rebuild. The rebuild prints a WARNING line while that intro is behind the newest issue; it should print none.
    git add -A && git commit -m "Publish Issue NN: <short headline>"
    git push website HEAD:main
    If rejected: git fetch website, git rebase website/main (this is your own fresh commit), rerun the rebuild, push. Never force-push.

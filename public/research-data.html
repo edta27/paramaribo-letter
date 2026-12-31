@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research data · The Paramaribo Letter</title>
+  <meta name="description" content="Public JSON, ledger, RSS and sitemap endpoints published by The Paramaribo Letter, with cadence, fields, verification and limitations." />
+  <link rel="canonical" href="https://www.paramariboletter.com/research-data" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Paramaribo Letter" />
+  <meta property="og:title" content="Research data · The Paramaribo Letter" />
+  <meta property="og:description" content="Public research files, forecast ledgers, and verification notes." />
+  <meta property="og:url" content="https://www.paramariboletter.com/research-data" />
+  <meta property="og:image" content="https://www.paramariboletter.com/images/masthead.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("paramaribo-theme");
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/clarity.js"></script>
+</head>
+<body class="emily-page-shell" data-nav="standards">
+<div class="portal-stage wrap"><main class="emily-page">
+<section class="emily-hero"><div class="thesis-eyebrow">Research data</div><h1>Public files, not a new API.</h1><p class="lede">These are the machine-readable exports the site already publishes. Field names below match the files committed on 31 December 2026. An authoritative research API schema has not been established. That remains an open item.</p></section>
+<section class="emily-panel"><h2>Verify the ledgers</h2><p>Each Forecast Intelligence and editorial ledger record is hash-chained with SHA-256. From a clone of the repository:</p><pre class="note">python3 scripts/verify_public_ledgers.py
+PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify</pre><p>Repository notes: the GitHub copy of <code>docs/research-data.md</code> has the same endpoint list.</p></section>
+<section class="emily-panel"><h2>Forecast records</h2>
+<p><a href="/forecast-intelligence.json">/forecast-intelligence.json</a> is the latest Forecast Intelligence snapshot. It is rebuilt after Emily, currently at 15:13 and 20:53 UTC. Top-level fields include <code>generated_at</code>, <code>executive</code>, <code>forecasts</code>, <code>challenger</code>, <code>ledger</code>, <code>evidence</code> and <code>manifest</code>.</p>
+<p><a href="/forecast-ledger.json">/forecast-ledger.json</a> is the public export of the hash-chained FI ledger. Fields: <code>generated_at</code>, <code>entries</code>, <code>head_hash</code>, <code>records</code>. On 31 December 2026 it held 116 records, 112 issued forecasts and 4 resolved PENGU forecasts. Zero BTC forecasts had resolved.</p>
+<p><a href="/editorial-forecast-ledger.json">/editorial-forecast-ledger.json</a> is a separate prospective editorial ledger. On 31 December 2026 it held one opening note and zero issued forecasts. It is not written by the newsletter publisher today.</p>
+<p><a href="/editorial-forecast-legacy-register.json">/editorial-forecast-legacy-register.json</a> quotes historical issue forecasts. Extracted items are unscorable. No outcomes are assigned.</p>
+</section>
+<section class="emily-panel"><h2>Issue, chart and case files</h2>
+<p><a href="/catalog.json">/catalog.json</a> lists published issues: <code>id</code>, <code>date</code>, <code>kicker</code>, <code>title</code>, <code>dek</code>, <code>cover</code>, <code>byline</code>. Example issue metadata: <a href="/issues/2026-12-25-the-fifty-thousand-wick-printed.json">/issues/2026-12-25-the-fifty-thousand-wick-printed.json</a>.</p>
+<p><a href="/emily-history.json">/emily-history.json</a> stores daily Emily rows, refreshed at 14:37 and 20:23 UTC. Later rows include vulnerability, active panic, rotation and BTC price. These scores are indices.</p>
+<p><a href="/charts/catalog.json">/charts/catalog.json</a> indexes chart packs. Example pack: <a href="/charts/packs/2026-12-25-the-fifty-thousand-wick-printed.json">/charts/packs/2026-12-25-the-fifty-thousand-wick-printed.json</a>. <a href="/charts/atlas.json">/charts/atlas.json</a> is the long-horizon atlas rebuilt with Emily.</p>
+<p><a href="/cases/catalog.json">/cases/catalog.json</a> indexes case studies. Example: <a href="/cases/1972-sees-candies.json">/cases/1972-sees-candies.json</a>.</p>
+</section>
+<section class="emily-panel"><h2>Feeds and discovery</h2>
+<p><a href="/feed.xml">/feed.xml</a> is the RSS list of recent issues. <a href="/sitemap.xml">/sitemap.xml</a> lists indexable HTML pages. JSON exports stay out of the sitemap on purpose. <a href="/robots.txt">/robots.txt</a> names the sitemap. <a href="/llms.txt">/llms.txt</a> and <a href="/llms-full.txt">/llms-full.txt</a> are generated maps for agents.</p>
+</section>
+<section class="emily-panel"><h2>Limitations</h2>
+<p>These files can lag a market print, omit series with no free source, and change when a later build adds a field. Model-implied probabilities are uncalibrated on the current resolved sample. This page does not announce a versioned research API. Start with <a href="/research-standards">research standards</a> and <a href="/forecast-intelligence">Forecast Intelligence</a> for the human pages.</p>
+</section>
+</main><footer class="site"><div>© The Paramaribo Letter</div><div><a href="/">Research</a> · <a href="/research-standards">Research standards</a> · <a href="/forecast-intelligence">Forecast Intelligence</a></div></footer></div><script src="/shell.js"></script></body></html>

@@ -1,45 +1,38 @@
 {
   "ticker": "META",
-  "updated_at": "2026-10-21T20:27:15Z",
-  "price": 725.5806,
+  "updated_at": "2026-12-31T17:55:07Z",
+  "price": null,
   "filings": [
     {
+      "form": "4",
+      "filing_date": "2026-12-30",
+      "accession": "0000950103-26-020033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-23",
+      "accession": "0000950103-26-019780",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-16",
+      "accession": "0000950103-26-019375",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019375/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-09",
+      "accession": "0000950103-26-019066",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/xslF345X06/ownership.xml"
+    },
+    {
       "form": "8-K",
-      "filing_date": "2026-10-21",
-      "accession": "0001628280-26-066700",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-14",
-      "accession": "0000950103-26-015598",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326015598/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-10-07",
-      "accession": "0000950103-26-015324",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326015324/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-09-30",
-      "accession": "0000950103-26-014886",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326014886/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-09-28",
-      "accession": "0000950103-26-014647",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326014647/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-08",
+      "accession": "0001628280-26-077948",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
     }
   ],
-  "error": null,
-  "prev_close": 697.52,
-  "change": 28.0606,
-  "change_pct": 4.023,
-  "currency": "USD",
-  "exchange": "NASDAQ-GS",
-  "volume": 24339208.022337,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }

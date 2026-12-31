@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BTC and PENGU weekly low forecast audit · The Paramaribo Letter</title>
+  <meta name="description" content="How accurately did three methods estimate BTC and PENGU weekly lows? Compare 48 weeks of results and see why the largest declines were hardest to predict." />
+  <link rel="canonical" href="https://www.paramariboletter.com/btc-pengu-forecast-audit" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Paramaribo Letter" />
+  <meta property="og:title" content="BTC and PENGU weekly low forecast audit · The Paramaribo Letter" />
+  <meta property="og:description" content="Three methods, 48 weeks and nine sharp PENGU declines. See the results for each week." />
+  <meta property="og:url" content="https://www.paramariboletter.com/btc-pengu-forecast-audit" />
+  <meta property="og:image" content="https://www.paramariboletter.com/images/masthead.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("paramaribo-theme");
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/clarity.js"></script>
+  <style>
+    .weekly-audit { max-width: 960px; line-height: 1.58; font-size: 16px; }
+    .weekly-audit .chart-jump-nav { flex-wrap: wrap; max-width: 100%; }
+    .weekly-audit .emily-hero .lede { margin-bottom: 0; }
+    .weekly-audit .study h2 { font: 600 clamp(23px, 4vw, 31px)/1.2 var(--serif); letter-spacing: -.025em; margin: 32px 0 12px; }
+    .weekly-audit .study p { margin: 10px 0 16px; max-width: 80ch; color: var(--text-2); }
+    .weekly-audit .study .caption { font-size: 14px; color: var(--mute); }
+    .weekly-audit .study aside { padding: 15px 20px; border-left: 3px solid #c66123; background: color-mix(in srgb, #cf7827 10%, var(--base)); }
+    .weekly-audit .scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--stroke); background: var(--base); }
+    .weekly-audit table { font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; white-space: nowrap; font-size: 14px; }
+    .weekly-audit td, .weekly-audit th { text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--stroke); }
+    .weekly-audit th { font-size: 13px; background: var(--raised); }
+    .weekly-audit td:first-child, .weekly-audit th:first-child { text-align: left; }
+    .weekly-audit tbody tr:last-child td { border: none; }
+    .weekly-audit tr.best, .weekly-audit td.win { color: #69e3c3; background: #103a36; font-weight: 650; }
+    .weekly-audit td.miss { color: #ffbc8b; background: #462b1a; }
+    [data-theme="light"] .weekly-audit :is(.best,.win) { color: #005a51; background: #e7f6f2; }
+    [data-theme="light"] .weekly-audit td.miss { color: #933a0b; background: #fff1de; }
+    .weekly-audit .small td { font-size: 13px; padding: 7px 10px; }
+    .weekly-audit details { margin: 0; border-top: 1px solid var(--stroke); }
+    .weekly-audit details[open] { padding-bottom: 20px; }
+    .weekly-audit summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 14px 0; }
+    .weekly-audit figure { margin: 14px 0; }
+    .weekly-audit svg { display: block; width: 100%; min-width: 580px; height: auto; }
+    .weekly-audit figure text { fill: var(--text-2); }
+    .weekly-audit figure path { stroke: var(--stroke); }
+    .weekly-audit figure path[stroke="#657e88"] { stroke: var(--mute); }
+    :root:not([data-theme="light"]) .weekly-audit rect[fill="#157b77"] { fill: #50bdb2; }
+    :root:not([data-theme="light"]) .weekly-audit rect[fill="#c66123"] { fill: #ff9c53; }
+    .weekly-audit ol { padding-inline-start: 22px; max-width: 80ch; }
+    .weekly-audit li { margin-bottom: 10px; }
+    .weekly-audit .study footer { border-top: 1px solid var(--stroke); margin-top: 20px; padding: 20px 0; }
+    .weekly-audit .study a { color: var(--accent); text-underline-offset: 3px; white-space: nowrap; }
+    @media (max-width: 650px) {
+      .weekly-audit td, .weekly-audit th { padding: 8px; }
+      .weekly-audit .study { font-size: 15px; }
+      .weekly-audit .small td { padding: 6px; }
+    }
+    @media print {
+      .portal-side, .portal-top, .weekly-audit nav, .site { display: none !important; }
+      .is-portal .portal-stage { margin: 0; width: 100%; padding: 0; }
+      .weekly-audit .scroll { overflow: visible; }
+      .weekly-audit table :is(td,th) { font-size: 9pt; padding: 3px; }
+      .weekly-audit :is(tr,figure,aside) { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="emily-page-shell" data-nav="emily">
+  <div class="portal-stage wrap">
+    <main class="emily-page weekly-audit">
+      <nav class="chart-jump-nav emily-jump-nav" aria-label="Forecast research">
+        <a href="/forecast-intelligence#fi-ledger">← Historical forecast accuracy</a>
+        <a href="/emily">Emily</a>
+      </nav>
+      <article>
+        <header class="emily-hero">
+          <div class="thesis-eyebrow">BTC and PENGU · Forecast audit · <time datetime="2026-12-15">December 15, 2026</time></div>
+          <h1>How close were the weekly lows?</h1>
+          <p class="lede">Across 48 weeks, a model using 90 days of volatility produced the smallest average price error for both assets. Its main weakness was PENGU’s sharpest declines.</p>
+        </header>
+        <div class="study">
+<aside><strong>When PENGU dropped more than 20% from the forecast reference close, the model estimated a low that was too high in all nine cases.</strong> The average error was 22.4% in those weeks and 5.3% in the other 39. We can identify those weeks only after the fact.</aside>
+<h2>Results from January 7 through December 8, 2026</h2>
+<p class="caption">Mean absolute percentage error for the lowest traded price in each seven-day window. Smaller is better.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Method</th><th>PENGU</th><th>BTC</th></tr></thead><tbody>
+<tr><td>Previous seven-day low</td><td>11.41%</td><td>6.00%</td></tr>
+<tr><td>Median decline from 12 prior weeks</td><td>9.40%</td><td>5.38%</td></tr><tr class="best"><td>90-day volatility model</td><td>8.52%</td><td>5.03%</td></tr></tbody></table></div>
+<p>The volatility model beat the previous seven-day low in 29 of 48 PENGU weeks and 33 of 48 BTC weeks. Its median absolute errors were 6.4% and 2.9%, respectively. The test compares rules reconstructed from historical data. The site’s live forecast record is tracked separately.</p>
+<h2>Where the PENGU model missed</h2>
+<p class="caption">Each bar shows the percentage error for one week. Above zero means the model expected a higher low than the market recorded. Orange marks weeks with declines over 20% from the reference close.</p><figure class="scroll" tabindex="0"><svg viewBox="0 0 820 226" role="img" aria-label="Signed percentage error for PENGU weekly lows from January 7 to December 8, 2026. The largest overestimate was 31.4% in the last week."><g font-family="sans-serif" font-size="12" fill="#415866"><text x="36" y="185" text-anchor="end">-10%</text><path d="M42 181H814" stroke="#e4e9ea"/><text x="36" y="145" text-anchor="end">0%</text><path d="M42 141H814" stroke="#657e88"/><text x="36" y="105" text-anchor="end">10%</text><path d="M42 101H814" stroke="#e4e9ea"/><text x="36" y="65" text-anchor="end">20%</text><path d="M42 61H814" stroke="#e4e9ea"/><text x="36" y="25" text-anchor="end">30%</text><path d="M42 21H814" stroke="#e4e9ea"/><rect x="46" y="141" width="11.5" height="3.9637282048928135" fill="#157b77"><title>2026-01-07 • -1.0%</title></rect><text x="46" y="218">Jan</text><rect x="62" y="97.9155303871093" width="11.5" height="43.0844696128907" fill="#157b77"><title>2026-01-14 • 10.8%</title></rect>
+<rect x="78" y="130.99664802046547" width="11.5" height="10.003351979534525" fill="#157b77"><title>2026-01-21 • 2.5%</title></rect>
+<rect x="94" y="55.289889649195686" width="11.5" height="85.71011035080431" fill="#c66123"><title>2026-01-28 • 21.4%</title></rect>
+<rect x="110" y="17.724263545178502" width="11.5" height="123.2757364548215" fill="#c66123"><title>2026-02-04 • 30.8%</title></rect><text x="110" y="218">Feb</text><rect x="126" y="141" width="11.5" height="17.306064415583712" fill="#157b77"><title>2026-02-11 • -4.3%</title></rect>
+<rect x="142" y="123.59870197654271" width="11.5" height="17.40129802345729" fill="#157b77"><title>2026-02-18 • 4.4%</title></rect>
+<rect x="158" y="141" width="11.5" height="47.802314863019376" fill="#157b77"><title>2026-02-25 • -12.0%</title></rect>
+<rect x="174" y="141" width="11.5" height="13.169675414934012" fill="#157b77"><title>2026-03-04 • -3.3%</title></rect><text x="174" y="218">Mar</text><rect x="190" y="141" width="11.5" height="43.315715471630824" fill="#157b77"><title>2026-03-11 • -10.8%</title></rect>
+<rect x="206" y="111.53549409882294" width="11.5" height="29.464505901177063" fill="#157b77"><title>2026-03-18 • 7.4%</title></rect>
+<rect x="222" y="128.56955028094583" width="11.5" height="12.43044971905416" fill="#157b77"><title>2026-03-25 • 3.1%</title></rect>
+<rect x="238" y="141" width="11.5" height="24.06520410043571" fill="#157b77"><title>2026-04-01 • -6.0%</title></rect><text x="238" y="218">Apr</text><rect x="254" y="141" width="11.5" height="42.096080791156076" fill="#157b77"><title>2026-04-08 • -10.5%</title></rect>
+<rect x="270" y="141" width="11.5" height="29.677837865453284" fill="#157b77"><title>2026-04-15 • -7.4%</title></rect>
+<rect x="286" y="141" width="11.5" height="50.87630030065067" fill="#157b77"><title>2026-04-22 • -12.7%</title></rect>
+<rect x="302" y="141" width="11.5" height="4.008200472458379" fill="#157b77"><title>2026-04-29 • -1.0%</title></rect>
+<rect x="318" y="141" width="11.5" height="14.24898815415383" fill="#157b77"><title>2026-05-06 • -3.6%</title></rect><text x="318" y="218">May</text><rect x="334" y="80.64461876785145" width="11.5" height="60.355381232148545" fill="#c66123"><title>2026-05-13 • 15.1%</title></rect>
+<rect x="350" y="141" width="11.5" height="24.14390475440498" fill="#157b77"><title>2026-05-20 • -6.0%</title></rect>
+<rect x="366" y="59.353026768587284" width="11.5" height="81.64697323141272" fill="#c66123"><title>2026-05-27 • 20.4%</title></rect>
+<rect x="382" y="64.8077736786539" width="11.5" height="76.1922263213461" fill="#c66123"><title>2026-06-03 • 19.0%</title></rect><text x="382" y="218">Jun</text><rect x="398" y="141" width="11.5" height="7.751625925445005" fill="#157b77"><title>2026-06-10 • -1.9%</title></rect>
+<rect x="414" y="120.60264502765737" width="11.5" height="20.39735497234263" fill="#157b77"><title>2026-06-17 • 5.1%</title></rect>
+<rect x="430" y="109.21571479323597" width="11.5" height="31.784285206764018" fill="#157b77"><title>2026-06-24 • 7.9%</title></rect>
+<rect x="446" y="141" width="11.5" height="14.162583749117319" fill="#157b77"><title>2026-07-01 • -3.5%</title></rect><text x="446" y="218">Jul</text><rect x="462" y="106.62848248900757" width="11.5" height="34.37151751099243" fill="#157b77"><title>2026-07-08 • 8.6%</title></rect>
+<rect x="478" y="141" width="11.5" height="32.170779985215205" fill="#157b77"><title>2026-07-15 • -8.0%</title></rect>
+<rect x="494" y="138.6069663380761" width="11.5" height="2.3930336619239156" fill="#157b77"><title>2026-07-22 • 0.6%</title></rect>
+<rect x="510" y="141" width="11.5" height="9.053874247202076" fill="#157b77"><title>2026-07-29 • -2.3%</title></rect>
+<rect x="526" y="141" width="11.5" height="13.230510119654904" fill="#157b77"><title>2026-08-05 • -3.3%</title></rect><text x="526" y="218">Aug</text><rect x="542" y="125.02898704579549" width="11.5" height="15.971012954204511" fill="#157b77"><title>2026-08-12 • 4.0%</title></rect>
+<rect x="558" y="141" width="11.5" height="28.682032244352573" fill="#157b77"><title>2026-08-19 • -7.2%</title></rect>
+<rect x="574" y="114.24783313325547" width="11.5" height="26.75216686674453" fill="#157b77"><title>2026-08-26 • 6.7%</title></rect>
+<rect x="590" y="141" width="11.5" height="1.6558572507782365" fill="#157b77"><title>2026-09-02 • -0.4%</title></rect><text x="590" y="218">Sep</text><rect x="606" y="76.7292381183302" width="11.5" height="64.2707618816698" fill="#c66123"><title>2026-09-09 • 16.1%</title></rect>
+<rect x="622" y="141" width="11.5" height="11.922366713111998" fill="#157b77"><title>2026-09-16 • -3.0%</title></rect>
+<rect x="638" y="141" width="11.5" height="43.45950645731573" fill="#157b77"><title>2026-09-23 • -10.9%</title></rect>
+<rect x="654" y="141" width="11.5" height="3.2923611253964147" fill="#157b77"><title>2026-09-30 • -0.8%</title></rect>
+<rect x="670" y="61.481937218122766" width="11.5" height="79.51806278187723" fill="#c66123"><title>2026-10-07 • 19.9%</title></rect><text x="670" y="218">Oct</text><rect x="686" y="141" width="11.5" height="11.037932472392153" fill="#157b77"><title>2026-10-14 • -2.8%</title></rect>
+<rect x="702" y="141" width="11.5" height="26.078828888471463" fill="#157b77"><title>2026-10-21 • -6.5%</title></rect>
+<rect x="718" y="129.50529520812262" width="11.5" height="11.494704791877375" fill="#157b77"><title>2026-10-28 • 2.9%</title></rect>
+<rect x="734" y="115.77152095541362" width="11.5" height="25.228479044586383" fill="#157b77"><title>2026-11-04 • 6.3%</title></rect><text x="734" y="218">Nov</text><rect x="750" y="31.32859735934889" width="11.5" height="109.67140264065111" fill="#c66123"><title>2026-11-11 • 27.4%</title></rect>
+<rect x="766" y="110.60839912486367" width="11.5" height="30.391600875136326" fill="#157b77"><title>2026-11-18 • 7.6%</title></rect>
+<rect x="782" y="138.7916757105759" width="11.5" height="2.2083242894241017" fill="#157b77"><title>2026-11-25 • 0.6%</title></rect>
+<rect x="798" y="15.44561870673931" width="11.5" height="125.55438129326069" fill="#c66123"><title>2026-12-02 • 31.4%</title></rect><text x="798" y="218">Dec</text></g></svg></figure><p>December 2–8 was the biggest miss. The model put PENGU’s low at $0.004063. It reached $0.003092 on December 5. BTC fell to $40,702.60 the same day, below the $45,000–$47,000 temporary bottom range discussed on December 4.</p>
+<p class="caption">Expand either table to see every week. Green identifies the closest method. An orange cell indicates a low below the model’s 20% threshold. The model estimated the price only. Low dates are observations.</p><details><summary>PENGU · 48 weekly results in USD</summary><div class="scroll" tabindex="0"><table class="small"><thead><tr><th>Week starts</th><th>Prior low</th><th>12 weeks</th><th>Model</th><th>Actual</th><th>Low date</th><th>Model error</th><th>20% level</th></tr></thead><tbody><tr><td>2026-01-07</td><td class="">0.008570</td><td class="">0.011029</td><td class="win">0.011403</td><td>0.011517</td><td>01-08</td><td>-1.0%</td><td class="">0.010110</td></tr>
+<tr><td>2026-01-14</td><td class="">0.011517</td><td class="win">0.010378</td><td class="">0.010446</td><td>0.009430</td><td>01-20</td><td>10.8%</td><td class="">0.009403</td></tr>
+<tr><td>2026-01-21</td><td class="">0.009485</td><td class="win">0.008823</td><td class="">0.009151</td><td>0.008928</td><td>01-25</td><td>2.5%</td><td class="">0.008208</td></tr>
+<tr><td>2026-01-28</td><td class="">0.008928</td><td class="win">0.008312</td><td class="">0.008500</td><td>0.007000</td><td>01-31</td><td>21.4%</td><td class="miss">0.007615</td></tr>
+<tr><td>2026-02-04</td><td class="">0.007000</td><td class="win">0.006729</td><td class="">0.006898</td><td>0.005273</td><td>02-06</td><td>30.8%</td><td class="miss">0.006193</td></tr>
+<tr><td>2026-02-11</td><td class="">0.005273</td><td class="">0.005487</td><td class="win">0.005602</td><td>0.005855</td><td>02-11</td><td>-4.3%</td><td class="">0.005011</td></tr>
+<tr><td>2026-02-18</td><td class="win">0.005855</td><td class="">0.006513</td><td class="">0.006376</td><td>0.006110</td><td>02-23</td><td>4.4%</td><td class="">0.005666</td></tr>
+<tr><td>2026-02-25</td><td class="win">0.006110</td><td class="">0.005542</td><td class="">0.005518</td><td>0.006267</td><td>02-28</td><td>-12.0%</td><td class="">0.004912</td></tr>
+<tr><td>2026-03-04</td><td class="win">0.006175</td><td class="">0.006166</td><td class="">0.006175</td><td>0.006385</td><td>03-08</td><td>-3.3%</td><td class="">0.005533</td></tr>
+<tr><td>2026-03-11</td><td class="win">0.006385</td><td class="">0.006167</td><td class="">0.006153</td><td>0.006900</td><td>03-11</td><td>-10.8%</td><td class="">0.005526</td></tr>
+<tr><td>2026-03-18</td><td class="win">0.006900</td><td class="">0.007282</td><td class="">0.007083</td><td>0.006597</td><td>03-22</td><td>7.4%</td><td class="">0.006371</td></tr>
+<tr><td>2026-03-25</td><td class="">0.006597</td><td class="">0.006270</td><td class="win">0.006232</td><td>0.006044</td><td>03-29</td><td>3.1%</td><td class="">0.005617</td></tr>
+<tr><td>2026-04-01</td><td class="win">0.006044</td><td class="">0.005697</td><td class="">0.005667</td><td>0.006030</td><td>04-05</td><td>-6.0%</td><td class="">0.005107</td></tr>
+<tr><td>2026-04-08</td><td class="win">0.006030</td><td class="">0.005590</td><td class="">0.005613</td><td>0.006273</td><td>04-09</td><td>-10.5%</td><td class="">0.005098</td></tr>
+<tr><td>2026-04-15</td><td class="">0.006169</td><td class="win">0.006373</td><td class="">0.006311</td><td>0.006817</td><td>04-15</td><td>-7.4%</td><td class="">0.005729</td></tr>
+<tr><td>2026-04-22</td><td class="">0.006719</td><td class="win">0.006924</td><td class="">0.006722</td><td>0.007702</td><td>04-22</td><td>-12.7%</td><td class="">0.006101</td></tr>
+<tr><td>2026-04-29</td><td class="">0.007456</td><td class="">0.009787</td><td class="win">0.009231</td><td>0.009324</td><td>04-29</td><td>-1.0%</td><td class="">0.008350</td></tr>
+<tr><td>2026-05-06</td><td class="win">0.009324</td><td class="">0.009685</td><td class="">0.009068</td><td>0.009403</td><td>05-12</td><td>-3.6%</td><td class="">0.008246</td></tr>
+<tr><td>2026-05-13</td><td class="">0.010070</td><td class="">0.009938</td><td class="win">0.009280</td><td>0.008063</td><td>05-17</td><td>15.1%</td><td class="miss">0.008516</td></tr>
+<tr><td>2026-05-20</td><td class="">0.008063</td><td class="win">0.008348</td><td class="">0.007861</td><td>0.008366</td><td>05-23</td><td>-6.0%</td><td class="">0.007267</td></tr>
+<tr><td>2026-05-27</td><td class="">0.008366</td><td class="">0.008728</td><td class="win">0.008068</td><td>0.006700</td><td>06-02</td><td>20.4%</td><td class="miss">0.007456</td></tr>
+<tr><td>2026-06-03</td><td class="">0.007386</td><td class="">0.007495</td><td class="win">0.006948</td><td>0.005836</td><td>06-06</td><td>19.0%</td><td class="miss">0.006436</td></tr>
+<tr><td>2026-06-10</td><td class="">0.005836</td><td class="">0.006610</td><td class="win">0.006203</td><td>0.006326</td><td>06-10</td><td>-1.9%</td><td class="">0.005718</td></tr>
+<tr><td>2026-06-17</td><td class="win">0.006326</td><td class="">0.006919</td><td class="">0.006491</td><td>0.006176</td><td>06-23</td><td>5.1%</td><td class="">0.005981</td></tr>
+<tr><td>2026-06-24</td><td class="">0.006337</td><td class="">0.006386</td><td class="win">0.006001</td><td>0.005559</td><td>06-25</td><td>7.9%</td><td class="">0.005537</td></tr>
+<tr><td>2026-07-01</td><td class="">0.005559</td><td class="win">0.005866</td><td class="">0.005665</td><td>0.005873</td><td>07-01</td><td>-3.5%</td><td class="">0.005228</td></tr>
+<tr><td>2026-07-08</td><td class="win">0.005873</td><td class="">0.006350</td><td class="">0.006182</td><td>0.005693</td><td>07-14</td><td>8.6%</td><td class="miss">0.005709</td></tr>
+<tr><td>2026-07-15</td><td class="win">0.005700</td><td class="">0.005269</td><td class="">0.005317</td><td>0.005782</td><td>07-17</td><td>-8.0%</td><td class="">0.004927</td></tr>
+<tr><td>2026-07-22</td><td class="">0.005693</td><td class="">0.005771</td><td class="win">0.005852</td><td>0.005817</td><td>07-28</td><td>0.6%</td><td class="">0.005445</td></tr>
+<tr><td>2026-07-29</td><td class="">0.005900</td><td class="">0.005410</td><td class="win">0.005522</td><td>0.005650</td><td>07-29</td><td>-2.3%</td><td class="">0.005168</td></tr>
+<tr><td>2026-08-05</td><td class="">0.005650</td><td class="">0.005509</td><td class="win">0.005724</td><td>0.005920</td><td>08-06</td><td>-3.3%</td><td class="">0.005367</td></tr>
+<tr><td>2026-08-12</td><td class="win">0.005920</td><td class="">0.005931</td><td class="">0.006071</td><td>0.005838</td><td>08-17</td><td>4.0%</td><td class="">0.005695</td></tr>
+<tr><td>2026-08-19</td><td class="win">0.005838</td><td class="">0.005451</td><td class="">0.005608</td><td>0.006041</td><td>08-19</td><td>-7.2%</td><td class="">0.005266</td></tr>
+<tr><td>2026-08-26</td><td class="">0.005915</td><td class="win">0.008928</td><td class="">0.008938</td><td>0.008378</td><td>09-01</td><td>6.7%</td><td class="">0.008227</td></tr>
+<tr><td>2026-09-02</td><td class="">0.008482</td><td class="">0.007939</td><td class="win">0.007967</td><td>0.008000</td><td>09-08</td><td>-0.4%</td><td class="">0.007347</td></tr>
+<tr><td>2026-09-09</td><td class="">0.008114</td><td class="">0.007845</td><td class="win">0.007744</td><td>0.006672</td><td>09-15</td><td>16.1%</td><td class="miss">0.007162</td></tr>
+<tr><td>2026-09-16</td><td class="">0.006934</td><td class="win">0.006571</td><td class="">0.006509</td><td>0.006709</td><td>09-16</td><td>-3.0%</td><td class="">0.006018</td></tr>
+<tr><td>2026-09-23</td><td class="">0.006672</td><td class="win">0.008323</td><td class="">0.008011</td><td>0.008987</td><td>09-29</td><td>-10.9%</td><td class="">0.007377</td></tr>
+<tr><td>2026-09-30</td><td class="win">0.008667</td><td class="">0.008959</td><td class="">0.008575</td><td>0.008646</td><td>10-02</td><td>-0.8%</td><td class="">0.007859</td></tr>
+<tr><td>2026-10-07</td><td class="win">0.008646</td><td class="">0.009150</td><td class="">0.008755</td><td>0.007303</td><td>10-13</td><td>19.9%</td><td class="miss">0.008022</td></tr>
+<tr><td>2026-10-14</td><td class="">0.007560</td><td class="win">0.007030</td><td class="">0.006864</td><td>0.007059</td><td>10-18</td><td>-2.8%</td><td class="">0.006269</td></tr>
+<tr><td>2026-10-21</td><td class="win">0.007059</td><td class="">0.006764</td><td class="">0.006824</td><td>0.007300</td><td>10-25</td><td>-6.5%</td><td class="">0.006238</td></tr>
+<tr><td>2026-10-28</td><td class="">0.007300</td><td class="">0.006957</td><td class="win">0.006804</td><td>0.006614</td><td>10-30</td><td>2.9%</td><td class="">0.006223</td></tr>
+<tr><td>2026-11-04</td><td class="">0.006614</td><td class="win">0.006264</td><td class="">0.006301</td><td>0.005927</td><td>11-08</td><td>6.3%</td><td class="">0.005744</td></tr>
+<tr><td>2026-11-11</td><td class="">0.005927</td><td class="win">0.005507</td><td class="">0.005668</td><td>0.004448</td><td>11-17</td><td>27.4%</td><td class="miss">0.005154</td></tr>
+<tr><td>2026-11-18</td><td class="">0.004613</td><td class="win">0.004158</td><td class="">0.004314</td><td>0.004009</td><td>11-21</td><td>7.6%</td><td class="">0.003890</td></tr>
+<tr><td>2026-11-25</td><td class="win">0.004009</td><td class="">0.003766</td><td class="">0.004016</td><td>0.003994</td><td>11-25</td><td>0.6%</td><td class="">0.003687</td></tr>
+<tr><td>2026-12-02</td><td class="">0.003994</td><td class="win">0.003810</td><td class="">0.004063</td><td>0.003092</td><td>12-05</td><td>31.4%</td><td class="miss">0.003730</td></tr></tbody></table></div></details><details><summary>BTC · 48 weekly results in USD</summary><div class="scroll" tabindex="0"><table class="small"><thead><tr><th>Week starts</th><th>Prior low</th><th>12 weeks</th><th>Model</th><th>Actual</th><th>Low date</th><th>Model error</th><th>20% level</th></tr></thead><tbody><tr><td>2026-01-07</td><td class="">86,736.5</td><td class="win">88,959.2</td><td class="">89,987.9</td><td>89,225.0</td><td>01-08</td><td>0.9%</td><td class="">86,633.8</td></tr>
+<tr><td>2026-01-14</td><td class="">89,225.0</td><td class="">87,151.9</td><td class="win">87,757.5</td><td>87,784.4</td><td>01-20</td><td>-0.0%</td><td class="">84,773.7</td></tr>
+<tr><td>2026-01-21</td><td class="">90,938.2</td><td class="win">88,447.5</td><td class="">89,016.5</td><td>86,007.0</td><td>01-25</td><td>3.5%</td><td class="">85,950.8</td></tr>
+<tr><td>2026-01-28</td><td class="">86,007.0</td><td class="win">84,338.8</td><td class="">84,801.1</td><td>72,865.2</td><td>02-03</td><td>16.4%</td><td class="miss">81,811.9</td></tr>
+<tr><td>2026-02-04</td><td class="win">74,543.0</td><td class="">75,184.8</td><td class="">75,448.0</td><td>60,500.0</td><td>02-06</td><td>24.7%</td><td class="miss">72,661.4</td></tr>
+<tr><td>2026-02-11</td><td class="">60,500.0</td><td class="">66,983.0</td><td class="win">66,183.0</td><td>65,072.2</td><td>02-12</td><td>1.7%</td><td class="">62,873.6</td></tr>
+<tr><td>2026-02-18</td><td class="">65,072.2</td><td class="">65,810.1</td><td class="win">65,039.0</td><td>62,500.0</td><td>02-24</td><td>4.1%</td><td class="">61,799.2</td></tr>
+<tr><td>2026-02-25</td><td class="win">63,888.0</td><td class="">61,245.3</td><td class="">61,077.1</td><td>63,030.0</td><td>02-28</td><td>-3.1%</td><td class="">58,067.2</td></tr>
+<tr><td>2026-03-04</td><td class="">62,500.0</td><td class="">64,351.4</td><td class="win">65,023.8</td><td>65,646.2</td><td>03-08</td><td>-0.9%</td><td class="">61,812.6</td></tr>
+<tr><td>2026-03-11</td><td class="win">65,646.2</td><td class="">64,560.3</td><td class="">64,546.7</td><td>68,971.6</td><td>03-11</td><td>-6.4%</td><td class="">61,246.6</td></tr>
+<tr><td>2026-03-18</td><td class="win">68,399.9</td><td class="">71,231.3</td><td class="">70,602.3</td><td>67,343.1</td><td>03-22</td><td>4.8%</td><td class="">66,977.6</td></tr>
+<tr><td>2026-03-25</td><td class="">67,343.1</td><td class="win">65,728.2</td><td class="">66,758.3</td><td>64,960.0</td><td>03-29</td><td>2.8%</td><td class="">63,270.9</td></tr>
+<tr><td>2026-04-01</td><td class="win">64,960.0</td><td class="">61,868.9</td><td class="">62,787.8</td><td>65,688.2</td><td>04-02</td><td>-4.4%</td><td class="">59,465.7</td></tr>
+<tr><td>2026-04-08</td><td class="win">65,688.2</td><td class="">63,849.8</td><td class="">64,797.9</td><td>70,465.1</td><td>04-09</td><td>-8.0%</td><td class="">61,369.2</td></tr>
+<tr><td>2026-04-15</td><td class="">67,734.9</td><td class="">69,024.0</td><td class="win">69,957.2</td><td>73,310.6</td><td>04-16</td><td>-4.6%</td><td class="">66,179.8</td></tr>
+<tr><td>2026-04-22</td><td class="win">73,310.6</td><td class="">71,531.8</td><td class="">71,283.3</td><td>75,652.1</td><td>04-28</td><td>-5.8%</td><td class="">67,437.8</td></tr>
+<tr><td>2026-04-29</td><td class="">74,850.0</td><td class="win">75,022.6</td><td class="">72,724.1</td><td>74,940.0</td><td>04-29</td><td>-3.0%</td><td class="">68,806.0</td></tr>
+<tr><td>2026-05-06</td><td class="">74,940.0</td><td class="win">77,416.6</td><td class="">75,283.5</td><td>79,168.1</td><td>05-08</td><td>-4.9%</td><td class="">71,425.6</td></tr>
+<tr><td>2026-05-13</td><td class="">79,168.1</td><td class="">80,828.3</td><td class="win">78,318.7</td><td>76,020.8</td><td>05-18</td><td>3.0%</td><td class="">75,370.3</td></tr>
+<tr><td>2026-05-20</td><td class="">76,020.8</td><td class="">76,097.1</td><td class="win">73,777.6</td><td>74,209.4</td><td>05-23</td><td>-0.6%</td><td class="">71,037.1</td></tr>
+<tr><td>2026-05-27</td><td class="">74,209.4</td><td class="">76,413.0</td><td class="win">74,152.1</td><td>66,111.8</td><td>06-02</td><td>12.2%</td><td class="miss">71,455.8</td></tr>
+<tr><td>2026-06-03</td><td class="">70,581.5</td><td class="">69,197.6</td><td class="win">68,616.2</td><td>59,070.6</td><td>06-05</td><td>16.2%</td><td class="miss">66,269.3</td></tr>
+<tr><td>2026-06-10</td><td class="">59,070.6</td><td class="">60,425.9</td><td class="win">60,644.4</td><td>60,746.8</td><td>06-10</td><td>-0.2%</td><td class="">58,533.5</td></tr>
+<tr><td>2026-06-17</td><td class="win">60,740.9</td><td class="">63,570.3</td><td class="">63,702.8</td><td>61,881.1</td><td>06-23</td><td>2.9%</td><td class="">61,463.3</td></tr>
+<tr><td>2026-06-24</td><td class="">62,187.0</td><td class="win">61,335.0</td><td class="">61,559.0</td><td>58,033.0</td><td>06-25</td><td>6.1%</td><td class="miss">59,477.4</td></tr>
+<tr><td>2026-07-01</td><td class="">58,033.0</td><td class="">57,493.4</td><td class="win">57,959.0</td><td>57,740.0</td><td>07-01</td><td>0.4%</td><td class="">56,045.6</td></tr>
+<tr><td>2026-07-08</td><td class="">57,740.0</td><td class="">61,170.9</td><td class="win">61,681.1</td><td>61,472.9</td><td>07-08</td><td>0.3%</td><td class="">59,657.8</td></tr>
+<tr><td>2026-07-15</td><td class="win">61,472.9</td><td class="">59,496.8</td><td class="">60,095.3</td><td>62,490.0</td><td>07-17</td><td>-3.8%</td><td class="">58,212.0</td></tr>
+<tr><td>2026-07-22</td><td class="">62,203.4</td><td class="">62,327.8</td><td class="win">62,959.3</td><td>62,684.4</td><td>07-28</td><td>0.4%</td><td class="">60,990.1</td></tr>
+<tr><td>2026-07-29</td><td class="">63,550.0</td><td class="">61,089.0</td><td class="win">61,478.2</td><td>62,200.5</td><td>08-01</td><td>-1.2%</td><td class="">59,542.4</td></tr>
+<tr><td>2026-08-05</td><td class="win">62,200.5</td><td class="">60,626.7</td><td class="">61,262.1</td><td>63,137.2</td><td>08-11</td><td>-3.0%</td><td class="">59,342.6</td></tr>
+<tr><td>2026-08-12</td><td class="">63,270.3</td><td class="">61,304.8</td><td class="win">61,723.1</td><td>62,490.0</td><td>08-14</td><td>-1.2%</td><td class="">59,803.5</td></tr>
+<tr><td>2026-08-19</td><td class="win">62,490.0</td><td class="">61,986.8</td><td class="">62,276.3</td><td>64,115.9</td><td>08-19</td><td>-2.9%</td><td class="">60,359.0</td></tr>
+<tr><td>2026-08-26</td><td class="">63,985.7</td><td class="win">76,207.1</td><td class="">75,766.3</td><td>76,398.4</td><td>09-01</td><td>-0.8%</td><td class="">72,996.5</td></tr>
+<tr><td>2026-09-02</td><td class="">76,853.0</td><td class="win">76,101.2</td><td class="">75,581.3</td><td>76,236.9</td><td>09-02</td><td>-0.9%</td><td class="">72,988.5</td></tr>
+<tr><td>2026-09-09</td><td class="">76,236.9</td><td class="">76,975.6</td><td class="win">76,200.5</td><td>74,891.5</td><td>09-15</td><td>1.7%</td><td class="">73,685.2</td></tr>
+<tr><td>2026-09-16</td><td class="">76,000.0</td><td class="">76,102.4</td><td class="win">75,359.5</td><td>74,957.2</td><td>09-16</td><td>0.5%</td><td class="">72,892.2</td></tr>
+<tr><td>2026-09-23</td><td class="">74,891.5</td><td class="">84,475.7</td><td class="win">83,178.5</td><td>82,566.4</td><td>09-28</td><td>0.7%</td><td class="">80,217.7</td></tr>
+<tr><td>2026-09-30</td><td class="win">82,566.4</td><td class="">81,682.2</td><td class="">80,246.4</td><td>82,920.1</td><td>09-30</td><td>-3.2%</td><td class="">77,454.6</td></tr>
+<tr><td>2026-10-07</td><td class="">82,735.1</td><td class="">84,086.3</td><td class="win">82,477.1</td><td>80,328.6</td><td>10-08</td><td>2.7%</td><td class="">79,633.6</td></tr>
+<tr><td>2026-10-14</td><td class="">80,328.6</td><td class="win">80,149.9</td><td class="">78,653.2</td><td>79,709.0</td><td>10-15</td><td>-1.3%</td><td class="">75,973.4</td></tr>
+<tr><td>2026-10-21</td><td class="">79,709.0</td><td class="">79,998.4</td><td class="win">78,755.0</td><td>79,120.8</td><td>10-24</td><td>-0.5%</td><td class="">76,071.0</td></tr>
+<tr><td>2026-10-28</td><td class="">79,120.8</td><td class="">78,198.2</td><td class="win">76,982.1</td><td>76,155.5</td><td>10-30</td><td>1.1%</td><td class="">74,358.2</td></tr>
+<tr><td>2026-11-04</td><td class="">76,155.5</td><td class="">74,376.1</td><td class="win">73,717.5</td><td>72,584.6</td><td>11-10</td><td>1.6%</td><td class="">71,149.9</td></tr>
+<tr><td>2026-11-11</td><td class="">73,444.3</td><td class="">72,996.1</td><td class="win">72,167.9</td><td>61,970.3</td><td>11-15</td><td>16.5%</td><td class="miss">69,499.1</td></tr>
+<tr><td>2026-11-18</td><td class="">61,970.3</td><td class="">62,136.0</td><td class="win">61,920.4</td><td>55,100.0</td><td>11-21</td><td>12.4%</td><td class="miss">59,432.5</td></tr>
+<tr><td>2026-11-25</td><td class="">55,100.0</td><td class="win">58,274.9</td><td class="">58,752.6</td><td>57,210.7</td><td>11-25</td><td>2.7%</td><td class="">56,620.7</td></tr>
+<tr><td>2026-12-02</td><td class="">57,210.7</td><td class="win">56,484.1</td><td class="">57,164.0</td><td>40,702.6</td><td>12-05</td><td>40.4%</td><td class="miss">55,107.2</td></tr></tbody></table></div></details><h2>Next test &nbsp;·&nbsp; December 16–22, 2026</h2>
+<p>These estimates use data through December 14 UTC. The Wednesday–Tuesday window keeps December 15 out of the scoring period. Compare all three estimates with the lowest daily low in the window, even if prices break support early.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Asset</th><th>Reference close</th><th>Prior low</th><th>12 weeks</th><th>Model</th><th>20% level</th></tr></thead><tbody>
+<tr><td>PENGU</td><td>$0.002982</td><td>$0.002938</td><td>$0.002511</td><td>$0.002689</td><td>$0.002455</td></tr>
+<tr><td>BTC</td><td>$45,700</td><td>$40,703</td><td>$43,188</td><td>$42,985</td><td>$40,695</td></tr></tbody></table></div>
+<p>The model assigns a 20% chance of a price at or below the last column during the week. In the 48 historical weeks, PENGU crossed its threshold 10 times and BTC 8 times. These small counts leave considerable uncertainty about the true probabilities.</p>
+<h2>How to score the forecast</h2>
+<ol><li>Use Equibles daily USD lows in UTC as the primary measure. Check unusual trades against other exchanges separately. Keep the original price source and frozen predictions unchanged.</li><li>Calculate the absolute difference between the estimate and the actual low, divide by the actual low, then average across weeks. Count lower-tail breaches separately. A price passing through the estimate on the way down can still lead to a large error.</li><li>For the 2027 forecast, score the date, lowest trade, lowest daily close and Q4 return separately. Retain the original February 15–April 15 window and March preference. The $0.000555 stress case is a separate threshold. This weekly test cannot establish either the month or the depth of an annual low.</li></ol>
+<h2>Methods and limits</h2>
+<p>Each historical forecast used data through Monday’s UTC close. Tuesday was a one-day gap. The following Wednesday through Tuesday supplied seven daily lows. The last window ended December 8. The next window was incomplete on the analysis date.</p>
+<p>The benchmark takes the lowest low in the seven days through Monday. The second method splits 84 trailing days into 12 weeks ending on Mondays. It divides each weekly low by the close two days before that week started, takes the median ratio and multiplies by the latest Monday close.</p>
+<p>The volatility model uses the sample standard deviation of the prior 90 daily log returns. It assumes geometric Brownian motion with zero expected price growth and constant volatility. The calculation integrates over the one-day gap and uses the continuous minimum over seven days. The point forecast is its median. The lower level is its 20th percentile. The model omits price jumps, changes in liquidity and shifts in trend.</p>
+<p>These results come from a single exchange feed and one partial year. The price source and comparison rules were chosen after seeing market history. Even though each estimate uses only earlier prices, these are retrospective results. The model also changes with the horizon. Across 11 completed 28-day windows starting January 14, the prior 28-day PENGU low had 18.2% average error versus 21.7% for the model.</p>
+<footer class="caption"><b>Sources</b> &nbsp; Equibles daily market history, accessed December 15, 2026. Pages shift as new prices arrive. Dates in the results tables identify the observations. The earlier BTC range and 2027 outlook come from separate research discussions in December 2026.<br><br>PENGU &nbsp; <a href="https://equibles.com/crypto/pengu/history">Page 1</a> &nbsp; <a href="https://equibles.com/crypto/pengu/history/page/2">Page 2</a> &nbsp; <a href="https://equibles.com/crypto/pengu/history/page/3">Page 3</a> &nbsp; <a href="https://equibles.com/crypto/pengu/history/page/4">Page 4</a> &nbsp; <a href="https://equibles.com/crypto/pengu/history/page/5">Page 5</a> &nbsp; <a href="https://equibles.com/crypto/pengu/history/page/6">Page 6</a><br>BTC &nbsp; <a href="https://equibles.com/crypto/btc/history">Page 1</a> &nbsp; <a href="https://equibles.com/crypto/btc/history/page/2">Page 2</a> &nbsp; <a href="https://equibles.com/crypto/btc/history/page/3">Page 3</a> &nbsp; <a href="https://equibles.com/crypto/btc/history/page/4">Page 4</a> &nbsp; <a href="https://equibles.com/crypto/btc/history/page/5">Page 5</a> &nbsp; <a href="https://equibles.com/crypto/btc/history/page/6">Page 6</a></footer>
+        </div>
+      </article>
+      <p class="disclaimer">For educational purposes only. Model estimates are uncertain and do not constitute financial advice.</p>
+    </main>
+    <footer class="site">
+      <div>© The Paramaribo Letter</div>
+      <div><a href="/">Research</a> · <a href="/emily">Emily</a> · <a href="/forecast-intelligence">Forecast Intelligence</a></div>
+    </footer>
+  </div>
+  <script src="/shell.js"></script>
+</body>
+</html>

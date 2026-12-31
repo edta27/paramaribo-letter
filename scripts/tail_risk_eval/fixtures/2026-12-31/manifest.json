@@ -1,0 +1,60 @@
+{
+  "failures": [],
+  "fixture_date": "2026-12-31",
+  "last_complete_utc_day": "2026-12-30",
+  "note": "Free public OHLC. Incomplete current UTC day excluded. Tests read these files and do not fetch.",
+  "primary_venue": "coinbase",
+  "retrieved_at": "2026-12-31T11:55:50Z",
+  "series": {
+    "bitstamp:BTC-USD": {
+      "file": "btc-usd-bitstamp.csv",
+      "first": "2015-01-01",
+      "last": "2026-12-30",
+      "missing_days": 0,
+      "ohlc_inconsistencies": [],
+      "ohlc_inconsistency_count": 0,
+      "rows": 4382,
+      "status": "ok"
+    },
+    "coinbase:BTC-USD": {
+      "file": "btc-usd-coinbase.csv",
+      "first": "2015-07-20",
+      "last": "2026-12-30",
+      "missing_days": 0,
+      "ohlc_inconsistencies": [],
+      "ohlc_inconsistency_count": 0,
+      "rows": 4182,
+      "status": "ok"
+    },
+    "coinbase:PENGU-USD": {
+      "file": "pengu-usd-coinbase.csv",
+      "first": "2025-02-13",
+      "last": "2026-12-30",
+      "missing_days": 0,
+      "ohlc_inconsistencies": [],
+      "ohlc_inconsistency_count": 0,
+      "rows": 686,
+      "status": "ok"
+    },
+    "okx:BTC-USDT": {
+      "file": "btc-usdt-okx.csv",
+      "first": "2018-01-11",
+      "last": "2026-12-30",
+      "missing_days": 0,
+      "ohlc_inconsistencies": [],
+      "ohlc_inconsistency_count": 0,
+      "rows": 3276,
+      "status": "ok"
+    },
+    "okx:PENGU-USDT": {
+      "file": "pengu-usdt-okx.csv",
+      "first": "2024-12-17",
+      "last": "2026-12-30",
+      "missing_days": 0,
+      "ohlc_inconsistencies": [],
+      "ohlc_inconsistency_count": 0,
+      "rows": 744,
+      "status": "ok"
+    }
+  }
+}

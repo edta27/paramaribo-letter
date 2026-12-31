@@ -1,0 +1,5 @@
+{
+ "PENGU": {
+  "error": "https://api.mainnet-beta.solana.com: HTTPError: HTTP Error 429: Too Many Requests; https://solana-rpc.publicnode.com: HTTPError: HTTP Error 403: Forbidden"
+ }
+}

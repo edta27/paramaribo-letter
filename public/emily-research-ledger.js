@@ -1,20 +1,25 @@
 window.EMILY_RESEARCH_LEDGER = {
-  "updated_at": "2026-10-14",
+  "updated_at": "2026-12-13",
   "purpose": "Convert useful conversation ideas into testable research records without feeding unverified claims into Emily's automated market scores.",
+  "models_intro": "Both models were scored in December. The June/July low broke, and the Q4 capitulation the second model expected took BTC to $40,811 on 5 December. The question now is whether that low holds.",
   "competing_models": [
     {
       "label": "Model A",
       "title": "The June/July low remains the cycle low",
-      "state": "Open",
+      "state": "Failed",
+      "tone": "failed",
       "confirmation": "BTC support holds, spot demand persists, participation broadens and recovery levels become accepted rather than briefly touched.",
-      "failure": "Major support fails with persistent selling, forced deleveraging and weakening cross-asset conditions."
+      "failure": "Major support fails with persistent selling, forced deleveraging and weakening cross-asset conditions.",
+      "outcome": "Failed on 3 December. BTC closed at $52,753, under the 1 July low of $57,717.55, and the next seven closes stayed under it without trading it (Issue 38)."
     },
     {
       "label": "Model B",
-      "title": "A final Q4 capitulation remains ahead",
-      "state": "Open",
+      "title": "A Q4 capitulation was still ahead",
+      "state": "Happened",
+      "tone": "done",
       "confirmation": "The historical bottoming window coincides with structural price failure, disappearing liquidity and synchronized stress.",
-      "failure": "The Q4 review window expires while support holds and the recovery becomes broader and more durable."
+      "failure": "The Q4 review window expires while support holds and the recovery becomes broader and more durable.",
+      "outcome": "Played out on 4 and 5 December. 4 December closed at $45,443 on 4.9 times normal volume, and 5 December traded down to $40,811, 67.6% below the all-time high. Whether that low is final is the next question, not settled."
     }
   ],
   "confidence_ladder": [
@@ -58,14 +63,25 @@ window.EMILY_RESEARCH_LEDGER = {
     },
     {
       "id": "cycle-low-window-2026",
-      "title": "June/July low versus final Q4 capitulation",
+      "title": "June/July low versus Q4 capitulation",
       "registered": "2026-10-05",
       "horizon": "Nov 30 primary · Dec 31 final",
-      "status": "Open · two-model test",
-      "thesis": "The current recovery and the historical 12–13 month bottoming window support opposing interpretations that must remain visible together.",
-      "confirmation": "Model A needs support plus broader recovery; Model B needs structural failure plus forced selling or wider transmission.",
-      "invalidation": "Close the Q4 timing claim after its deadline rather than extending it. An unresolved market remains unresolved.",
+      "status": "Resolved · Model A failed, Model B happened",
+      "thesis": "The recovery and the historical 12–13 month bottoming window supported opposing interpretations that had to remain visible together.",
+      "confirmation": "Resolved in December: the 3 December close broke the 1 July low and the 5 December low reached $40,810.66 inside the Q4 window.",
+      "invalidation": "Not extended. The open question is now whether $40,810.66 holds as the low, and that is a new test rather than this one moved.",
       "score_effect": "Historical timing is a weak prior, never an automatic Panic Meter input."
+    },
+    {
+      "id": "december-low-holds-2026",
+      "title": "The 5 December low holds",
+      "registered": "2026-12-13",
+      "horizon": "Through Dec 31, 2026",
+      "status": "Open",
+      "thesis": "The 5 December low of $40,810.66 may prove to be the cycle low after the June/July low failed.",
+      "confirmation": "No completed close under $40,810.66, and closes get back above $50,000 and stay there.",
+      "invalidation": "A completed UTC close under $40,810.66.",
+      "score_effect": "None directly. Price damage and transmission still drive the meters."
     },
     {
       "id": "fast-crash-transmission",

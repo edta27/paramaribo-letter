@@ -1,45 +1,38 @@
 {
   "ticker": "AAOI",
-  "updated_at": "2026-10-21T20:27:13Z",
-  "price": 76.77,
+  "updated_at": "2026-12-31T17:55:04Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
-      "filing_date": "2026-10-14",
-      "accession": "0001683168-26-007844",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007844/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-18",
+      "accession": "0001683168-26-009665",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826009665/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-10-07",
-      "accession": "0001683168-26-007698",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007698/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-14",
+      "accession": "0001683168-26-009499",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826009499/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-09-17",
-      "accession": "0001683168-26-007214",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007214/xslF345X06/ownership.xml"
+      "filing_date": "2026-11-24",
+      "accession": "0001683168-26-009095",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826009095/xslF345X06/ownership.xml"
     },
     {
       "form": "8-K",
-      "filing_date": "2026-09-15",
-      "accession": "0001683168-26-007160",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007160/aaoi_8k.htm"
+      "filing_date": "2026-11-17",
+      "accession": "0001104659-26-129055",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/tm2629531d2_8k.htm"
     },
     {
-      "form": "4",
-      "filing_date": "2026-09-10",
-      "accession": "0001683168-26-007059",
-      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007059/xslF345X06/ownership.xml"
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "accession": "0001683168-26-008616",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008616/aaoi_8k.htm"
     }
   ],
-  "error": null,
-  "prev_close": 77.32,
-  "change": -0.55,
-  "change_pct": -0.711,
-  "currency": "USD",
-  "exchange": "NASDAQ-GM",
-  "volume": 7605826.765093,
-  "quote_source": "nasdaq-stocks"
+  "error": "quote missing"
 }
