@@ -160,7 +160,9 @@ sidecar is not issue metadata: catalog, issue-page, and topic builders skip
 `*.forecasts.json`. The freeze clock may be `freeze_at` on the sidecar or issue
 JSON, or an As-of UTC time in the issue body. A missing freeze timestamp fails
 closed. After a forecast is recorded, changing that issue's freeze clock fails
-closed even when the forecast already names `issued_at`.
+closed even when the forecast already names `issued_at`. Freeze clocks are
+normalized to whole-second UTC before they are stored or compared, matching the
+ledger `recorded_at` rule.
 
 When `scripts/publish_letter.py` publishes or rebuilds:
 

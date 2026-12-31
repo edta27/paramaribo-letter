@@ -137,6 +137,24 @@ class PublishResolveTests(unittest.TestCase):
         self.assertEqual(self.ledger.read_text(encoding="utf-8"), before)
         self.assertEqual(load(self.ledger)[1]["recorded_at"], "2026-12-31T14:05:00Z")
 
+    def test_fractional_second_freeze_rebuild_is_idempotent(self):
+        issue_id = "2027-01-02-fractional-freeze"
+        forecast = mece_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-FRAC-1")
+        self._write_issue(
+            issue_id,
+            "<p>Structured fixture with a fractional freeze clock.</p>",
+            forecasts={"freeze_at": "2026-12-31T14:05:00.123Z", "forecasts": [forecast]},
+        )
+        first = self._record(issue_ids=[issue_id])
+        self.assertEqual(first["written"], 1)
+        recs = load(self.ledger)
+        self.assertEqual(recs[1]["recorded_at"], "2026-12-31T14:05:00Z")
+        before = self.ledger.read_text(encoding="utf-8")
+        again = self._record(issue_ids=[issue_id])
+        self.assertEqual(again["written"], 0)
+        self.assertEqual(again["skipped_existing"], [issue_id])
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), before)
+
     def test_missing_horizon_is_flagged_not_invented(self):
         issue_id = "2027-01-02-flagged-issue"
         forecast = mece_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-FLAG-1")

@@ -19,6 +19,7 @@ from .common import (
     LEDGER_OPENED_AT,
     LEDGER_PATH,
     PUBLIC_LEDGER_PATH,
+    iso,
     is_utc_timestamp,
     parse_time,
     read_json,
@@ -51,6 +52,14 @@ def load_historical_issue_ids(path: Path = HISTORICAL_ISSUE_IDS_PATH) -> set[str
 
 def _iso(value: datetime) -> str:
     return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def normalize_recorded_at(value: Any) -> str | None:
+    """Ledger recorded_at is stored at whole-second UTC. Compare on that clock."""
+    parsed = parse_time(value)
+    if parsed is None:
+        return None
+    return iso(parsed)
 
 
 def parse_freeze_from_html(html: str) -> str | None:
@@ -139,7 +148,9 @@ def resolve_freeze_timestamp(meta: dict[str, Any], html: str, envelope: dict[str
         for key in ("freeze_at", "issued_at"):
             value = source.get(key)
             if is_utc_timestamp(value):
-                return str(value)
+                normalized = normalize_recorded_at(value)
+                if normalized:
+                    return normalized
     parsed = parse_freeze_from_html(html)
     if parsed:
         return parsed
@@ -246,6 +257,7 @@ def plan_issue_records(
         return []
 
     freeze_at = resolve_freeze_timestamp(meta, html, envelope)
+    freeze_at = normalize_recorded_at(freeze_at) or freeze_at
     freeze_dt = parse_time(freeze_at)
     opened = parse_time(LEDGER_OPENED_AT)
     if freeze_dt is None:
@@ -350,7 +362,7 @@ def record_published_issues(
                 if (
                     rec["type"] != item["type"]
                     or rec["payload"] != item["payload"]
-                    or rec["recorded_at"] != item["recorded_at"]
+                    or normalize_recorded_at(rec["recorded_at"]) != normalize_recorded_at(item["recorded_at"])
                 ):
                     raise PublishLedgerError(
                         f"{issue_id}: recorded forecast {rec['payload'].get('forecast_id')} "
