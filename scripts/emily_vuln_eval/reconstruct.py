@@ -71,7 +71,7 @@ def _consumer_asof(fred: dict[str, list[tuple[date, float]]], origin: date) -> d
         ("saving_rate", "PSAVERT"),
         ("sentiment", "UMCSENT"),
     ):
-        snap = fred_snapshot(fred[series_id], asof, lookback_days=400)
+        snap = fred_snapshot(fred[series_id], asof, lookback_days=45)
         if snap:
             series[key] = snap
     if not {"real_spending", "real_income", "saving_rate", "sentiment"}.issubset(series):

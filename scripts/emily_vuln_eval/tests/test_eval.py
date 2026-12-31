@@ -12,6 +12,7 @@ from emily_vuln_eval.data import (
     FIXTURE_ROOT,
     HISTORY_PATH,
     ROOT,
+    fred_snapshot,
     load_btc_ohlc,
     load_fred,
     load_manifest,
@@ -22,6 +23,7 @@ from emily_vuln_eval.events import index_ohlc, label_origin, max_drawdown_from_c
 from emily_vuln_eval.metrics import average_precision, fit_logistic, roc_auc, wilson_interval
 from emily_vuln_eval.protocol import (
     CLAIMED_HORIZON,
+    CONSUMER_LAG_DAYS,
     PROTOCOL_FROZEN_ON,
     PROTOCOL_ID,
     PUBLISHED_DEV_END,
@@ -114,6 +116,19 @@ class MetricTests(unittest.TestCase):
         self.assertAlmostEqual(average_precision(scores, labels), 1.0)
         self.assertIsNone(roc_auc([0.1, 0.2], [0, 0]))
 
+    def test_average_precision_is_invariant_to_tied_score_order(self):
+        scores = [0.5, 0.5, 0.5, 0.1]
+        labels = [1, 0, 1, 0]
+        first = average_precision(scores, labels)
+        second = average_precision([0.5, 0.5, 0.5, 0.1], [0, 1, 1, 0])
+        third = average_precision([0.1, 0.5, 0.5, 0.5], [0, 1, 0, 1])
+        self.assertIsNotNone(first)
+        self.assertAlmostEqual(first, second)
+        self.assertAlmostEqual(first, third)
+        # Two positives and one negative share the top score, then one negative.
+        # Block precision after the tie is 2/3, so AP = (2 * 2/3) / 2 = 2/3.
+        self.assertAlmostEqual(first, 2.0 / 3.0)
+
     def test_wilson_and_logistic_need_both_classes(self):
         lo, hi = wilson_interval(5, 10)
         self.assertLess(lo, 0.5)
@@ -155,6 +170,15 @@ class LeakageTests(unittest.TestCase):
         self.assertEqual(base["partial_vulnerability"], alt["partial_vulnerability"])
         self.assertEqual(base["partial_active"], alt["partial_active"])
         self.assertIsNotNone(base["partial_vulnerability"])
+
+    def test_consumer_reconstruction_uses_live_45_day_fred_window(self):
+        origin = date(2025, 8, 1)
+        asof = origin - timedelta(days=CONSUMER_LAG_DAYS)
+        live = fred_snapshot(load_fred("PCEC96"), asof, lookback_days=45)
+        wide = fred_snapshot(load_fred("PCEC96"), asof, lookback_days=400)
+        self.assertIsNotNone(live)
+        self.assertLessEqual(live["observations"], 3)
+        self.assertGreater(wide["observations"], live["observations"])
 
 
 class LiveCodeUntouchedTests(unittest.TestCase):

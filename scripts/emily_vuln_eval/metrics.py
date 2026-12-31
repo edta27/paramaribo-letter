@@ -42,20 +42,28 @@ def roc_auc(scores: Sequence[float], labels: Sequence[int]) -> float | None:
 
 
 def average_precision(scores: Sequence[float], labels: Sequence[int]) -> float | None:
-    pairs = sorted(
-        [(s, y) for s, y in zip(scores, labels) if y in (0, 1)],
-        key=lambda row: row[0],
-        reverse=True,
-    )
+    """Average precision with tied scores scored as one block.
+
+    Precision is updated only after every observation that shares a score has
+    been included, so reordering identical score/label pairs cannot change AP.
+    """
+    pairs = [(s, y) for s, y in zip(scores, labels) if y in (0, 1)]
     n_pos = sum(y for _, y in pairs)
     if n_pos == 0 or not pairs:
         return None
+    groups: dict[float, list[int]] = {}
+    for score, label in pairs:
+        groups.setdefault(score, []).append(label)
     hit = 0
+    seen = 0
     total = 0.0
-    for i, (_, y) in enumerate(pairs, start=1):
-        if y == 1:
-            hit += 1
-            total += hit / i
+    for score in sorted(groups, reverse=True):
+        block = groups[score]
+        seen += len(block)
+        new_hits = sum(block)
+        hit += new_hits
+        if new_hits:
+            total += new_hits * (hit / seen)
     return total / n_pos
 
 
