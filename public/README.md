@@ -2,10 +2,11 @@
 
 A local newsletter for desk notes. Issues are files. They are not deleted when you post again.
 
-- Live site: [paramaribo-letter.vercel.app](https://paramaribo-letter.vercel.app) (also [paramaribo-letter-newsletter.vercel.app](https://paramaribo-letter-newsletter.vercel.app))
+- Live site: [https://www.paramariboletter.com](https://www.paramariboletter.com)
 - GitHub: [edta27/paramaribo-letter](https://github.com/edta27/paramaribo-letter)
-- Agents: [/agents.html](https://paramaribo-letter.vercel.app/agents.html)
-- Equity desk: [/desk](https://paramaribo-letter.vercel.app/desk/)
+- Agents: [/agents](https://www.paramariboletter.com/agents)
+- Equity desk: [/desk](https://www.paramariboletter.com/desk)
+- Research data: [/research-data](https://www.paramariboletter.com/research-data)
 
 The Vercel website root is `public/`. The letter is `/`. The equity board is `/desk`.
 
@@ -32,7 +33,7 @@ If that id already exists, the script exits. Pick a new `--slug`.
 
 ## Vercel (team `michael-162c`)
 
-Project `paramaribo-letter-newsletter` on team `michael-162c`, linked to this GitHub repo (`edta27/paramaribo-letter`). Framework: Other. Output directory is `public/`. Production domains: `paramaribo-letter.vercel.app` and `paramaribo-letter-newsletter.vercel.app`.
+Project `paramaribo-letter-newsletter` on team `michael-162c`, linked to this GitHub repo (`edta27/paramaribo-letter`). Framework: Other. Output directory is `public/`. Canonical production domain: `https://www.paramariboletter.com`. The hosts `paramaribo-letter.vercel.app`, `paramaribo-letter-newsletter.vercel.app`, and `paramariboletter.com` 308-redirect to that canonical host.
 
 Pushes to `main` deploy the site. The GitHub Action **Equity desk ticker refresh** runs on weekdays (09:00 / 13:00 / 17:00 / 21:00 UTC), updates `public/desk/live.js`, commits, and that push redeploys `/desk` with fresh quotes.
 

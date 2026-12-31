@@ -109,6 +109,7 @@ def audit():
             "cases",
             "desk",
             "btc-pengu-forecast-audit",
+            "research-data",
         ):
             if SITE + "/" + slug not in urls:
                 add("seo", "warning", f"Sitemap missing /{slug}.")
@@ -141,9 +142,23 @@ def audit():
             add("seo", "warning", "robots.txt does not reference canonical sitemap.")
     except OSError:
         add("seo", "error", "Missing robots.txt")
-    for name in ("forecast-intelligence.json", "forecast-ledger.json"):
+    for name in ("forecast-intelligence.json", "forecast-ledger.json",
+                 "editorial-forecast-ledger.json", "editorial-forecast-legacy-register.json",
+                 "llms.txt"):
         if not (PUBLIC / name).exists():
             add("machine-readable", "error", f"Missing public/{name}")
+    llms_path = PUBLIC / "llms.txt"
+    if llms_path.exists():
+        llms = llms_path.read_text(encoding="utf-8")
+        if "https://www.paramariboletter.com/" not in llms:
+            add("machine-readable", "error", "llms.txt does not use the canonical host.")
+        if "vercel.app" in llms:
+            add("machine-readable", "error", "llms.txt still names a vercel.app host.")
+        catalog = load_json(PUBLIC / "catalog.json", "editorial")
+        if isinstance(catalog, list) and catalog:
+            latest = catalog[0].get("id")
+            if latest and f"{SITE}/issue?id={latest}" not in llms:
+                add("machine-readable", "error", "llms.txt is missing the latest catalog issue.")
     add("machine-readable", "info", "Existing JSON exports remain the source of truth; no duplicate API or schema is generated.")
 
     # Editorial and contradiction preflight: flag only mechanical inconsistencies.
