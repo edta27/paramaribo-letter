@@ -1,0 +1,55 @@
+name: Research and website audit
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily 15:25 UTC (09:25 CST / 10:25 CDT), after forecast refresh.
+    - cron: '25 15 * * *'
+    # Weekly Sunday 16:25 UTC (10:25 CST / 11:25 CDT).
+    - cron: '25 16 * * 0'
+  pull_request:
+    paths:
+      - 'scripts/audit_research_site.py'
+      - '.github/workflows/research-site-audit.yml'
+      - 'public/robots.txt'
+      - 'public/sitemap.xml'
+      - 'public/forecast-intelligence.json'
+      - 'public/forecast-ledger.json'
+      - 'public/catalog.json'
+      - 'public/feed.xml'
+      - 'public/index.html'
+      - 'public/charts.html'
+      - 'public/research-standards.html'
+      - 'public/forecast-intelligence.html'
+      - 'public/llms.txt'
+      - 'public/research-data.html'
+      - 'docs/research-data.md'
+      - 'README.md'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit published research exports, SEO, editorial and growth readiness
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          SCOPE=all
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$SCHEDULE" = "25 15 * * *" ]; then SCOPE=daily; else SCOPE=weekly; fi
+          fi
+          python3 scripts/audit_research_site.py --scope "$SCOPE" --output audit-output/research-site-audit.json
+      - name: Upload read-only audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-site-audit
+          path: audit-output/research-site-audit.json
+          if-no-files-found: warn
+          retention-days: 14

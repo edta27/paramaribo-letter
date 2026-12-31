@@ -68,17 +68,56 @@ def summarize_binary(pairs: Sequence[tuple[float, int]], reference: Sequence[flo
     return out
 
 
-def calibration_status(n_resolved: int, n_batches: int) -> dict[str, Any]:
-    allowed = n_resolved >= MIN_RESOLVED_FOR_CALIBRATION and n_batches >= MIN_INDEPENDENT_BATCHES
+def nonoverlapping_batches(rows: Sequence[dict[str, Any]]) -> int:
+    """Conservative count of disjoint full forecast windows, pooled across assets.
+
+    Greedy earliest-finish interval scheduling maximizes the number of disjoint
+    batch windows. Disjoint windows are not proof of statistical independence.
+    Missing window metadata cannot contribute to the count.
+    """
+    from datetime import date
+    groups: dict[str, list[tuple[date, date]]] = defaultdict(list)
+    invalid = set()
+    for row in rows:
+        batch = row.get("batch_id")
+        if not batch:
+            continue
+        try:
+            start = date.fromisoformat(row["window_start"])
+            end = date.fromisoformat(row["window_end"])
+            if end < start:
+                raise ValueError("reversed window")
+        except (KeyError, TypeError, ValueError):
+            invalid.add(batch)
+            continue
+        groups[batch].append((start, end))
+    windows = [(min(a for a, _ in w), max(b for _, b in w))
+               for batch, w in groups.items() if batch not in invalid]
+    last = None
+    count = 0
+    for start, end in sorted(windows, key=lambda w: (w[1], w[0])):
+        if last is None or start > last:
+            count += 1
+            last = end
+    return count
+
+
+def calibration_status(n_resolved: int, n_batches: int, n_disjoint: int = 0) -> dict[str, Any]:
+    eligible = n_resolved >= MIN_RESOLVED_FOR_CALIBRATION and n_disjoint >= MIN_INDEPENDENT_BATCHES
     return {
-        "calibration_claim_allowed": allowed,
+        "calibration_claim_allowed": False,
+        "sample_threshold_met": eligible,
         "n_resolved": n_resolved,
-        "n_independent_batches": n_batches,
-        "rule": (f"Calibration is claimed only with at least {MIN_RESOLVED_FOR_CALIBRATION} resolved forecasts from at "
-                 f"least {MIN_INDEPENDENT_BATCHES} independent weekly batches. Forecasts inside one batch share a "
-                 "reference price and overlapping windows, so they are not independent."),
-        "statement": ("Sample is large enough to report calibration." if allowed else
-                      f"Not calibrated: {n_resolved} resolved forecasts from {n_batches} batches. Any pattern in the chart is anecdote."),
+        "n_independent_batches": n_disjoint,
+        "n_nonoverlapping_batches": n_disjoint,
+        "n_batches": n_batches,
+        "rule": (f"Review threshold: {MIN_RESOLVED_FOR_CALIBRATION} resolved forecasts and "
+                 f"{MIN_INDEPENDENT_BATCHES} non-overlapping full batch windows. "
+                 "Non-overlap does not establish independence or calibration."),
+        "statement": (f"Not established: {n_resolved} resolved forecasts from {n_batches} batches; "
+                      f"{n_disjoint} non-overlapping batch windows. "
+                      + ("Review threshold met; dependence-aware validation still required." if eligible
+                         else "Sample threshold not met; charts are descriptive only.")),
     }
 
 
@@ -122,6 +161,38 @@ def group_scores(records: Iterable[dict[str, Any]], key: str) -> dict[str, Any]:
     return {g: summarize_binary(pairs) for g, pairs in sorted(groups.items())}
 
 
+def block_skill_interval(rows: Sequence[dict[str, Any]], block_size: int = 26,
+                         draws: int = 1000) -> dict[str, Any]:
+    """Paired moving-block bootstrap of Brier improvement, by weekly origin.
+
+    All events at an origin stay together. 26 weekly origins cover roughly
+    twice the longest 90-day horizon. This is descriptive, not proof of skill.
+    """
+    import random
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["origin"]].append(
+            brier(r["reference_probability"], r["outcome"]) - brier(r["p_ens"], r["outcome"]))
+    origins = sorted(groups)
+    n = len(origins)
+    if n < 4 * block_size:
+        return {"available": False, "origins": n, "reason": "Too few origins for block bootstrap"}
+    blocks = [(sum(groups[o]), len(groups[o])) for o in origins]
+    rng = random.Random(20261227)
+    estimates = []
+    for _ in range(draws):
+        sample = []
+        while len(sample) < n:
+            start = rng.randrange(n - block_size + 1)
+            sample.extend(blocks[start:start + block_size])
+        sample = sample[:n]
+        estimates.append(sum(x for x, _ in sample) / sum(k for _, k in sample))
+    estimates.sort()
+    return {"available": True, "origins": n, "block_origins": block_size, "draws": draws,
+            "brier_improvement_ci95": [estimates[int(.025 * draws)], estimates[int(.975 * draws)]],
+            "method": "Paired moving-block bootstrap; positive favors ensemble; assumes weekly origins"}
+
+
 def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
     if not bt.get("available"):
         return {"available": False, "reason": bt.get("reason")}
@@ -141,6 +212,20 @@ def backtest_summary(bt: dict[str, Any]) -> dict[str, Any]:
             by_h[str(h)] = {m: summarize_binary([(r[f], r["outcome"]) for r in hb])["brier"]
                             for m, f in (("FI-LN-1", "p_ln"), ("FI-FHS-1", "p_fhs"), ("ensemble", "p_ens"))}
         entry["brier_by_horizon"] = by_h
+        matched = [r for r in both if r.get("reference_probability") is not None]
+        entry["benchmark_comparison"] = {
+            "reference": "Historical touch frequency using only windows completed by origin",
+            "matched_n": len(matched),
+            **{m: summarize_binary([(r[f], r["outcome"]) for r in matched],
+                                    [r["reference_probability"] for r in matched])
+               for m, f in (("FI-LN-1", "p_ln"), ("FI-FHS-1", "p_fhs"), ("ensemble", "p_ens"))},
+        }
+        entry["benchmark_uncertainty"] = block_skill_interval(matched)
+        entry["benchmark_by_horizon"] = {
+            str(h): summarize_binary([(r["p_ens"], r["outcome"]) for r in matched if r["h"] == h],
+                                     [r["reference_probability"] for r in matched if r["h"] == h])
+            for h in sorted({r["h"] for r in matched})
+        }
         entry["calibration_ensemble"] = calibration_bins([(r["p_ens"], r["outcome"]) for r in both])
         rng = [r for r in bt["ranges"] if (segment == "all" or r["segment"] == segment) and r["ens"]]
         cov = {}

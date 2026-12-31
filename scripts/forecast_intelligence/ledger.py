@@ -8,6 +8,7 @@ hash chain and the build stops.
 from __future__ import annotations
 
 import json
+import math
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Sequence
@@ -116,7 +117,7 @@ def _closes_in_window(prices: Sequence[tuple[date, float]], start: date, end: da
     return [(d, p) for d, p in prices if start <= d <= end]
 
 
-def resolve_binary(forecast: dict[str, Any], prices: Sequence[tuple[date, float]], max_gap_days: int = 2) -> dict[str, Any] | None:
+def resolve_binary(forecast: dict[str, Any], prices: Sequence[tuple[date, float]], max_gap_days: int = 0) -> dict[str, Any] | None:
     """Resolve a daily-close touch event. Returns None while it is still open.
 
     Uses only closes dated inside [window_start, window_end]; window_start is the first full UTC day
@@ -125,12 +126,19 @@ def resolve_binary(forecast: dict[str, Any], prices: Sequence[tuple[date, float]
     ev = forecast["event"]
     start, end = parse_day(ev["window_start"]), parse_day(ev["window_end"])
     level = ev["level"]
-    closes = _closes_in_window(prices, start, end)
+    if ev['kind'] not in ('daily_close_at_or_below', 'daily_close_at_or_above'):
+        raise ValueError('unsupported binary event kind')
+    by_day = {}
+    for d, p in _closes_in_window(prices, start, end):
+        if not math.isfinite(p) or p <= 0 or (d in by_day and by_day[d] != p):
+            return {'outcome': None, 'status': 'data_gap', 'method': 'invalid or conflicting daily close'}
+        by_day[d] = p
+    closes = sorted(by_day.items())
     for d, p in closes:
         hit = p <= level if ev["kind"] == "daily_close_at_or_below" else p >= level
         if hit:
             return {"outcome": 1, "resolved_on": iso(d), "trigger_close": p, "method": "first qualifying close"}
-    if not prices or prices[-1][0] < end:
+    if not prices or max(d for d, _ in prices) < end:
         return None
     expected = (end - start).days + 1
     if expected - len(closes) > max_gap_days:
@@ -200,6 +208,7 @@ def scored_records(state: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
         if f["forecast_type"] != "binary_event" or not r or r.get("outcome") not in (0, 1):
             continue
         rows.append({"forecast_id": fid, "asset": f["asset"], "probability": f["probability"], "outcome": r["outcome"],
+                     "window_start": f["event"].get("window_start"), "window_end": f["event"].get("window_end"),
                      "horizon_days": f["event"].get("horizon_days"), "regime": f.get("regime_label"),
                      "batch_id": f.get("batch_id"), "reference_probability": f.get("reference_probability"),
                      "superseded": bool(s["superseded_by"])})

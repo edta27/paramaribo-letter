@@ -1,0 +1,122 @@
+{
+  "failures": [],
+  "fixture_date": "2026-12-31",
+  "last_complete_utc_day": "2026-12-30",
+  "note": "Free public series. Incomplete current UTC day excluded. Tests read these files and do not fetch.",
+  "ohlc_reused_from": "scripts/tail_risk_eval/fixtures/2026-12-31/",
+  "retrieved_at": "2026-12-31T12:19:46Z",
+  "series": {
+    "alternative.me:fng": {
+      "file": "fear-greed.csv",
+      "first": "2018-02-01",
+      "last": "2026-12-30",
+      "rows": 3251,
+      "status": "ok",
+      "url": "https://api.alternative.me/fng/?limit=0&format=json"
+    },
+    "defillama:stablecoins": {
+      "file": "stablecoins-defillama.csv",
+      "first": "2017-11-29",
+      "last": "2026-12-30",
+      "rows": 3319,
+      "status": "ok",
+      "url": "https://stablecoins.llama.fi/stablecoincharts/all"
+    },
+    "fred:BAMLH0A0HYM2": {
+      "file": "fred/BAMLH0A0HYM2.csv",
+      "first": "2023-12-31",
+      "last": "2026-12-29",
+      "rows": 785,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
+    },
+    "fred:CPIAUCSL": {
+      "file": "fred/CPIAUCSL.csv",
+      "first": "1947-01-01",
+      "last": "2026-11-01",
+      "rows": 958,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL"
+    },
+    "fred:DCOILWTICO": {
+      "file": "fred/DCOILWTICO.csv",
+      "first": "1986-01-02",
+      "last": "2026-12-29",
+      "rows": 9575,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO"
+    },
+    "fred:DGS10": {
+      "file": "fred/DGS10.csv",
+      "first": "1962-01-02",
+      "last": "2026-12-29",
+      "rows": 16232,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+    },
+    "fred:DSPIC96": {
+      "file": "fred/DSPIC96.csv",
+      "first": "1959-01-01",
+      "last": "2026-11-01",
+      "rows": 815,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DSPIC96"
+    },
+    "fred:DTWEXBGS": {
+      "file": "fred/DTWEXBGS.csv",
+      "first": "2006-01-02",
+      "last": "2026-12-24",
+      "rows": 5259,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+    },
+    "fred:NASDAQCOM": {
+      "file": "fred/NASDAQCOM.csv",
+      "first": "1971-02-05",
+      "last": "2026-12-30",
+      "rows": 14094,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM"
+    },
+    "fred:PCEC96": {
+      "file": "fred/PCEC96.csv",
+      "first": "2007-01-01",
+      "last": "2026-11-01",
+      "rows": 239,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEC96"
+    },
+    "fred:PSAVERT": {
+      "file": "fred/PSAVERT.csv",
+      "first": "1959-01-01",
+      "last": "2026-11-01",
+      "rows": 815,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PSAVERT"
+    },
+    "fred:SP500": {
+      "file": "fred/SP500.csv",
+      "first": "2017-01-03",
+      "last": "2026-12-30",
+      "rows": 2512,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
+    },
+    "fred:UMCSENT": {
+      "file": "fred/UMCSENT.csv",
+      "first": "1952-11-01",
+      "last": "2026-11-01",
+      "rows": 679,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT"
+    },
+    "fred:VIXCLS": {
+      "file": "fred/VIXCLS.csv",
+      "first": "1990-01-02",
+      "last": "2026-12-29",
+      "rows": 9348,
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
+    }
+  }
+}

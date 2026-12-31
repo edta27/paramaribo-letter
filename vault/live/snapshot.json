@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T03:29:54Z",
+  "updated_at": "2026-12-31T17:55:07Z",
   "mode": "auto-refresh",
   "disclaimer": "Educational quotes and EDGAR indexes only. Not advice. No trades. No email.",
   "watchlist": [
@@ -27,9 +27,21 @@
   "tickers": [
     {
       "ticker": "NVDA",
-      "updated_at": "2026-12-22T03:29:49Z",
+      "updated_at": "2026-12-31T17:55:02Z",
       "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-28",
+          "accession": "0001219888-26-000004",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-28",
+          "accession": "0001197649-26-000017",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml"
+        },
         {
           "form": "4",
           "filing_date": "2026-12-16",
@@ -47,101 +59,89 @@
           "filing_date": "2026-12-11",
           "accession": "0001588670-26-000018",
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-11",
-          "accession": "0002152188-26-000012",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000215218826000012/xslF345X06/wk-form4_1797026626.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-11",
-          "accession": "0001283854-26-000014",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "AVGO",
-      "updated_at": "2026-12-22T03:29:49Z",
+      "updated_at": "2026-12-31T17:55:02Z",
       "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001730168-26-000104",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001730168-26-000102",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001608425-26-000004",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001730168-26-000100",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml"
+        },
         {
           "form": "4",
           "filing_date": "2026-12-17",
           "accession": "0001730168-26-000098",
           "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-17",
-          "accession": "0001730168-26-000096",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000096/xslF345X06/wk-form4_1797549192.xml"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-12-16",
-          "accession": "0001730168-26-000094",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001104659-26-137886",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137886/xslF345X06/tm2632044-2_4seq1.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001104659-26-137882",
-          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "TSM",
-      "updated_at": "2026-12-22T03:29:49Z",
+      "updated_at": "2026-12-31T17:55:02Z",
       "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-28",
+          "accession": "0001046179-26-000886",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000886/xslF345X06/wk-form4_1798455682.xml"
+        },
+        {
+          "form": "6-K",
+          "filing_date": "2026-12-23",
+          "accession": "0001046179-26-000884",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001046179-26-000883",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000883/xslF345X06/wk-form4_1798023635.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0001046179-26-000882",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000882/xslF345X06/wk-form4_1798023628.xml"
+        },
         {
           "form": "6-K",
           "filing_date": "2026-12-17",
           "accession": "0001046179-26-000878",
           "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm"
-        },
-        {
-          "form": "6-K",
-          "filing_date": "2026-12-16",
-          "accession": "0001046179-26-000876",
-          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm"
-        },
-        {
-          "form": "6-K",
-          "filing_date": "2026-12-10",
-          "accession": "0001046179-26-000870",
-          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-09",
-          "accession": "0001046179-26-000868",
-          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000868/xslF345X06/wk-form4_1796816341.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-09",
-          "accession": "0001046179-26-000867",
-          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000867/xslF345X06/wk-form4_1796816335.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "AMD",
-      "updated_at": "2026-12-22T03:29:50Z",
+      "updated_at": "2026-12-31T17:55:03Z",
       "price": null,
       "filings": [
         {
@@ -179,7 +179,7 @@
     },
     {
       "ticker": "IREN",
-      "updated_at": "2026-12-22T03:29:50Z",
+      "updated_at": "2026-12-31T17:55:03Z",
       "price": null,
       "filings": [
         {
@@ -217,7 +217,7 @@
     },
     {
       "ticker": "CLSK",
-      "updated_at": "2026-12-22T03:29:50Z",
+      "updated_at": "2026-12-31T17:55:03Z",
       "price": null,
       "filings": [
         {
@@ -255,9 +255,21 @@
     },
     {
       "ticker": "WYFI",
-      "updated_at": "2026-12-22T03:29:50Z",
+      "updated_at": "2026-12-31T17:55:03Z",
       "price": null,
       "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-23",
+          "accession": "0001213900-26-132512",
+          "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/ea0316414-8k_whitefiber.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-22",
+          "accession": "0001213900-26-131969",
+          "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm"
+        },
         {
           "form": "8-K",
           "filing_date": "2026-12-02",
@@ -275,27 +287,21 @@
           "filing_date": "2026-11-10",
           "accession": "0001213900-26-118218",
           "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026118218/xslF345X06/ownership.xml"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-11-10",
-          "accession": "0001213900-26-117728",
-          "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-10",
-          "accession": "0001213900-26-117723",
-          "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117723/ea0311622-8k_whitefiber.htm"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "KEEL",
-      "updated_at": "2026-12-22T03:29:50Z",
+      "updated_at": "2026-12-31T17:55:04Z",
       "price": null,
       "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-23",
+          "accession": "0001812477-26-000059",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000059/keel-20261218.htm"
+        },
         {
           "form": "4",
           "filing_date": "2026-11-20",
@@ -319,19 +325,13 @@
           "filing_date": "2026-11-10",
           "accession": "0001812477-26-000046",
           "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000046/xslF345X06/wk-form4_1794345502.xml"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-10",
-          "accession": "0001812477-26-000045",
-          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000045/keel-20261104.htm"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "NBIS",
-      "updated_at": "2026-12-22T03:29:51Z",
+      "updated_at": "2026-12-31T17:55:04Z",
       "price": null,
       "filings": [
         {
@@ -369,7 +369,7 @@
     },
     {
       "ticker": "AAOI",
-      "updated_at": "2026-12-22T03:29:51Z",
+      "updated_at": "2026-12-31T17:55:04Z",
       "price": null,
       "filings": [
         {
@@ -407,7 +407,7 @@
     },
     {
       "ticker": "WMT",
-      "updated_at": "2026-12-22T03:29:51Z",
+      "updated_at": "2026-12-31T17:55:04Z",
       "price": null,
       "filings": [
         {
@@ -445,8 +445,8 @@
     },
     {
       "ticker": "COIN",
-      "updated_at": "2026-12-22T03:29:51Z",
-      "price": null,
+      "updated_at": "2026-12-31T17:55:05Z",
+      "price": 93.991,
       "filings": [
         {
           "form": "4",
@@ -479,18 +479,25 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185165826000005/xslF345X06/form4-11242026_041106.xml"
         }
       ],
-      "error": "quote missing"
+      "error": null,
+      "prev_close": 98.23,
+      "change": -4.239,
+      "change_pct": -4.315,
+      "currency": "USD",
+      "exchange": "NMS",
+      "volume": 4170643,
+      "quote_source": "yahoo-v8"
     },
     {
       "ticker": "SPY",
-      "updated_at": "2026-12-22T03:29:52Z",
+      "updated_at": "2026-12-31T17:55:05Z",
       "price": null,
       "filings": [],
       "error": "quote missing"
     },
     {
       "ticker": "QQQ",
-      "updated_at": "2026-12-22T03:29:52Z",
+      "updated_at": "2026-12-31T17:55:05Z",
       "price": null,
       "filings": [
         {
@@ -510,9 +517,15 @@
     },
     {
       "ticker": "DE",
-      "updated_at": "2026-12-22T03:29:52Z",
+      "updated_at": "2026-12-31T17:55:06Z",
       "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-22",
+          "accession": "0001687890-26-000010",
+          "url": "https://www.sec.gov/Archives/edgar/data/315189/000168789026000010/xslF345X06/form4-12222026_051259.xml"
+        },
         {
           "form": "8-K",
           "filing_date": "2026-12-21",
@@ -536,19 +549,13 @@
           "filing_date": "2026-12-16",
           "accession": "0001772874-26-000010",
           "url": "https://www.sec.gov/Archives/edgar/data/315189/000177287426000010/xslF345X06/form4-12162026_101252.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0002133005-26-000010",
-          "url": "https://www.sec.gov/Archives/edgar/data/315189/000213300526000010/xslF345X06/form4-12162026_101256.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "MRNA",
-      "updated_at": "2026-12-22T03:29:52Z",
+      "updated_at": "2026-12-31T17:55:06Z",
       "price": null,
       "filings": [
         {
@@ -586,8 +593,8 @@
     },
     {
       "ticker": "AMZN",
-      "updated_at": "2026-12-22T03:29:53Z",
-      "price": null,
+      "updated_at": "2026-12-31T17:55:06Z",
+      "price": 267.77,
       "filings": [
         {
           "form": "8-K",
@@ -620,11 +627,18 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
         }
       ],
-      "error": "quote missing"
+      "error": null,
+      "prev_close": 273.24,
+      "change": -5.47,
+      "change_pct": -2.002,
+      "currency": "USD",
+      "exchange": "NMS",
+      "volume": 8515526,
+      "quote_source": "yahoo-v8"
     },
     {
       "ticker": "MSFT",
-      "updated_at": "2026-12-22T03:29:53Z",
+      "updated_at": "2026-12-31T17:55:06Z",
       "price": null,
       "filings": [
         {
@@ -662,47 +676,59 @@
     },
     {
       "ticker": "GOOGL",
-      "updated_at": "2026-12-22T03:29:53Z",
+      "updated_at": "2026-12-31T17:55:07Z",
       "price": null,
       "filings": [
         {
           "form": "4",
-          "filing_date": "2026-12-17",
-          "accession": "0001193125-26-501737",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+          "filing_date": "2026-12-29",
+          "accession": "0001193125-26-513823",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
         },
         {
           "form": "4",
-          "filing_date": "2026-12-17",
-          "accession": "0001193125-26-501733",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+          "filing_date": "2026-12-29",
+          "accession": "0001193125-26-513822",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513822/xslF345X06/ownership.xml"
         },
         {
           "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001193125-26-500203",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/xslF345X06/ownership.xml"
+          "filing_date": "2026-12-29",
+          "accession": "0001193125-26-513821",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513821/xslF345X06/ownership.xml"
         },
         {
           "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001193125-26-500189",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/xslF345X06/ownership.xml"
+          "filing_date": "2026-12-29",
+          "accession": "0001193125-26-513820",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513820/xslF345X06/ownership.xml"
         },
         {
           "form": "4",
-          "filing_date": "2026-12-16",
-          "accession": "0001193125-26-500186",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
+          "filing_date": "2026-12-29",
+          "accession": "0001193125-26-513819",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513819/xslF345X06/ownership.xml"
         }
       ],
       "error": "quote missing"
     },
     {
       "ticker": "META",
-      "updated_at": "2026-12-22T03:29:53Z",
-      "price": 722.49,
+      "updated_at": "2026-12-31T17:55:07Z",
+      "price": null,
       "filings": [
+        {
+          "form": "4",
+          "filing_date": "2026-12-30",
+          "accession": "0000950103-26-020033",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/xslF345X06/ownership.xml"
+        },
+        {
+          "form": "4",
+          "filing_date": "2026-12-23",
+          "accession": "0000950103-26-019780",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/xslF345X06/ownership.xml"
+        },
         {
           "form": "4",
           "filing_date": "2026-12-16",
@@ -720,28 +746,9 @@
           "filing_date": "2026-12-08",
           "accession": "0001628280-26-077948",
           "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-12-02",
-          "accession": "0000950103-26-018755",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml"
-        },
-        {
-          "form": "4",
-          "filing_date": "2026-11-25",
-          "accession": "0000950103-26-018246",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018246/xslF345X06/ownership.xml"
         }
       ],
-      "error": null,
-      "prev_close": 659.14,
-      "change": 63.35,
-      "change_pct": 9.611,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 14037096,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     }
   ],
   "flags": [
@@ -751,6 +758,22 @@
       "tag": "BIN",
       "text": "quote missing",
       "severity": 2
+    },
+    {
+      "ticker": "NVDA",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-28",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml"
+    },
+    {
+      "ticker": "NVDA",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-28",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml"
     },
     {
       "ticker": "NVDA",
@@ -777,27 +800,43 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml"
     },
     {
-      "ticker": "NVDA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-11",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000215218826000012/xslF345X06/wk-form4_1797026626.xml"
-    },
-    {
-      "ticker": "NVDA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-11",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/xslF345X06/wk-form4_1797026567.xml"
-    },
-    {
       "ticker": "AVGO",
       "lane": "quotes",
       "tag": "BIN",
       "text": "quote missing",
       "severity": 2
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml"
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml"
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml"
+    },
+    {
+      "ticker": "AVGO",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml"
     },
     {
       "ticker": "AVGO",
@@ -808,38 +847,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
     },
     {
-      "ticker": "AVGO",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-17",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000096/xslF345X06/wk-form4_1797549192.xml"
-    },
-    {
-      "ticker": "AVGO",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "10-K 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
-    },
-    {
-      "ticker": "AVGO",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137886/xslF345X06/tm2632044-2_4seq1.xml"
-    },
-    {
-      "ticker": "AVGO",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926137882/xslF345X06/tm2632044-1_4seq1.xml"
-    },
-    {
       "ticker": "TSM",
       "lane": "quotes",
       "tag": "BIN",
@@ -849,42 +856,42 @@
     {
       "ticker": "TSM",
       "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-28",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000886/xslF345X06/wk-form4_1798455682.xml"
+    },
+    {
+      "ticker": "TSM",
+      "lane": "filings",
+      "tag": "FLAG",
+      "text": "6-K 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm"
+    },
+    {
+      "ticker": "TSM",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000883/xslF345X06/wk-form4_1798023635.xml"
+    },
+    {
+      "ticker": "TSM",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000882/xslF345X06/wk-form4_1798023628.xml"
+    },
+    {
+      "ticker": "TSM",
+      "lane": "filings",
       "tag": "FLAG",
       "text": "6-K 2026-12-17",
       "severity": 3,
       "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm"
-    },
-    {
-      "ticker": "TSM",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "6-K 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm"
-    },
-    {
-      "ticker": "TSM",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "6-K 2026-12-10",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
-    },
-    {
-      "ticker": "TSM",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-09",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000868/xslF345X06/wk-form4_1796816341.xml"
-    },
-    {
-      "ticker": "TSM",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-09",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000867/xslF345X06/wk-form4_1796816335.xml"
     },
     {
       "ticker": "AMD",
@@ -926,14 +933,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/xslF345X06/wk-form4_1797369095.xml"
     },
     {
-      "ticker": "AMD",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "8-K 2026-12-08",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
-    },
-    {
       "ticker": "IREN",
       "lane": "quotes",
       "tag": "BIN",
@@ -948,38 +947,6 @@
       "severity": 2
     },
     {
-      "ticker": "CLSK",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488683/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "CLSK",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488682/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "CLSK",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488680/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "CLSK",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488678/xslF345X06/ownership.xml"
-    },
-    {
       "ticker": "WYFI",
       "lane": "quotes",
       "tag": "BIN",
@@ -990,9 +957,17 @@
       "ticker": "WYFI",
       "lane": "filings",
       "tag": "FLAG",
-      "text": "8-K 2026-12-02",
+      "text": "8-K 2026-12-23",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026126093/ea0314198-8k_whitefiber.htm"
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/ea0316414-8k_whitefiber.htm"
+    },
+    {
+      "ticker": "WYFI",
+      "lane": "filings",
+      "tag": "FLAG",
+      "text": "8-K 2026-12-22",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm"
     },
     {
       "ticker": "KEEL",
@@ -1002,27 +977,19 @@
       "severity": 2
     },
     {
+      "ticker": "KEEL",
+      "lane": "filings",
+      "tag": "FLAG",
+      "text": "8-K 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000059/keel-20261218.htm"
+    },
+    {
       "ticker": "NBIS",
       "lane": "quotes",
       "tag": "BIN",
       "text": "quote missing",
       "severity": 2
-    },
-    {
-      "ticker": "NBIS",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000160/xslF345X06/form4.xml"
-    },
-    {
-      "ticker": "NBIS",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000158/xslF345X06/form4.xml"
     },
     {
       "ticker": "AAOI",
@@ -1071,34 +1038,10 @@
       "url": "https://www.sec.gov/Archives/edgar/data/104169/000169673726000024/xslF345X06/wk-form4_1797632469.xml"
     },
     {
-      "ticker": "WMT",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/104169/000157929926000031/xslF345X06/wk-form4_1796335073.xml"
-    },
-    {
-      "ticker": "WMT",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/104169/000211030426000026/xslF345X06/wk-form4_1796335067.xml"
-    },
-    {
-      "ticker": "WMT",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/104169/000211064326000024/xslF345X06/wk-form4_1796335061.xml"
-    },
-    {
       "ticker": "COIN",
       "lane": "quotes",
-      "tag": "BIN",
-      "text": "quote missing",
+      "tag": "FLAG",
+      "text": "93.991 (-4.32%)",
       "severity": 2
     },
     {
@@ -1133,6 +1076,14 @@
     {
       "ticker": "DE",
       "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-22",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/315189/000168789026000010/xslF345X06/form4-12222026_051259.xml"
+    },
+    {
+      "ticker": "DE",
+      "lane": "filings",
       "tag": "FLAG",
       "text": "8-K 2026-12-21",
       "severity": 3,
@@ -1163,14 +1114,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/315189/000177287426000010/xslF345X06/form4-12162026_101252.xml"
     },
     {
-      "ticker": "DE",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-16",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/315189/000213300526000010/xslF345X06/form4-12162026_101256.xml"
-    },
-    {
       "ticker": "MRNA",
       "lane": "quotes",
       "tag": "BIN",
@@ -1186,59 +1129,11 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000230/xslF345X06/form4.xml"
     },
     {
-      "ticker": "MRNA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-08",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000228/xslF345X06/form4.xml"
-    },
-    {
-      "ticker": "MRNA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-08",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000226/xslF345X06/form4.xml"
-    },
-    {
-      "ticker": "MRNA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000119312526488627/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "MRNA",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000224/xslF345X06/form4.xml"
-    },
-    {
       "ticker": "AMZN",
       "lane": "quotes",
-      "tag": "BIN",
-      "text": "quote missing",
-      "severity": 2
-    },
-    {
-      "ticker": "AMZN",
-      "lane": "filings",
       "tag": "FLAG",
-      "text": "8-K 2026-12-04",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm"
-    },
-    {
-      "ticker": "AMZN",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-03",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000060/xslF345X06/wk-form4_1796333012.xml"
+      "text": "267.77 (-2.00%)",
+      "severity": 2
     },
     {
       "ticker": "MSFT",
@@ -1298,48 +1193,64 @@
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
-      "text": "4 2026-12-17",
+      "text": "4 2026-12-29",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
     },
     {
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
-      "text": "4 2026-12-17",
+      "text": "4 2026-12-29",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513822/xslF345X06/ownership.xml"
     },
     {
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
-      "text": "4 2026-12-16",
+      "text": "4 2026-12-29",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/xslF345X06/ownership.xml"
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513821/xslF345X06/ownership.xml"
     },
     {
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
-      "text": "4 2026-12-16",
+      "text": "4 2026-12-29",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/xslF345X06/ownership.xml"
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513820/xslF345X06/ownership.xml"
     },
     {
       "ticker": "GOOGL",
       "lane": "filings",
       "tag": "ALPHA",
-      "text": "4 2026-12-16",
+      "text": "4 2026-12-29",
       "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513819/xslF345X06/ownership.xml"
     },
     {
       "ticker": "META",
       "lane": "quotes",
+      "tag": "BIN",
+      "text": "quote missing",
+      "severity": 2
+    },
+    {
+      "ticker": "META",
+      "lane": "filings",
       "tag": "ALPHA",
-      "text": "722.49 (+9.61%)",
-      "severity": 4
+      "text": "4 2026-12-30",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/xslF345X06/ownership.xml"
+    },
+    {
+      "ticker": "META",
+      "lane": "filings",
+      "tag": "ALPHA",
+      "text": "4 2026-12-23",
+      "severity": 3,
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/xslF345X06/ownership.xml"
     },
     {
       "ticker": "META",
@@ -1348,36 +1259,12 @@
       "text": "4 2026-12-16",
       "severity": 3,
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019375/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "META",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-09",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/xslF345X06/ownership.xml"
-    },
-    {
-      "ticker": "META",
-      "lane": "filings",
-      "tag": "FLAG",
-      "text": "8-K 2026-12-08",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
-    },
-    {
-      "ticker": "META",
-      "lane": "filings",
-      "tag": "ALPHA",
-      "text": "4 2026-12-02",
-      "severity": 3,
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018755/xslF345X06/ownership.xml"
     }
   ],
   "stats": {
     "tickers": 20,
-    "ok_quotes": 1,
+    "ok_quotes": 2,
     "filings_read": 92,
-    "errors": 19
+    "errors": 18
   }
 }

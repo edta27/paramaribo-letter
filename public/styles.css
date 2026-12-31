@@ -1128,6 +1128,46 @@ pre.note {
 }
 .charts-page .feed-head { align-items: flex-end; margin-bottom: 14px; }
 .charts-page .feed-head h1 { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); }
+.chart-intro {
+  max-width: 78ch;
+  margin: 0 0 18px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.chart-explainer-copy {
+  max-width: 87ch;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.chart-explainer-copy p { margin: 0 0 12px; }
+.chart-explainer-copy a { color: var(--text-2); text-underline-offset: 3px; }
+.glassnode-reference-intro,
+.glassnode-reference-note { color: var(--mute); font-size: 13px; line-height: 1.6; }
+.glassnode-reference-intro { margin: 0 0 16px; }
+.glassnode-reference-note { margin: 12px 0 0; font-size: 12px; }
+.glassnode-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.glassnode-reference-grid li {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--raised);
+}
+.glassnode-reference-grid h3 { font-size: 16px; line-height: 1.45; margin: 0 0 8px; }
+.glassnode-reference-grid h3 a { color: var(--text); text-underline-offset: 3px; }
+.glassnode-reference-grid h3 a:hover,
+.glassnode-reference-grid h3 a:focus-visible { color: var(--accent); }
+.glassnode-reference-grid p { color: var(--mute); font-size: 13px; line-height: 1.6; margin: 0; }
+
 .chart-live-dot {
   display: inline-block;
   width: 7px;
@@ -1359,6 +1399,16 @@ pre.note {
 .chart-fit:focus-visible { border-color: var(--accent); color: var(--text); }
 .lwc-chart { width: 100%; height: 290px; position: relative; }
 .chart-brief--wide .lwc-chart { height: 320px; }
+.chart-category-axis {
+  display: grid;
+  list-style: none;
+  margin: 4px 52px 0 0;
+  padding: 0;
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
 .chart-crosshair-readout { min-height: 18px; margin: 8px 0 0; color: var(--mute); font-size: 12px; line-height: 1.45; }
 .chart-crosshair-readout strong { color: var(--text-2); }
 .chart-data-table { margin-top: 8px; border-top: 1px solid var(--stroke-subtle); padding-top: 8px; }

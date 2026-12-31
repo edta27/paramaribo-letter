@@ -1,37 +1,37 @@
 {
   "ticker": "GOOGL",
-  "updated_at": "2026-12-22T03:29:53Z",
+  "updated_at": "2026-12-31T17:55:07Z",
   "price": null,
   "filings": [
     {
       "form": "4",
-      "filing_date": "2026-12-17",
-      "accession": "0001193125-26-501737",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501737/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-29",
+      "accession": "0001193125-26-513823",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-12-17",
-      "accession": "0001193125-26-501733",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526501733/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-29",
+      "accession": "0001193125-26-513822",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513822/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500203",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-29",
+      "accession": "0001193125-26-513821",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513821/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500189",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-29",
+      "accession": "0001193125-26-513820",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513820/xslF345X06/ownership.xml"
     },
     {
       "form": "4",
-      "filing_date": "2026-12-16",
-      "accession": "0001193125-26-500186",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
+      "filing_date": "2026-12-29",
+      "accession": "0001193125-26-513819",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513819/xslF345X06/ownership.xml"
     }
   ],
   "error": "quote missing"

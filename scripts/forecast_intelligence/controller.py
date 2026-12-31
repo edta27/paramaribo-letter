@@ -242,16 +242,28 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
         m = macro.get(key) or {}
         obs.append(Observation(f"emily:{key}", metric, label, m.get("value"), "index" if key == "dollar" else "USD", "fred",
                                m.get("date"), e_at, cadence=cadence, family="macro"))
+    btc_daily_cg = dict((cg.get("BTC") or {}).get("price") or [])
     if btc:
         last_day, last_px = btc[-1]
-        obs.append(Observation("coinmetrics:btc_close", "btc_price_usd", "BTC daily close (Coin Metrics reference rate)", last_px, "USD",
-                               "coinmetrics", sources.coinmetrics_observed_at(last_day), (manifest.get("coinmetrics:btc") or {}).get("retrieved_at"),
+        close_at = sources.coinmetrics_observed_at(last_day)
+        obs.append(Observation("coinmetrics:btc_close", "btc_daily_close_usd", "BTC daily close (Coin Metrics reference rate)", last_px, "USD",
+                               "coinmetrics", close_at, (manifest.get("coinmetrics:btc") or {}).get("retrieved_at"),
                                cadence="crypto_24x7", family="btc_price", required=True,
                                url="https://docs.coinmetrics.io/api/v4/"))
+        # Same UTC day only. A later live print is not a substitute for this close.
+        cg_close = btc_daily_cg.get(last_day)
+        obs.append(Observation("coingecko:btc_daily", "btc_daily_close_usd", "BTC daily close (CoinGecko 00:00 UTC)",
+                               cg_close, "USD", "coingecko", close_at if cg_close is not None else None,
+                               (manifest.get("coingecko:bitcoin") or {}).get("retrieved_at"),
+                               cadence="crypto_24x7", family="btc_price",
+                               note=None if cg_close is not None else f"no CoinGecko daily close for {iso(last_day)}"))
     else:
-        obs.append(Observation("coinmetrics:btc_close", "btc_price_usd", "BTC daily close (Coin Metrics reference rate)", None, "USD",
+        obs.append(Observation("coinmetrics:btc_close", "btc_daily_close_usd", "BTC daily close (Coin Metrics reference rate)", None, "USD",
                                "coinmetrics", None, None, cadence="crypto_24x7", family="btc_price", required=True,
                                note=(manifest.get("coinmetrics:btc") or {}).get("error") or "not fetched yet"))
+        obs.append(Observation("coingecko:btc_daily", "btc_daily_close_usd", "BTC daily close (CoinGecko 00:00 UTC)",
+                               None, "USD", "coingecko", None, None, cadence="crypto_24x7", family="btc_price",
+                               note="Coin Metrics BTC series missing; daily close corroboration withheld"))
     if mvrv:
         obs.append(Observation("coinmetrics:mvrv", "btc_mvrv", "BTC MVRV (Coin Metrics)", mvrv[-1][1], "ratio", "coinmetrics",
                                sources.coinmetrics_observed_at(mvrv[-1][0]), None, cadence="crypto_24x7", family="valuation"))
@@ -419,7 +431,7 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
                                 for k, v in crypto_stress.LIQUIDITY_CONDITIONS.items()}
 
     # ---------------- Controller draft → Challenger → dispositions
-    ref_check = evidence.reference_check(report, "coinmetrics:btc_close")
+    ref_check = evidence.reference_check(report, "coinmetrics:btc_close", require_peer=True)
     tech_ind = {"rsi14": tech.get("rsi14")} if tech.get("available") else {}
     indicators = {"fear_greed": btc_features["fear_greed"], "mvrv": btc_features["mvrv"], "funding_pct": btc_features["funding_pct"],
                   "oi_change_7d_pct": btc_features["oi_change_7d_pct"], "stablecoin_7d_pct": btc_features["stablecoin_7d_pct"],
@@ -577,7 +589,7 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
         if not f.get("available"):
             continue
         ref_id = "coinmetrics:btc_close" if sym == "BTC" else "coingecko:pengu_daily"
-        rc = evidence.reference_check(report, ref_id)
+        rc = evidence.reference_check(report, ref_id, require_peer=(sym == "BTC"))
         if blocked or not rc["ok"]:
             continue
         batch_id = f"FI-{iso_week_id(now)}-{sym}"
@@ -653,7 +665,7 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
         "by_regime": scoring.group_scores(scored, "regime"),
         "by_horizon": scoring.group_scores(scored, "horizon_days"),
         "calibration": scoring.calibration_bins(pairs),
-        "calibration_status": scoring.calibration_status(len(scored), len(batches)),
+        "calibration_status": scoring.calibration_status(len(scored), len(batches), scoring.nonoverlapping_batches(scored)),
         "price_range": {"n": len(ranges_res),
                         "median_abs_log_error": sorted(r["abs_log_error_median"] for r in ranges_res)[len(ranges_res) // 2] if ranges_res else None,
                         "inside_50": sum(1 for r in ranges_res if r.get("inside_50")) / len(ranges_res) if ranges_res else None,

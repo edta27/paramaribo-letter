@@ -60,7 +60,8 @@ jobs:
         run: |
           git config user.name "forecast-intelligence-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/forecast-intelligence.json public/forecast-ledger.json research/forecast-intelligence
+          python3 scripts/build_feeds.py
+          git add public/forecast-intelligence.json public/forecast-ledger.json public/forecast-intelligence.html public/llms.txt public/llms-full.txt public/sitemap.xml public/feed.xml research/forecast-intelligence
           if git diff --staged --quiet; then
             echo "No Forecast Intelligence changes"
             exit 0

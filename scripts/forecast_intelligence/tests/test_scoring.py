@@ -32,9 +32,19 @@ class ScoringTests(unittest.TestCase):
     def test_no_calibration_claim_on_small_samples(self):
         st = scoring.calibration_status(2, 2)
         self.assertFalse(st["calibration_claim_allowed"])
-        self.assertIn("Not calibrated", st["statement"])
+        self.assertIn("Not established", st["statement"])
         self.assertFalse(scoring.calibration_status(500, 5)["calibration_claim_allowed"])
-        self.assertTrue(scoring.calibration_status(60, 25)["calibration_claim_allowed"])
+        self.assertFalse(scoring.calibration_status(60, 25, 20)["calibration_claim_allowed"])
+        self.assertTrue(scoring.calibration_status(60, 25, 20)["sample_threshold_met"])
+
+    def test_nonoverlapping_batches(self):
+        rows = [{"batch_id": b, "window_start": a, "window_end": z} for b, a, z in [
+            ("A", "2026-01-01", "2026-03-31"), ("B", "2026-01-08", "2026-04-07"),
+            ("C", "2026-04-01", "2026-06-30"), ("D", "2026-04-01", "2026-06-30")]]
+        self.assertEqual(scoring.nonoverlapping_batches(rows), 2)
+        # Incomplete metadata invalidates the entire batch conservatively.
+        self.assertEqual(scoring.nonoverlapping_batches(rows + [{"batch_id": "A"}]), 1)
+        self.assertEqual(scoring.nonoverlapping_batches(rows + [{"batch_id": "E"}]), 2)
 
     def test_interval_and_range_errors(self):
         self.assertAlmostEqual(scoring.interval_score(90, 110, 100, 0.1), math.log(110) - math.log(90))
@@ -50,6 +60,16 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(scoring.timing_error(20, None)["status"], "censored")
         self.assertEqual(scoring.timing_error(20, 25)["error_days"], 5)
         self.assertEqual(scoring.timing_error(None, 25)["status"], "no prediction")
+
+    def test_block_skill_interval(self):
+        rows = [{"origin": i, "reference_probability": .5, "p_ens": .8, "outcome": 1}
+                for i in range(120)]
+        self.assertFalse(scoring.block_skill_interval(rows[:20])["available"])
+        result = scoring.block_skill_interval(rows)
+        self.assertTrue(result["available"])
+        for bound in result["brier_improvement_ci95"]:
+            self.assertAlmostEqual(bound, .21)
+        self.assertEqual(result, scoring.block_skill_interval(rows))
 
     def test_wilson(self):
         lo, hi = scoring.wilson(5, 10)

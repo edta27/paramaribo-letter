@@ -28,6 +28,8 @@
       ${item("/#feed", "feed", "Research")}
       ${item("/topics", "topics", "Topics")}
       ${item("/charts", "charts", "Charts")}
+      ${item("/forecast-intelligence", "forecast", "Forecast intelligence")}
+      ${item("/research-standards", "standards", "Research standards")}
       ${item("/cases", "cases", "Case studies")}
       ${item("/emily", "emily", "Emily")}
       ${item("/agents", "agents", "Agents")}

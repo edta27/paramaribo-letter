@@ -1,5 +1,7 @@
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from forecast_intelligence import evidence
 from forecast_intelligence.common import Observation, iso
@@ -105,6 +107,104 @@ class ReportTests(unittest.TestCase):
         rep = evidence.verify([ob("ref", "btc_price_usd", 100.0, "coinmetrics", 60, cadence="crypto_24x7")], NOW)
         self.assertFalse(evidence.reference_check(rep, "ref")["ok"])
         self.assertFalse(evidence.reference_check(rep, "nope")["ok"])
+
+
+class ReferencePriceAlignmentTests(unittest.TestCase):
+    """Recorded 2026-12-31 CH-01 snapshot: daily close versus later live prints."""
+
+    FIXTURE = json.loads((Path(__file__).with_name("fixtures") / "ch01_2026-12-31.json").read_text())
+    AS_OF = datetime(2026, 12, 31, 1, 22, 35, tzinfo=timezone.utc)
+
+    def _obs(self, oid, metric, value, source, observed_at, cadence="crypto_24x7"):
+        return Observation(oid, metric, oid, value, "USD", source, observed_at, cadence=cadence, required=(oid == "coinmetrics:btc_close"))
+
+    def test_tolerances_are_unchanged(self):
+        self.assertEqual(evidence.CORROBORATION_RULES["btc_price_usd"], [(12, 0.03), (36, 0.06)])
+        self.assertEqual(evidence.CORROBORATION_RULES["btc_daily_close_usd"], [(12, 0.03), (36, 0.06)])
+
+    def test_recorded_live_vs_close_mismatch_is_not_a_daily_close_conflict(self):
+        fx = self.FIXTURE
+        close = fx["coinmetrics_priceusd"]
+        peer = fx["coingecko_daily_close"]
+        live = fx["live_prints"]
+        # Reproduce the published bug: close and live prints share one metric.
+        mixed = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_price_usd", close["value"], "coinmetrics", close["observed_at"]),
+            self._obs("coingecko:btc", "btc_price_usd", live["coingecko"]["value"], "coingecko", live["coingecko"]["observed_at"]),
+            self._obs("emily:btc_price", "btc_price_usd", live["emily_coinpaprika"]["value"], "coinpaprika", live["emily_coinpaprika"]["observed_at"]),
+            self._obs("okx:btc_mid", "btc_price_usd", live["okx_mid"]["value"], "okx", live["okx_mid"]["observed_at"]),
+        ], self.AS_OF)
+        self.assertEqual(mixed["corroboration"]["btc_price_usd"]["status"], "conflict")
+        mixed_ref = evidence.reference_check(mixed, "coinmetrics:btc_close")
+        self.assertFalse(mixed_ref["ok"])
+        self.assertIn("conflicts with another source", mixed_ref["reason"])
+
+        aligned = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_daily_close_usd", close["value"], "coinmetrics", close["observed_at"]),
+            self._obs("coingecko:btc_daily", "btc_daily_close_usd", peer["value"], "coingecko", close["observed_at"]),
+            self._obs("coingecko:btc", "btc_price_usd", live["coingecko"]["value"], "coingecko", live["coingecko"]["observed_at"]),
+            self._obs("emily:btc_price", "btc_price_usd", live["emily_coinpaprika"]["value"], "coinpaprika", live["emily_coinpaprika"]["observed_at"]),
+            self._obs("okx:btc_mid", "btc_price_usd", live["okx_mid"]["value"], "okx", live["okx_mid"]["observed_at"]),
+        ], self.AS_OF)
+        self.assertEqual(aligned["corroboration"]["btc_daily_close_usd"]["status"], "corroborated")
+        self.assertEqual(aligned["corroboration"]["btc_price_usd"]["status"], "partially_corroborated")
+        ref = evidence.reference_check(aligned, "coinmetrics:btc_close", require_peer=True)
+        self.assertTrue(ref["ok"], ref["reason"])
+        daily_div = abs(close["value"] - peer["value"]) / max(close["value"], peer["value"])
+        self.assertLess(daily_div, 0.03)
+
+    def test_true_daily_close_conflict_still_blocks(self):
+        fx = self.FIXTURE
+        close = fx["coinmetrics_priceusd"]
+        disagree = close["value"] * 1.05
+        rep = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_daily_close_usd", close["value"], "coinmetrics", close["observed_at"]),
+            self._obs("coingecko:btc_daily", "btc_daily_close_usd", disagree, "coingecko", close["observed_at"]),
+        ], self.AS_OF)
+        self.assertEqual(rep["corroboration"]["btc_daily_close_usd"]["status"], "conflict")
+        ref = evidence.reference_check(rep, "coinmetrics:btc_close", require_peer=True)
+        self.assertFalse(ref["ok"])
+        self.assertIn("conflicts with another source", ref["reason"])
+        self.assertIn("tolerance 0.03", ref["reason"])
+        self.assertIn("coinmetrics:btc_close=", ref["reason"])
+        self.assertIn("coingecko:btc_daily=", ref["reason"])
+        self.assertEqual(ref["comparisons"][0]["tolerance"], 0.03)
+
+    def test_stale_or_missing_reference_fails_closed(self):
+        close = self.FIXTURE["coinmetrics_priceusd"]
+        delayed_at = iso(self.AS_OF - timedelta(hours=60))
+        delayed = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_daily_close_usd", close["value"], "coinmetrics", delayed_at),
+            self._obs("coingecko:btc_daily", "btc_daily_close_usd", close["value"], "coingecko", delayed_at),
+        ], self.AS_OF)
+        delayed_ref = evidence.reference_check(delayed, "coinmetrics:btc_close", require_peer=True)
+        self.assertFalse(delayed_ref["ok"])
+        self.assertEqual(delayed_ref["freshness"], "delayed")
+
+        stale_at = iso(self.AS_OF - timedelta(hours=80))
+        stale = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_daily_close_usd", close["value"], "coinmetrics", stale_at),
+            self._obs("coingecko:btc_daily", "btc_daily_close_usd", close["value"], "coingecko", stale_at),
+        ], self.AS_OF)
+        stale_ref = evidence.reference_check(stale, "coinmetrics:btc_close", require_peer=True)
+        self.assertFalse(stale_ref["ok"])
+        self.assertEqual(stale_ref["freshness"], "stale")
+
+        missing = evidence.verify([
+            Observation("coinmetrics:btc_close", "btc_daily_close_usd", "close", None, "USD", "coinmetrics", None,
+                        cadence="crypto_24x7", required=True),
+        ], self.AS_OF)
+        missing_ref = evidence.reference_check(missing, "coinmetrics:btc_close", require_peer=True)
+        self.assertFalse(missing_ref["ok"])
+        self.assertIn("missing", missing_ref["reason"])
+
+        no_peer = evidence.verify([
+            self._obs("coinmetrics:btc_close", "btc_daily_close_usd", close["value"], "coinmetrics", close["observed_at"]),
+            Observation("coingecko:btc_daily", "btc_daily_close_usd", "peer", None, "USD", "coingecko", None, cadence="crypto_24x7"),
+        ], self.AS_OF)
+        peer_ref = evidence.reference_check(no_peer, "coinmetrics:btc_close", require_peer=True)
+        self.assertFalse(peer_ref["ok"])
+        self.assertIn("no comparable same-day daily close", peer_ref["reason"])
 
 
 if __name__ == "__main__":

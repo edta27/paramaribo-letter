@@ -368,6 +368,8 @@ def walk_forward(series: Sequence[tuple[date, float]], start: date = date(2014, 
             future = pm.prices[t + 1:t + h + 1]
             fmin, fmax, end = min(future), max(future), pm.prices[t + h]
             segment = "holdout" if pm.dates[t] >= holdout_start else "development"
+            if segment == "development" and pm.dates[t + h] >= holdout_start:
+                continue  # purge development outcomes crossing the holdout boundary
             for ratio in DOWN_LEVELS + UP_LEVELS:
                 level = spot * ratio
                 p_ln = pm.ln_touch(spot, level, sigma, h)
@@ -382,7 +384,8 @@ def walk_forward(series: Sequence[tuple[date, float]], start: date = date(2014, 
                 outcome = (fmin <= level) if ratio < 1 else (fmax >= level)
                 rows.append({"origin": pm.dates[t], "h": h, "ratio": ratio, "p_ln": p_ln, "p_fhs": p_fhs,
                              "p_ens": (p_ln + p_fhs) / 2 if p_fhs is not None else None,
-                             "outcome": 1 if outcome else 0, "segment": segment})
+                             "outcome": 1 if outcome else 0, "segment": segment,
+                             "reference_probability": pm.climatology_touch(t, h, ratio)})
             ln_q = {q: pm.ln_quantile(spot, sigma, h, q) for q in (0.05, 0.25, 0.5, 0.75, 0.95)}
             fhs_q = ({q: spot * math.exp(s_e * percentile(pool[h], q)) for q in ln_q} if n_w >= min_fhs_windows else None)
             ens_q = {q: math.exp((math.log(ln_q[q]) + math.log(fhs_q[q])) / 2) for q in ln_q} if fhs_q else None

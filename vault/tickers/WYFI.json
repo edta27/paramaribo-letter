@@ -1,8 +1,20 @@
 {
   "ticker": "WYFI",
-  "updated_at": "2026-12-22T03:29:50Z",
+  "updated_at": "2026-12-31T17:55:03Z",
   "price": null,
   "filings": [
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-23",
+      "accession": "0001213900-26-132512",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132512/ea0316414-8k_whitefiber.htm"
+    },
+    {
+      "form": "8-K",
+      "filing_date": "2026-12-22",
+      "accession": "0001213900-26-131969",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm"
+    },
     {
       "form": "8-K",
       "filing_date": "2026-12-02",
@@ -20,18 +32,6 @@
       "filing_date": "2026-11-10",
       "accession": "0001213900-26-118218",
       "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026118218/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "10-Q",
-      "filing_date": "2026-11-10",
-      "accession": "0001213900-26-117728",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm"
-    },
-    {
-      "form": "8-K",
-      "filing_date": "2026-11-10",
-      "accession": "0001213900-26-117723",
-      "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117723/ea0311622-8k_whitefiber.htm"
     }
   ],
   "error": "quote missing"
