@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-VERSION = "2.1"
+VERSION = "2.2"
 BASE = os.environ.get("BASE_URL", "https://data.binance.vision/data")
 END = date.fromisoformat(os.environ["END"]) if "END" in os.environ else \
     datetime.now(timezone.utc).date() - timedelta(days=1)
@@ -168,6 +168,57 @@ def text(t):
     return t.dt.strftime("%Y-%m-%d %H:%M:%S")
 
 
+def last_positive_volume_index(volume):
+    """Index of the last candle with volume > 0, or None when nothing traded."""
+    traded = np.flatnonzero(np.asarray(volume, dtype=float) > 0)
+    return int(traded[-1]) if len(traded) else None
+
+
+def frozen_candle_count(n_rows, last_trade, tf):
+    """Zero-volume candles after the last trade. No trades means every candle is frozen."""
+    if n_rows <= 0:
+        return 0
+    if last_trade is None:
+        return int(n_rows)
+    frozen = int(n_rows) - 1 - int(last_trade)
+    if frozen * STEP[tf] < 86400:
+        return 0
+    return frozen
+
+
+def format_utc_iso(t):
+    """ISO 8601 UTC timestamp, or empty when there was no trade."""
+    if t is None or pd.isna(t):
+        return ""
+    ts = pd.Timestamp(t)
+    ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+    return ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def last_trade_cutoff(last_trade_utc):
+    """Parse last_trade_utc. Date-only values keep the whole UTC day."""
+    if last_trade_utc is None or pd.isna(last_trade_utc):
+        return None
+    raw = str(last_trade_utc).strip()
+    if not raw or raw.lower() in {"nan", "none", "nat", "<na>"}:
+        return None
+    ts = pd.to_datetime(raw, utc=True)
+    if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
+        return ts + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
+    return ts
+
+
+def trim_after_last_trade(df, last_trade_utc, time_col="time_utc"):
+    """Keep candles at or before last_trade_utc. Empty last_trade_utc means no trades."""
+    if df is None:
+        return df
+    cutoff = last_trade_cutoff(last_trade_utc)
+    if cutoff is None or len(df) == 0:
+        return df.iloc[0:0].copy()
+    times = pd.to_datetime(df[time_col], utc=True)
+    return df.loc[times <= cutoff].copy()
+
+
 # ---------- candles ----------
 
 def candle_files(market, sym, tf, first):
@@ -283,12 +334,10 @@ def candles(market, sym, tf, first, group):
 
     # After a delisting the archive can keep repeating the last price with no trades.
     # Those rows are kept but counted, so a stopped coin isn't mistaken for a calm one.
-    traded = np.flatnonzero(df.volume.to_numpy() > 0)
-    last_trade = traded[-1] if len(traded) else 0
-    frozen = len(df) - 1 - last_trade
-    if frozen * STEP[tf] < 86400:
-        frozen = 0
-    ended = bool(frozen) or df.t.iloc[-1].date() < END - timedelta(days=7)
+    last_trade = last_positive_volume_index(df.volume)
+    frozen = frozen_candle_count(len(df), last_trade, tf)
+    last_trade_utc = format_utc_iso(df.t.iloc[last_trade]) if last_trade is not None else ""
+    ended = bool(frozen) or last_trade is None or df.t.iloc[-1].date() < END - timedelta(days=7)
     status = "INCOMPLETE" if broken else \
         "REVIEW" if (n_missing or conflicts or unreadable or misaligned or frozen or impossible.any()) else "OK"
     summary.append({"dataset": name, "status": status, "rows": len(df), "first_utc": f"{df.t.iloc[0]:%Y-%m-%d %H:%M}",
@@ -303,7 +352,9 @@ def candles(market, sym, tf, first, group):
         peak = df.high.idxmax()
         after = df.low[peak:].min()
         outcomes.append({"dataset": name, "first_utc": f"{df.t.iloc[0]:%Y-%m-%d}", "last_utc": f"{df.t.iloc[-1]:%Y-%m-%d}",
-                         "last_trade_utc": f"{df.t[last_trade]:%Y-%m-%d}", "stopped_trading": ended, "peak_utc": f"{df.t[peak]:%Y-%m-%d}", "peak_high": df.high[peak],
+                         "last_trade_utc": last_trade_utc, "stopped_trading": ended,
+                         "data_stops_early": ended,  # deprecated alias of stopped_trading
+                         "peak_utc": f"{df.t[peak]:%Y-%m-%d}", "peak_high": df.high[peak],
                          "last_close": df.close.iloc[-1],
                          "drop_peak_to_low_pct": round((after / df.high[peak] - 1) * 100, 1),
                          "drop_peak_to_last_pct": round((df.close.iloc[-1] / df.high[peak] - 1) * 100, 1),
@@ -425,14 +476,17 @@ def write_reports():
     if len(o):
         lines += [f"- {len(o)} datasets; {int(o.fell_90pct_or_more.sum())} fell 90% or more from peak",
                   "- Stopped trading (delisted, renamed or moved): " +
-                  (", ".join(f"{r.dataset} ({r.last_trade_utc})" for r in o[o.stopped_trading].itertuples()) or "none")]
+                  (", ".join(
+                      f"{r.dataset} ({r.last_trade_utc if str(r.last_trade_utc).strip() else 'no trades'})"
+                      for r in o[o.stopped_trading].itertuples()) or "none")]
     lines += ["", "## Known limits", "",
               "- Binance only. Coins that failed before Binance listed them are not here, so survivorship bias is reduced, not removed.",
               "- A coin's history starts at its Binance listing, not its launch.",
               "- Binance's BTC history starts in August 2017.",
               "- The coin list was picked by hand.",
               "- Volume is Binance's own, not the whole market's.",
-              "- Some delisted contracts keep repeating their last price with no volume. Drop candles after last_trade_utc in meme_coin_outcomes.csv before measuring risk.",
+              "- Some delisted contracts keep repeating their last price with no volume. last_trade_utc is a full UTC timestamp (ISO 8601). Drop candles whose time_utc is after last_trade_utc in meme_coin_outcomes.csv before measuring risk. An empty last_trade_utc means the selected history has no trades, so every candle is frozen.",
+              "- data_stops_early is a deprecated alias of stopped_trading and is kept so older scripts keep working.",
               "- Liquidation history is not included.",
               "- Large moves can be real. Check flagged_candles.csv, and compare spot with futures, before excluding anything.",
               "", "## Unavailable", ""]
@@ -485,4 +539,5 @@ def main():
     print("FINISHED. In Colab, run Step 2 to save the zip.")
 
 
-main()
+if __name__ == "__main__":
+    main()
