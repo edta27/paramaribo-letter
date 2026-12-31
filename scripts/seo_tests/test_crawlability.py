@@ -169,6 +169,48 @@ class GeneratorSafetyTests(unittest.TestCase):
         self.assertNotIn("CATALOG.write_text", source)
         self.assertNotIn("--notify", source)
 
+    def test_notification_defaults_use_canonical_host(self):
+        script = (ROOT / "scripts" / "notify_subscribers.py").read_text()
+        workflow = (ROOT / ".github" / "workflows" / "notify-subscribers.yml").read_text()
+        notify_api = (ROOT / "public" / "api" / "notify.js").read_text()
+        self.assertIn('DEFAULT_SITE = "https://www.paramariboletter.com"', script)
+        self.assertNotIn("paramaribo-letter.vercel.app", script)
+        self.assertIn("https://www.paramariboletter.com", workflow)
+        self.assertNotIn("SITE_URL:-https://paramaribo-letter.vercel.app", workflow)
+        self.assertIn('process.env.SITE_URL || "https://www.paramariboletter.com"', notify_api)
+
+    def test_host_redirects_exempt_api_routes(self):
+        config = json.loads((ROOT / "vercel.json").read_text())
+        host_redirects = [
+            rule for rule in config["redirects"]
+            if any(item.get("type") == "host" for item in rule.get("has", []))
+        ]
+        self.assertTrue(host_redirects)
+        for rule in host_redirects:
+            source = rule["source"]
+            if source == "/":
+                continue
+            self.assertIn("(?!api/)", source, source)
+            self.assertNotEqual(source, "/:path*")
+
+    def test_notify_dry_run_posts_to_canonical_api(self):
+        import os
+        import subprocess
+
+        env = os.environ.copy()
+        env.pop("SITE_URL", None)
+        env.pop("NOTIFY_SECRET", None)
+        proc = subprocess.run(
+            ["python3", str(ROOT / "scripts" / "notify_subscribers.py"), "--dry-run"],
+            check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=ROOT,
+        )
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["url"], "https://www.paramariboletter.com/api/notify")
+
 
 if __name__ == "__main__":
     unittest.main()

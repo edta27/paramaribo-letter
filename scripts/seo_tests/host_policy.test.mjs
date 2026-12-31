@@ -5,6 +5,7 @@ import {
   canonicalUrl,
   handleRequest,
   hostDisposition,
+  isApiPath,
 } from "../../seo-host.mjs";
 
 const ISSUE_IDS = new Set(["2026-12-25-the-fifty-thousand-wick-printed"]);
@@ -96,6 +97,21 @@ test("unknown issue ids return 404 instead of the empty shell", async () => {
   assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
   const body = await response.text();
   assert.match(body, /noindex/);
+});
+
+test("production alias API POST is not redirected", () => {
+  assert.equal(isApiPath("/api/notify"), true);
+  assert.equal(isApiPath("/agents"), false);
+  const result = handleRequest(
+    new Request("https://paramaribo-letter.vercel.app/api/notify", {
+      method: "POST",
+      headers: { host: "paramaribo-letter.vercel.app", "content-type": "application/json" },
+      body: "{}",
+    }),
+    ctx("production"),
+  );
+  assert.equal(result.kind, "next");
+  assert.equal(result.init, undefined);
 });
 
 test("canonical issue rewrite does not add noindex", () => {

@@ -12,9 +12,9 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "paramaribo-letter.vercel.app" }],
-      "destination": "https://www.paramariboletter.com/:path*",
+      "destination": "https://www.paramariboletter.com/:path",
       "permanent": true
     },
     {
@@ -24,9 +24,9 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "paramaribo-letter-newsletter.vercel.app" }],
-      "destination": "https://www.paramariboletter.com/:path*",
+      "destination": "https://www.paramariboletter.com/:path",
       "permanent": true
     },
     {
@@ -36,9 +36,9 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "paramariboletter.com" }],
-      "destination": "https://www.paramariboletter.com/:path*",
+      "destination": "https://www.paramariboletter.com/:path",
       "permanent": true
     },
     {

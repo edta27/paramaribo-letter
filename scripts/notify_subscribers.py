@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "public" / "catalog.json"
-DEFAULT_SITE = "https://paramaribo-letter.vercel.app"
+DEFAULT_SITE = "https://www.paramariboletter.com"
 
 
 def load_issue(issue_id: str | None) -> dict:

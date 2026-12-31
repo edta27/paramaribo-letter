@@ -35,6 +35,10 @@ export function canonicalUrl(pathname, search) {
   return `${CANONICAL_ORIGIN}${path}${query}`;
 }
 
+export function isApiPath(pathname) {
+  return pathname === "/api" || String(pathname || "").startsWith("/api/");
+}
+
 /**
  * @returns {{ action: "pass" | "redirect" | "noindex" }}
  */
@@ -100,7 +104,9 @@ export function handleRequest(request, ctx) {
   const host = request.headers.get("host") || url.host;
   const disposition = hostDisposition(host, vercelEnv);
 
-  if (disposition.action === "redirect") {
+  // urllib and some monitors POST to the production alias. A 308 would drop the
+  // body or fail the client, so API routes stay on the requested host.
+  if (disposition.action === "redirect" && !isApiPath(url.pathname)) {
     return Response.redirect(canonicalUrl(url.pathname, url.search), 308);
   }
 
