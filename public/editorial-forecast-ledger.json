@@ -1,0 +1,37 @@
+{
+  "ledger": "editorial-forecast-ledger",
+  "ledger_version": "efl-1.0.0",
+  "separate_from": "public/forecast-ledger.json",
+  "generated_at": "2026-12-31T12:00:00Z",
+  "entries": 1,
+  "head_hash": "259db6d2d999648e2a2ccd38307baa08e12673b6e9c0e6b4d4d48dcf86612ac7",
+  "hash_rule": "SHA-256 of canonical JSON {seq,type,recorded_at,payload,prev_hash}; genesis prev_hash is 64 zeros",
+  "issued_forecasts": 0,
+  "score_summary": {
+    "n_resolved": 0,
+    "n_pending": 0,
+    "n_unscorable": 0,
+    "n_data_gap": 0,
+    "brier_multicategory": null,
+    "log_score": null,
+    "baseline_uniform_brier": null,
+    "baseline_climatology_brier": null,
+    "note": "No resolved forecasts. Pending and unscorable entries are not scored and never count as correct."
+  },
+  "records": [
+    {
+      "hash": "259db6d2d999648e2a2ccd38307baa08e12673b6e9c0e6b4d4d48dcf86612ac7",
+      "payload": {
+        "kind": "ledger_opened",
+        "no_hindsight": "Historical newsletter issues are not backfilled into this chain.",
+        "opened_at": "2026-12-31T12:00:00Z",
+        "scope": "Prospective quantitative editorial forecasts recorded before or at publication.",
+        "separate_from": "research/forecast-intelligence/ledger.jsonl"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recorded_at": "2026-12-31T12:00:00Z",
+      "seq": 1,
+      "type": "note"
+    }
+  ]
+}
