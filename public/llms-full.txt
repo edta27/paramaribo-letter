@@ -1,0 +1,122 @@
+# The Paramaribo Letter
+
+Full issue and chart-pack list.
+
+> Independent Bitcoin, crypto and macro research newsletter. Educational scenario research, not personalized advice. The live Forecast Intelligence track record is small: most issued forecasts are still open.
+
+Base URL: https://www.paramariboletter.com/
+
+This file is generated from `public/catalog.json` and the static research pages. It does not write the catalog. Canonical host: https://www.paramariboletter.com. Machine-readable research files are documented at https://www.paramariboletter.com/research-data.
+
+Key limits: Forecast Intelligence probabilities are model-implied and uncalibrated until a larger resolved sample exists. Editorial scenario weights from already published issues are quoted in a legacy register and are not scored. The 48-week BTC/PENGU audit is a retrospective reconstruction, not the live ledger.
+
+## Pages
+
+- [Home](https://www.paramariboletter.com/): Current issue and archive.
+- [Latest issues](https://www.paramariboletter.com/feed.xml): RSS of recent letters. HTML archive is the homepage.
+- [Latest issue](https://www.paramariboletter.com/issue?id=2026-12-25-the-fifty-thousand-wick-printed): The $50,000 Wick Printed. The Close Did Not.
+- [Methodology and agents](https://www.paramariboletter.com/agents): How Emily, specialists, the Controller and the Challenger produce a forecast.
+- [Research standards](https://www.paramariboletter.com/research-standards): Evaluation rules, limitations and disclosures.
+- [Forecast Intelligence](https://www.paramariboletter.com/forecast-intelligence): Live evidence, regimes, Challenger findings and ledger summary.
+- [BTC and PENGU forecast audit](https://www.paramariboletter.com/btc-pengu-forecast-audit): 48-week retrospective weekly-low reconstruction.
+- [Research data](https://www.paramariboletter.com/research-data): Human-readable notes on the public JSON and feed endpoints.
+- [Emily](https://www.paramariboletter.com/emily): Daily market snapshot, panic vulnerability and active panic.
+- [Charts](https://www.paramariboletter.com/charts): Chart desk packs and the long-horizon atlas.
+- [Cases](https://www.paramariboletter.com/cases): Desk case studies.
+- [Equity desk](https://www.paramariboletter.com/desk): Watchlist quotes and filings.
+
+## Latest issues
+
+- [The $50,000 Wick Printed. The Close Did Not.](https://www.paramariboletter.com/issue?id=2026-12-25-the-fifty-thousand-wick-printed): 2026-12-25 Vol. 1 · Issue 40. Seven closes after 17 December stayed under $50,000. 24 December closed at $49,181. 25 December traded $50,681 and has not closed. High-yield OAS printed 3.55% on 23 December.
+- [The $50,000 Close Was Not Reclaimed. Credit Went Through.](https://www.paramariboletter.com/issue?id=2026-12-18-the-fifty-thousand-close-was-not-reclaimed): 2026-12-18 Vol. 1 · Issue 39. Seven closes stayed under $50,000. 17 December closed at $44,771. High-yield OAS printed 3.89% on 16 December.
+- [The July Low Was Not Reclaimed. Credit Widened.](https://www.paramariboletter.com/issue?id=2026-12-11-the-july-low-was-not-reclaimed): 2026-12-11 Vol. 1 · Issue 38. Seven closes stayed under $57,717.55. 9 December closed at $50,439. 10 December closed at $46,884. High-yield OAS printed 3.65% on 9 December.
+- [June's Close Failed. Credit Tightened.](https://www.paramariboletter.com/issue?id=2026-12-04-the-june-close-failed): 2026-12-04 Vol. 1 · Issue 37. 3 December closed at $52,753, under the 30 June close and under the 1 July low. High-yield OAS printed 3.48% on 2 December.
+- [The Shelf Failed. Credit Went Through.](https://www.paramariboletter.com/issue?id=2026-11-27-the-shelf-failed): 2026-11-27 Vol. 1 · Issue 36. 20 and 21 November both closed under $61,946. 20 November closed at $58,815, $291 above the 30 June close. High-yield OAS printed 3.76% on 20 November.
+- [The Window Failed. Credit Did Not.](https://www.paramariboletter.com/issue?id=2026-11-20-the-window-failed): 2026-11-20 Vol. 1 · Issue 35. 13 and 14 November both closed under $72,000, and neither traded it. 19 November closed at $61,913, and the VIX cash close was 28.44. High-yield OAS did not go through 3.48%.
+- [The Window Closed. Panic Did Not.](https://www.paramariboletter.com/issue?id=2026-11-13-the-window-closed): 2026-11-13 Vol. 1 · Issue 34. 6 and 7 November both closed under $77,000. 12 November closed at $71,370, and the new 48-hour test of $72,000 is open. The VIX cash close was 18.70. Credit tightened.
+- [The Reclaim Lasted One Close.](https://www.paramariboletter.com/issue?id=2026-11-06-the-reclaim-lasted-one-close): 2026-11-06 Vol. 1 · Issue 33. Bitcoin failed the 48-hour test of $80,000. 4 November closed back above it, at $80,428. 5 November closed at $75,969, and the VIX cash close was 28.18. The new window is open.
+
+## Machine-readable data
+
+- [Research data documentation](https://www.paramariboletter.com/research-data): URL, cadence, fields, verification and limitations for each public export.
+- [Issue catalog](https://www.paramariboletter.com/catalog.json): Published issue metadata. Source of this file list.
+- [Forecast Intelligence snapshot](https://www.paramariboletter.com/forecast-intelligence.json): Latest FI build, including evidence, forecasts, Challenger and ledger summary.
+- [Forecast Intelligence ledger](https://www.paramariboletter.com/forecast-ledger.json): Public export of the hash-chained FI ledger.
+- [Editorial forecast ledger](https://www.paramariboletter.com/editorial-forecast-ledger.json): Prospective editorial ledger. Separate from Forecast Intelligence.
+- [Editorial legacy register](https://www.paramariboletter.com/editorial-forecast-legacy-register.json): Quoted historical editorial forecasts. Unscorable.
+- [Emily history](https://www.paramariboletter.com/emily-history.json): Daily Emily snapshot rows.
+- [Chart catalog](https://www.paramariboletter.com/charts/catalog.json): Chart desk pack index.
+- [Chart atlas](https://www.paramariboletter.com/charts/atlas.json): Long-horizon chart briefs.
+- [Case catalog](https://www.paramariboletter.com/cases/catalog.json): Case study index.
+- [RSS feed](https://www.paramariboletter.com/feed.xml): Recent issues.
+- [Sitemap](https://www.paramariboletter.com/sitemap.xml): Indexable HTML pages.
+- [Concise llms.txt](https://www.paramariboletter.com/llms.txt): Shorter map of the same site.
+
+## Optional
+
+- [Market data downloader](https://www.paramariboletter.com/market-data-downloader): Notebook and notes for public market series.
+- [robots.txt](https://www.paramariboletter.com/robots.txt): Crawl rules and sitemap location.
+
+## All catalog issues
+
+- [The $50,000 Wick Printed. The Close Did Not.](https://www.paramariboletter.com/issue?id=2026-12-25-the-fifty-thousand-wick-printed): 2026-12-25 Vol. 1 · Issue 40. Seven closes after 17 December stayed under $50,000. 24 December closed at $49,181. 25 December traded $50,681 and has not closed. High-yield OAS printed 3.55% on 23 December.
+- [The $50,000 Close Was Not Reclaimed. Credit Went Through.](https://www.paramariboletter.com/issue?id=2026-12-18-the-fifty-thousand-close-was-not-reclaimed): 2026-12-18 Vol. 1 · Issue 39. Seven closes stayed under $50,000. 17 December closed at $44,771. High-yield OAS printed 3.89% on 16 December.
+- [The July Low Was Not Reclaimed. Credit Widened.](https://www.paramariboletter.com/issue?id=2026-12-11-the-july-low-was-not-reclaimed): 2026-12-11 Vol. 1 · Issue 38. Seven closes stayed under $57,717.55. 9 December closed at $50,439. 10 December closed at $46,884. High-yield OAS printed 3.65% on 9 December.
+- [June's Close Failed. Credit Tightened.](https://www.paramariboletter.com/issue?id=2026-12-04-the-june-close-failed): 2026-12-04 Vol. 1 · Issue 37. 3 December closed at $52,753, under the 30 June close and under the 1 July low. High-yield OAS printed 3.48% on 2 December.
+- [The Shelf Failed. Credit Went Through.](https://www.paramariboletter.com/issue?id=2026-11-27-the-shelf-failed): 2026-11-27 Vol. 1 · Issue 36. 20 and 21 November both closed under $61,946. 20 November closed at $58,815, $291 above the 30 June close. High-yield OAS printed 3.76% on 20 November.
+- [The Window Failed. Credit Did Not.](https://www.paramariboletter.com/issue?id=2026-11-20-the-window-failed): 2026-11-20 Vol. 1 · Issue 35. 13 and 14 November both closed under $72,000, and neither traded it. 19 November closed at $61,913, and the VIX cash close was 28.44. High-yield OAS did not go through 3.48%.
+- [The Window Closed. Panic Did Not.](https://www.paramariboletter.com/issue?id=2026-11-13-the-window-closed): 2026-11-13 Vol. 1 · Issue 34. 6 and 7 November both closed under $77,000. 12 November closed at $71,370, and the new 48-hour test of $72,000 is open. The VIX cash close was 18.70. Credit tightened.
+- [The Reclaim Lasted One Close.](https://www.paramariboletter.com/issue?id=2026-11-06-the-reclaim-lasted-one-close): 2026-11-06 Vol. 1 · Issue 33. Bitcoin failed the 48-hour test of $80,000. 4 November closed back above it, at $80,428. 5 November closed at $75,969, and the VIX cash close was 28.18. The new window is open.
+- [The Door Printed. Panic Did Not.](https://www.paramariboletter.com/issue?id=2026-10-30-the-door-printed): 2026-10-30 Vol. 1 · Issue 32. Bitcoin closed at $77,780 on 29 October, the first daily close under $80,000 since 17 September. The 48-hour reclaim is not in. Credit's latest print tightened, and this is still not a panic.
+- [The Outflow Printed. The Door Did Not.](https://www.paramariboletter.com/issue?id=2026-10-23-the-outflow-printed): 2026-10-23 Vol. 1 · Issue 31. Bitcoin closed at $81,307 on 22 October after US spot Bitcoin ETFs shed $635.6 million. $80,000 was not accepted. VIX is back above 19, the 10-year fell 17 basis points, and this is still not a panic.
+- [The Channels Opened. Panic Did Not.](https://www.paramariboletter.com/issue?id=2026-10-16-channels-opened-panic-did-not): 2026-10-16 Vol. 1 · Issue 30. Bitcoin wicked to $79.7k and closed back above $82k. ETF outflows stacked. VIX, oil and Nasdaq moved. They did not stay synchronized. This is early transmission, not an active panic.
+- [The Shock Ran. The Door Held.](https://www.paramariboletter.com/issue?id=2026-10-05-the-shock-ran): 2026-10-05 Vol. 1 · Issue 29. A jobs print sent Bitcoin from $87.2k to $83.9k in six hours. The $82–83k door was not tagged. One Sunday close above $86k is not acceptance. This is a test of speed and of the bid — not a crash call.
+- [The Crash That Doesn't Wait for You](https://www.paramariboletter.com/issue?id=2026-09-30-the-crash-that-doesnt-wait): 2026-09-30 Vol. 1 · Issue 28. Everyone is watching a number. October 2025 showed the market can cross several of them before a daily candle closes. This is a hypothesis about speed, not a forecast of a crash.
+- [Bitcoin's $87K Rejection: The 2026 Cycle Is Starting to Show Its Shape](https://www.paramariboletter.com/issue?id=2026-09-26-87k-rejection): 2026-09-26 Vol. 1 · Issue 27. Bitcoin recovered from roughly $58k to $87k, ETF inflows surged, leverage rebuilt, then the first meaningful deleveraging wave arrived. $82–83k held. The tail is not here. Several pieces of the map written down in advance have begun to appear.
+- [Still early, but the shape is showing](https://www.paramariboletter.com/issue?id=2026-09-23-still-early-shape): 2026-09-23 Vol. 1 · Issue 26. Bitcoin squeezed toward $87.4k, rebuilt confidence, then produced the first meaningful deleveraging wave. September is too early to call a tail.
+- [The $87k move cleared the door, not the room](https://www.paramariboletter.com/issue?id=2026-09-22-the-87k-door): 2026-09-22 Vol. 1 · Issue 25. Bitcoin cleared $81.5k and reached $87k, but the second daily close and $86k support test are still missing. ETF flows helped; the squeeze mattered.
+- [The bid went missing](https://www.paramariboletter.com/issue?id=2026-09-18-the-bid-went-missing): 2026-09-18 Vol. 1 · Issue 24. Issue 23 could not grade demand. The tape is in: ETF outflows, weak spot CVD, open interest still high. Next pool is $74.6k, then $71–72k. Still not $28k.
+- [Don't skip to $28k](https://www.paramariboletter.com/issue?id=2026-09-17-dont-skip-to-28k): 2026-09-17 Vol. 1 · Issue 23. Bitcoin last ~$76.6k. Daily $77k is gone. The Fed hiked 25 bp. Next argument is $72k and the 50-day — not a leap to $28k.
+- [2025 looked strong the night before the wick](https://www.paramariboletter.com/issue?id=2026-09-11-twenty-five-looked-strong): 2026-09-11 Vol. 1 · Issue 22. Bitcoin last ~$76.9k is testing $77k. PENGU is down about 14% on the week versus Bitcoin about 5%. That is not September 2025's costume. A rebound toward $80–82k with PENGU limp would rhyme more, not less.
+- [Crash is the tail, not the base](https://www.paramariboletter.com/issue?id=2026-09-07-crash-is-the-tail): 2026-09-07 Vol. 1 · Issue 21. Bitcoin last ~$79.9k, above 50- and 200-day averages near $69k. Desk: no crash from here. A 10–20% correction is live. A new cycle low below $57,748 is a 15% tail.
+- [May's $82.8k weekly high is still unprinted](https://www.paramariboletter.com/issue?id=2026-09-06-may-highs-still-live): 2026-09-06 Vol. 1 · Issue 20. Bitcoin last ~$79.9k after a Sep 3 Daily close at $81,272 that lost $80k the next session. Desk: chop and local-high sweeps first. A clean HTF break of May needs a weekly close through $82,792, not another wick.
+- [$82k and $77k in the same day is a probe, not a stall break](https://www.paramariboletter.com/issue?id=2026-09-04-eighty-one-probe): 2026-09-04 Vol. 1 · Issue 19. Bitcoin tagged $82,108 and $77,107 in one 24h window and last ~$80.8k. Desk: that is a probe of $81–82k. Stall break still needs Daily acceptance through the old failure zone, not a wick.
+- [Japan hit 3%. The yen ripped. Bitcoin did not act like a carry trade.](https://www.paramariboletter.com/issue?id=2026-09-03-yen-carry-sleeve): 2026-09-03 Vol. 1 · Issue 18. JGB 10Y tagged a thirty-year high. USD/JPY fell hard toward 156. Desk-computed return correlations and a same-session experiment say BTC is not a daily yen-carry sleeve right now — episodic under disorder, not sizeable into BOJ.
+- [Four-year cycle on trial: is 2026 rhyming with 2018 — or has Bitcoin changed?](https://www.paramariboletter.com/issue?id=2026-09-02-four-year-cycle-on-trial): 2026-09-02 Vol. 1 · Issue 17. BTC topped near $126k, tagged the low-$60ks, rebounded toward $80–81k, and is now testing the $77k stall. Desk synthesis: the four-year playbook is a weak prior, not a law — cash until a Daily close.
+- [The crash stack on trial: waiting near $79k is not a $46k ticket](https://www.paramariboletter.com/issue?id=2026-09-01-crash-stack-on-trial): 2026-09-01 Vol. 1 · Issue 16. Elevated equities, yields, debt, geopolitics, and leverage may create vulnerability — that is not the same as a probable Bitcoin cascade to $46k. Desk synthesis: cash until a Daily close; $46k stays a tail node.
+- [The price of waiting: what See’s teaches about Bitcoin near $79k](https://www.paramariboletter.com/issue?id=2026-08-31-zz-price-of-waiting): 2026-08-31 Vol. 1 · Issue 15. A great asset can be worth owning and still not be worth buying at this print. Full bench on whether waiting for substantially lower BTC — including a $46k deep node — is +EV with only today’s packet, or the See’s $25 million ceiling in reverse.
+- [Two tapes: AI bid, Bitcoin still in the $77–80k stall](https://www.paramariboletter.com/issue?id=2026-08-31-two-tapes): 2026-08-31 Vol. 1 · Issue 14. Early Monday, BTC ~$78.2k is still Issue 13’s box. MSFT and META printed a 5d bid; NVDA has not reclaimed ~$228. Until a Daily close or a live ETF print, they are not one trade.
+- [The $77–80k stall is not a floor](https://www.paramariboletter.com/issue?id=2026-08-30-stall-not-a-floor): 2026-08-30 Vol. 1 · Issue 13. After Warsh, a snapped ETF streak, and a failed ~$81–81.5k high, the weekend is quiet. That is not confirmation. Full bench: cash until a Daily close.
+- [Bang’s clear map: 78.8k, then 71.7–72.3k](https://www.paramariboletter.com/issue?id=2026-08-28-zz-bang-clear-map): 2026-08-28 Vol. 1 · Issue 12. After Warsh, spot ~$77.6k. His update: first TP at 78.8k; if bulls fail that zone, final TP 71.7–72.3k for clearer bias. Full bench on process, not a dated crash.
+- [Warsh printed. Social still wants 71k or 100k.](https://www.paramariboletter.com/issue?id=2026-08-28-z-warsh-social-tape): 2026-08-28 Vol. 1 · Issue 11. Highest-view #BTC posts today: AltstreetBet says 71–73k is the rebuy toward 85–100k; a Cowen quote-post says higher soon. Spot ~$77.4k after a hawkish Jackson Hole. Full bench.
+- [$38k is a viral line, not a measured bottom](https://www.paramariboletter.com/issue?id=2026-08-28-y-thirty-eight-floor): 2026-08-28 Vol. 1 · Issue 10. Sherlockwhale’s most-engaged post of the year extrapolates four shrinking bear drawdowns into a ~70% cut from $126k. Spot is ~$79.5k. Full bench on the sample, not the likes.
+- [Bang’s 77,777 long is a limit, not a chase](https://www.paramariboletter.com/issue?id=2026-08-28-x-bang-scalp-long): 2026-08-28 Vol. 1 · Issue 09. He is still holding TP1 at 78.8k and posted a scalp long limit at 77,777 with a stop at 77,333. Spot is near $79,300. Warsh is still ahead. Full bench.
+- [Desk note: VOO already owns the Nvidia day](https://www.paramariboletter.com/issue?id=2026-08-28-what-voo-owns): 2026-08-28 Vol. 1 · Issue 08 · Desk. Vanguard’s S&P 500 ETF semi-annual through June 30 shows $1.68T and 38% information technology. That is concentration already on the books — not a Warsh catalyst.
+- [Warsh morning: Nvidia is done, the box is not](https://www.paramariboletter.com/issue?id=2026-08-28-warsh-morning): 2026-08-28 Vol. 1 · Issue 07. Thursday was an AI session. Friday is a speech. Bitcoin ~$79,800 inside $70k–$82k. Full bench, each lens on its own line, cash until a Daily close.
+- [September is a box, not a date](https://www.paramariboletter.com/issue?id=2026-08-27-september-box): 2026-08-27 Vol. 1 · Issue 06. Bang tagged 77.2k and left the long unfilled. Nvidia ripped. Warsh is tomorrow. The month ahead is still $70k–$82k two-way.
+- [The prints landed. The box did not move.](https://www.paramariboletter.com/issue?id=2026-08-27-after-the-prints): 2026-08-27 Vol. 1 · Issue 05. PCE ran hot. Nvidia beat. Bitcoin closed $79,018. That is not a Daily through eighty, and it is not seventy-two.
+- [The bench on Bang, hours before Nvidia](https://www.paramariboletter.com/issue?id=2026-08-26-full-bench): 2026-08-26 Vol. 1 · Issue 04. Sixteen lenses, one disagreement: wait for 71.7–72.4k, or let PCE and Warsh decide. Pre-positioning is the error.
+- [His short is already dead](https://www.paramariboletter.com/issue?id=2026-08-25-bang-stopped): 2026-08-25 Vol. 1 · Issue 03. Bang’s August card: 66.5k short delivered, 62.2k long missed, 78.5k short stopped. He wants 71.7–72.4k next. Spot is not there yet.
+- [A second probe of eighty](https://www.paramariboletter.com/issue?id=2026-08-24-second-probe): 2026-08-24 Vol. 1 · Issue 02. Monday afternoon retested the round number. A wick is not a Daily close. Cash Cat ripped anyway.
+- [The crash is a window, not a date](https://www.paramariboletter.com/issue?id=2026-08-22-the-window): 2026-08-22 Vol. 1 · Issue 01. A full-bench read after Bitcoin’s five-day squeeze. Local panic clusters around events. It does not print on a slogan.
+
+## Chart packs
+
+- [2026-08-31-weekly](https://www.paramariboletter.com/charts/packs/2026-08-31-weekly.json): Chart desk pack JSON.
+- [2026-09-22-87k-breakout](https://www.paramariboletter.com/charts/packs/2026-09-22-87k-breakout.json): Chart desk pack JSON.
+- [2026-09-23-shape-showing](https://www.paramariboletter.com/charts/packs/2026-09-23-shape-showing.json): Chart desk pack JSON.
+- [2026-09-26-87k-rejection](https://www.paramariboletter.com/charts/packs/2026-09-26-87k-rejection.json): Chart desk pack JSON.
+- [2026-09-30-the-crash-that-doesnt-wait](https://www.paramariboletter.com/charts/packs/2026-09-30-the-crash-that-doesnt-wait.json): Chart desk pack JSON.
+- [2026-10-05-the-shock-ran](https://www.paramariboletter.com/charts/packs/2026-10-05-the-shock-ran.json): Chart desk pack JSON.
+- [2026-10-07-support-test-under-leverage](https://www.paramariboletter.com/charts/packs/2026-10-07-support-test-under-leverage.json): Chart desk pack JSON.
+- [2026-10-16-channels-opened-panic-did-not](https://www.paramariboletter.com/charts/packs/2026-10-16-channels-opened-panic-did-not.json): Chart desk pack JSON.
+- [2026-10-23-the-outflow-printed](https://www.paramariboletter.com/charts/packs/2026-10-23-the-outflow-printed.json): Chart desk pack JSON.
+- [2026-10-30-the-door-printed](https://www.paramariboletter.com/charts/packs/2026-10-30-the-door-printed.json): Chart desk pack JSON.
+- [2026-11-06-the-reclaim-lasted-one-close](https://www.paramariboletter.com/charts/packs/2026-11-06-the-reclaim-lasted-one-close.json): Chart desk pack JSON.
+- [2026-11-13-the-window-closed](https://www.paramariboletter.com/charts/packs/2026-11-13-the-window-closed.json): Chart desk pack JSON.
+- [2026-11-20-the-window-failed](https://www.paramariboletter.com/charts/packs/2026-11-20-the-window-failed.json): Chart desk pack JSON.
+- [2026-11-27-the-shelf-failed](https://www.paramariboletter.com/charts/packs/2026-11-27-the-shelf-failed.json): Chart desk pack JSON.
+- [2026-12-04-the-june-close-failed](https://www.paramariboletter.com/charts/packs/2026-12-04-the-june-close-failed.json): Chart desk pack JSON.
+- [2026-12-11-the-july-low-was-not-reclaimed](https://www.paramariboletter.com/charts/packs/2026-12-11-the-july-low-was-not-reclaimed.json): Chart desk pack JSON.
+- [2026-12-18-the-fifty-thousand-close-was-not-reclaimed](https://www.paramariboletter.com/charts/packs/2026-12-18-the-fifty-thousand-close-was-not-reclaimed.json): Chart desk pack JSON.
+- [2026-12-25-the-fifty-thousand-wick-printed](https://www.paramariboletter.com/charts/packs/2026-12-25-the-fifty-thousand-wick-printed.json): Chart desk pack JSON.
