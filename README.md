@@ -68,6 +68,8 @@ Legacy editorial register (`public/editorial-forecast-legacy-register.json`):
 
 The [48-week BTC/PENGU audit](https://www.paramariboletter.com/btc-pengu-forecast-audit) is a retrospective reconstruction of weekly-low rules. It is not the live Forecast Intelligence ledger. The audit page reports that when PENGU fell more than 20% from the reference close, the volatility model's estimated low was too high in all nine such weeks.
 
+The [Controller tail-risk evaluation](https://www.paramariboletter.com/controller-tail-risk-oos) reconstructs that weekly-low rule on Coinbase and scores held-out windows. The Coinbase reconstruction missed 9/9 PENGU crash weeks. The [Emily vulnerability index evaluation](https://www.paramariboletter.com/emily-vulnerability-index-eval) reports that the index has no published outcome or horizon, a held-out 7-day AUC of 0.31, and an 89% amber false-alarm rate.
+
 On the 31 December 2026 01:22:35 UTC Forecast Intelligence snapshot, the Controller withheld new forecasts because the BTC reference price did not verify (`CH-01`).
 
 ## Repository layout

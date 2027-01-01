@@ -210,6 +210,11 @@
       <strong>BTC and PENGU weekly lows · Explore the 48-week backtest →</strong>
     </a>
 
+    <a class="emily-fi-link" href="/emily-vulnerability-index-eval">
+      <span>Vulnerability index evaluation · December 31, 2026</span>
+      <strong>No published outcome or horizon. Held-out 7-day AUC 0.31. Amber false-alarm rate 89%. →</strong>
+    </a>
+
     <section class="emily-change" aria-labelledby="emily-change-title">
       <div class="emily-change-head">
         <div>

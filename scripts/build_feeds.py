@@ -27,6 +27,8 @@ STATIC_PAGES = (
     ("/charts", "public/charts.html", "0.75"),
     ("/forecast-intelligence", "public/forecast-intelligence.html", "0.8"),
     ("/btc-pengu-forecast-audit", "public/btc-pengu-forecast-audit.html", "0.8"),
+    ("/controller-tail-risk-oos", "public/controller-tail-risk-oos.html", "0.8"),
+    ("/emily-vulnerability-index-eval", "public/emily-vulnerability-index-eval.html", "0.8"),
     ("/research-standards", "public/research-standards.html", "0.8"),
     ("/research-data", "public/research-data.html", "0.75"),
     ("/market-data-downloader", "public/market-data-downloader.html", "0.7"),
@@ -267,6 +269,8 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 - [Research standards]({SITE}/research-standards): Evaluation rules, limitations and disclosures.
 - [Forecast Intelligence]({SITE}/forecast-intelligence): Live evidence, regimes, Challenger findings and ledger summary.
 - [BTC and PENGU forecast audit]({SITE}/btc-pengu-forecast-audit): 48-week retrospective weekly-low reconstruction.
+- [Controller tail-risk evaluation]({SITE}/controller-tail-risk-oos): Out-of-sample weekly-low and Controller tail-risk scores. PENGU crash-week reconstruction missed 9/9 weeks.
+- [Emily vulnerability index evaluation]({SITE}/emily-vulnerability-index-eval): Historical stress evaluation. The index has no published outcome or horizon. Held-out 7-day AUC 0.31.
 - [Research data]({SITE}/research-data): Human-readable notes on the public JSON and feed endpoints.
 - [Emily]({SITE}/emily): Daily market snapshot, panic vulnerability and active panic.
 - [Charts]({SITE}/charts): Chart desk packs and the long-horizon atlas.
@@ -286,6 +290,8 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 - [Editorial forecast ledger]({SITE}/editorial-forecast-ledger.json): Prospective editorial ledger. Separate from Forecast Intelligence.
 - [Editorial legacy register]({SITE}/editorial-forecast-legacy-register.json): Quoted historical editorial forecasts. Unscorable.
 - [Emily history]({SITE}/emily-history.json): Daily Emily snapshot rows.
+- [Controller tail-risk results]({SITE}/controller-tail-risk-oos-results.json): Machine-readable out-of-sample tail-risk evaluation.
+- [Emily vulnerability evaluation results]({SITE}/emily-vulnerability-index-eval-results.json): Machine-readable vulnerability-index evaluation.
 - [Chart catalog]({SITE}/charts/catalog.json): Chart desk pack index.
 - [Chart atlas]({SITE}/charts/atlas.json): Long-horizon chart briefs.
 - [Case catalog]({SITE}/cases/catalog.json): Case study index.
@@ -455,7 +461,7 @@ def write_fi_static_summary() -> None:
           {_emily_stale_notice_html(_emily_live_snapshot())}
         </section>
         <noscript><p class="note">JavaScript renders the full evidence tables. The same snapshot is at <a href="/forecast-intelligence.json">/forecast-intelligence.json</a>.</p></noscript>
-        <p class="note">Machine-readable data: <a href="/forecast-intelligence.json">forecast-intelligence.json</a> · <a href="/forecast-ledger.json">forecast-ledger.json</a> · <a href="/editorial-forecast-ledger.json">editorial-forecast-ledger.json</a> · <a href="/research-data">research data documentation</a> · <a href="/btc-pengu-forecast-audit">48-week forecast audit</a>.</p>
+        <p class="note">Machine-readable data: <a href="/forecast-intelligence.json">forecast-intelligence.json</a> · <a href="/forecast-ledger.json">forecast-ledger.json</a> · <a href="/editorial-forecast-ledger.json">editorial-forecast-ledger.json</a> · <a href="/research-data">research data documentation</a> · <a href="/btc-pengu-forecast-audit">48-week forecast audit</a> · <a href="/controller-tail-risk-oos">Controller tail-risk evaluation</a> · <a href="/emily-vulnerability-index-eval">Emily vulnerability evaluation</a>.</p>
         {FI_SUMMARY_END}"""
     if FI_SUMMARY_START in html_text and FI_SUMMARY_END in html_text:
         before, rest = html_text.split(FI_SUMMARY_START, 1)
