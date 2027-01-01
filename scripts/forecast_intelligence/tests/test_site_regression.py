@@ -10,7 +10,7 @@ from pathlib import Path
 from forecast_intelligence.common import LEDGER_PATH, ROOT
 
 UNTOUCHED = [
-    ".github/workflows/emily-daily.yml", ".github/workflows/equity-desk.yml",
+    ".github/workflows/equity-desk.yml",
     "scripts/build_chart_atlas.py",
     "api/subscribe.js", "api/unsubscribe.js", "research/forecast-ledger.csv",
     "public/catalog.json", "public/emily-history.json", "public/emily-live.js",
