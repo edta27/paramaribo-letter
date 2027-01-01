@@ -7,6 +7,34 @@ const vm = require("node:vm");
 
 const pub = path.resolve(__dirname, "../../../public");
 
+function readLive() {
+  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
+  return JSON.parse(liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, ""));
+}
+
+function withoutCarryFlags(data) {
+  const copy = JSON.parse(JSON.stringify(data));
+  for (const row of Object.values(copy.macro || {})) {
+    if (row && typeof row === "object") {
+      delete row.stale;
+      delete row.observation_date;
+      delete row.carried_from;
+      delete row.source;
+    }
+  }
+  if (copy.consumer) {
+    delete copy.consumer.stale;
+    delete copy.consumer.observation_date;
+    delete copy.consumer.carried_from;
+    delete copy.consumer.source;
+  }
+  if (copy.equity_rates) {
+    delete copy.equity_rates.stale;
+    delete copy.equity_rates.source;
+  }
+  return copy;
+}
+
 test("emily.js renders the live snapshot and links to Forecast Intelligence", async () => {
   const root = { innerHTML: "" };
   const els = {};
@@ -26,9 +54,7 @@ test("emily.js renders the live snapshot and links to Forecast Intelligence", as
 });
 
 test("emily.js marks carried FRED prints stale with the original observation date", async () => {
-  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
-  const payload = liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, "");
-  const data = JSON.parse(payload);
+  const data = withoutCarryFlags(readLive());
   data.macro.vix = { ...data.macro.vix, stale: true, observation_date: data.macro.vix.date };
   data.consumer = { ...data.consumer, stale: true, observation_date: data.consumer.date };
   const root = { innerHTML: "" };
@@ -50,9 +76,7 @@ test("emily.js marks carried FRED prints stale with the original observation dat
 });
 
 test("emily.js omits stale badges and the page notice when FRED prints are fresh", async () => {
-  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
-  const payload = liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, "");
-  const data = JSON.parse(payload);
+  const data = withoutCarryFlags(readLive());
   const root = { innerHTML: "" };
   const els = {};
   const document = { getElementById: (id) => (id === "emily-live-root" ? root : (els[id] = els[id] || { innerHTML: "", textContent: "", hidden: false })) };
@@ -69,14 +93,13 @@ test("emily.js omits stale badges and the page notice when FRED prints are fresh
   assert.ok(!root.innerHTML.includes("emily-stale-badge"));
 });
 
-test("emily.html no-JS fallback markers exist and current published snapshot is fresh", () => {
+test("emily.html no-JS fallback matches the published snapshot stale state", () => {
   const html = fs.readFileSync(path.join(pub, "emily.html"), "utf8");
   assert.ok(html.includes("<!-- emily-stale-fallback:start -->"));
   assert.ok(html.includes("<!-- emily-stale-fallback:end -->"));
   assert.ok(html.includes('id="emily-stale-fallback"'));
-  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
-  const data = JSON.parse(liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, ""));
-  const stale = Object.values(data.macro || {}).some((row) => row && row.stale) || (data.consumer && data.consumer.stale);
+  const data = readLive();
+  const stale = Object.values(data.macro || {}).some((row) => row && row.stale) || (data.consumer && data.consumer.stale) || (data.equity_rates && data.equity_rates.stale);
   if (!stale) {
     assert.ok(!html.includes("FRED outage"));
     assert.ok(!html.includes("Some macro inputs are stale"));
@@ -88,8 +111,7 @@ test("emily.html no-JS fallback markers exist and current published snapshot is 
 
 test("Forecast Intelligence shows Emily stale badges and a page notice only when inputs are carried", () => {
   const page = require("../../../public/forecast-intelligence.js");
-  const liveText = fs.readFileSync(path.join(pub, "emily-live.js"), "utf8");
-  const data = JSON.parse(liveText.split("window.EMILY_LIVE=")[1].trim().replace(/;$/, ""));
+  const data = withoutCarryFlags(readLive());
   const fi = JSON.parse(fs.readFileSync(path.join(pub, "forecast-intelligence.json"), "utf8"));
   const previous = global.EMILY_LIVE;
   try {
@@ -116,6 +138,11 @@ test("Forecast Intelligence shows Emily stale badges and a page notice only when
 test("forecast-intelligence.html loads Emily's snapshot for stale labels", () => {
   const html = fs.readFileSync(path.join(pub, "forecast-intelligence.html"), "utf8");
   assert.ok(html.includes('src="/emily-live.js"'));
+});
+
+test("Emily daily workflow commits the no-JS fallback with the snapshot", () => {
+  const workflow = fs.readFileSync(path.resolve(__dirname, "../../../.github/workflows/emily-daily.yml"), "utf8");
+  assert.ok(workflow.includes("public/emily.html"));
 });
 
 test("every public script still parses", () => {

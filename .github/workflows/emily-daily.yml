@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "emily-market-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/emily-live.js public/emily-history.json public/charts/atlas.json
+          git add public/emily-live.js public/emily-history.json public/emily.html public/charts/atlas.json
           if git diff --staged --quiet; then
             echo "No Emily changes"
           else
