@@ -33,6 +33,7 @@ def export_public(ledger_path: Path = LEDGER_PATH, dest: Path = PUBLIC_LEDGER_PA
             "scores": None,
         })
     payload = {
+        "license": "CC-BY-4.0",
         "ledger": "editorial-forecast-ledger",
         "ledger_version": LEDGER_VERSION,
         "separate_from": "public/forecast-ledger.json",

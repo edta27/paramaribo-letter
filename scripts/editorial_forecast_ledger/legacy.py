@@ -286,6 +286,7 @@ def build_register(pages_dir: Path | None = None) -> dict[str, Any]:
         issues.append(extract_issue(slug, path.read_text(encoding="utf-8")))
     extracted = sum(1 for i in issues if i["extracted_forecasts"])
     return {
+        "license": "CC-BY-4.0",
         "register": "editorial-forecast-legacy",
         "purpose": (
             "Published editorial forecasts quoted from repository issue HTML. "

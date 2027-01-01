@@ -4,8 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research data · The Paramaribo Letter</title>
-  <meta name="description" content="Public JSON, ledger, RSS and sitemap endpoints published by The Paramaribo Letter, with cadence, fields, verification and limitations." />
+  <meta name="description" content="Public JSON, ledger, RSS and sitemap endpoints published by The Paramaribo Letter, with cadence, fields, verification, limitations, CC BY 4.0 license, and citation." />
   <link rel="canonical" href="https://www.paramariboletter.com/research-data" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta name="license" content="CC-BY-4.0" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "The Paramaribo Letter public research data",
+    "url": "https://www.paramariboletter.com/research-data",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Organization",
+      "name": "The Paramaribo Letter",
+      "url": "https://www.paramariboletter.com/"
+    },
+    "copyrightHolder": {
+      "@type": "Organization",
+      "name": "The Paramaribo Letter"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Paramaribo Letter" />
   <meta property="og:title" content="Research data · The Paramaribo Letter" />
@@ -34,6 +55,14 @@
 <body class="emily-page-shell" data-nav="standards">
 <div class="portal-stage wrap"><main class="emily-page">
 <section class="emily-hero"><div class="thesis-eyebrow">Research data</div><h1>Public files, not a new API.</h1><p class="lede">These are the machine-readable exports the site already publishes. Field names below match the files committed on 31 December 2026. An authoritative research API schema has not been established. That remains an open item.</p></section>
+<section class="emily-panel"><h2>License and citation</h2>
+<p>These public research files are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Credit The Paramaribo Letter, link the original URL, name the license, and say if you changed the material. Source code is under the <a href="/LICENSE.txt">MIT License</a>. Covered paths and the CC BY 4.0 legal-code links are in <a href="/LICENSE-CONTENT.txt">LICENSE-CONTENT</a>.</p>
+<p>Preferred citation for an issue: <code>The Paramaribo Letter. "{issue title}." {YYYY-MM-DD}. https://www.paramariboletter.com/issue?id={issue-id}</code></p>
+<p>Example: The Paramaribo Letter. "The $50,000 Wick Printed. The Close Did Not." 2026-12-25. https://www.paramariboletter.com/issue?id=2026-12-25-the-fifty-thousand-wick-printed</p>
+<p>Preferred citation for a dataset or ledger export: <code>The Paramaribo Letter. {dataset or file name}. Retrieved {YYYY-MM-DD}. {canonical URL}</code></p>
+<p>Example: The Paramaribo Letter. forecast-ledger.json. Retrieved 2027-01-01. https://www.paramariboletter.com/forecast-ledger.json</p>
+<p>Where a JSON export has a metadata object, that object may include <code>license</code> set to <code>CC-BY-4.0</code>. Hash-chained ledger records are unchanged. Third-party market data and quoted sources remain under their original terms.</p>
+</section>
 <section class="emily-panel"><h2>Verify the ledgers</h2><p>Each Forecast Intelligence and editorial ledger record is hash-chained with SHA-256. From a clone of the repository:</p><pre class="note">python3 scripts/verify_public_ledgers.py
 PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify</pre><p>Repository notes: the GitHub copy of <code>docs/research-data.md</code> has the same endpoint list.</p></section>
 <section class="emily-panel"><h2>Forecast records</h2>

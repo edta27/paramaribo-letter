@@ -1,0 +1,89 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 The Paramaribo Letter
+
+SPDX-License-Identifier: CC-BY-4.0
+
+This file states the license for content and data published by The Paramaribo
+Letter. The binding legal code is the Creative Commons Attribution 4.0
+International Public License:
+
+  Deed (human-readable summary):
+  https://creativecommons.org/licenses/by/4.0/
+
+  Legal code:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Software in this repository is licensed separately under the MIT License.
+See LICENSE in the repository root, and LICENSE.txt on the public site.
+
+## Summary of CC BY 4.0
+
+You may share and adapt the covered material for any purpose, including
+commercially, provided that you:
+
+1. Give appropriate credit to The Paramaribo Letter, provide a link to the
+   license, and indicate if you changed the material.
+2. Do not apply legal terms or technological measures that legally restrict
+   others from doing anything the license permits.
+
+The license does not grant trademark rights, and it does not cover third-party
+market data, quoted sources, or other material that The Paramaribo Letter does
+not own. Those inputs remain subject to their original terms.
+
+This summary is not a substitute for the legal code.
+
+## Scope
+
+CC BY 4.0 covers the publication's content and data, including:
+
+- Newsletter issues and prerendered issue HTML:
+  `public/issues/`, `public/issue-pages/`, `letter/issues/`, `letter/issue-pages/`
+- Chart desk packs, the chart atlas, and case studies:
+  `public/charts/`, `public/cases/`, `public/case-pages/`,
+  `letter/charts/`, `letter/cases/`, `letter/case-pages/`
+- Research notes, ledgers, and related research files:
+  `research/`
+- Public JSON and feed data exports under `public/`, including
+  `public/*.json`, `public/charts/*.json`, `public/cases/*.json`,
+  `public/feed.xml`, `public/llms.txt`, and `public/llms-full.txt`
+- Documentation and reports: `docs/`
+- Human-readable research pages that present that work, including
+  `public/research-data.html`, `public/research-standards.html`,
+  `public/forecast-intelligence.html`,
+  `public/btc-pengu-forecast-audit.html`,
+  `public/controller-tail-risk-oos.html`, and
+  `public/emily-vulnerability-index-eval.html`
+
+The MIT License in LICENSE covers source code and software, including
+`scripts/`, `api/`, `middleware.js`, tests, and related program files.
+The public site serves the same texts as `LICENSE.txt` and
+`LICENSE-CONTENT.txt`.
+
+If a path is both a generated site file and a research export, treat the
+published research content as CC BY 4.0. Hash-chained ledger records remain
+the same records; this license notice does not authorize editing those
+records.
+
+## Preferred citation and attribution
+
+Credit The Paramaribo Letter, link to the original URL, and name CC BY 4.0.
+
+Newsletter issue:
+
+  The Paramaribo Letter. "{issue title}." {YYYY-MM-DD}.
+  https://www.paramariboletter.com/issue?id={issue-id}
+  Licensed under CC BY 4.0.
+  https://creativecommons.org/licenses/by/4.0/
+
+Research dataset or ledger export:
+
+  The Paramaribo Letter. {dataset or file name}. Retrieved {YYYY-MM-DD}.
+  {canonical URL}
+  Licensed under CC BY 4.0.
+  https://creativecommons.org/licenses/by/4.0/
+
+If you changed the material, add: "Modified from the original."
+
+Canonical site: https://www.paramariboletter.com
+Research data notes: https://www.paramariboletter.com/research-data

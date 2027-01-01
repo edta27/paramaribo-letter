@@ -260,6 +260,8 @@ This file is generated from `public/catalog.json` and the static research pages.
 
 Key limits: Forecast Intelligence probabilities are model-implied and uncalibrated until a larger resolved sample exists. Editorial scenario weights from already published issues are quoted in a legacy register and are not scored. The 48-week BTC/PENGU audit is a retrospective reconstruction, not the live ledger.
 
+License: source code is MIT. Newsletter issues, research data, ledgers, reports, and documentation are CC BY 4.0. Credit The Paramaribo Letter, link the original canonical URL, name CC BY 4.0, and say if you changed the material. Preferred citation for an issue: The Paramaribo Letter. "{{issue title}}." {{YYYY-MM-DD}}. {SITE}/issue?id={{issue-id}}. Preferred citation for a dataset: The Paramaribo Letter. {{dataset or file name}}. Retrieved {{YYYY-MM-DD}}. {{canonical URL}}. Details: {SITE}/research-data.
+
 ## Pages
 
 - [Home]({SITE}/): Current issue and archive.
@@ -271,7 +273,7 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 - [BTC and PENGU forecast audit]({SITE}/btc-pengu-forecast-audit): 48-week retrospective weekly-low reconstruction.
 - [Controller tail-risk evaluation]({SITE}/controller-tail-risk-oos): Out-of-sample weekly-low and Controller tail-risk scores. PENGU crash-week reconstruction missed 9/9 weeks.
 - [Emily vulnerability index evaluation]({SITE}/emily-vulnerability-index-eval): Historical stress evaluation. The index has no published outcome or horizon. Held-out 7-day AUC 0.31.
-- [Research data]({SITE}/research-data): Human-readable notes on the public JSON and feed endpoints.
+- [Research data]({SITE}/research-data): Human-readable notes on the public JSON and feed endpoints, including CC BY 4.0 licensing and citation.
 - [Emily]({SITE}/emily): Daily market snapshot, panic vulnerability and active panic.
 - [Charts]({SITE}/charts): Chart desk packs and the long-horizon atlas.
 - [Cases]({SITE}/cases): Desk case studies.
@@ -283,7 +285,7 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 
 ## Machine-readable data
 
-- [Research data documentation]({SITE}/research-data): URL, cadence, fields, verification and limitations for each public export.
+- [Research data documentation]({SITE}/research-data): URL, cadence, fields, verification, limitations, license, and citation for each public export.
 - [Issue catalog]({SITE}/catalog.json): Published issue metadata. Source of this file list.
 - [Forecast Intelligence snapshot]({SITE}/forecast-intelligence.json): Latest FI build, including evidence, forecasts, Challenger and ledger summary.
 - [Forecast Intelligence ledger]({SITE}/forecast-ledger.json): Public export of the hash-chained FI ledger.

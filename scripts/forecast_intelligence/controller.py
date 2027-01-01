@@ -705,6 +705,7 @@ def run(now: datetime | None = None, offline: bool = False, publish: bool = Fals
                                               "observed_at", "freshness", "age_hours", "corroboration", "classification", "family",
                                               "flags", "note", "derived_from")} for r in report["records"]]
     output = {
+        "license": "CC-BY-4.0",
         "schema_version": 1,
         "model_version": MODEL_VERSION,
         "generated_at": iso(now),
@@ -765,7 +766,8 @@ def write_outputs(output: dict[str, Any], out_path: Path = OUTPUT_PATH, ledger_p
                   public_ledger_path: Path = PUBLIC_LEDGER_PATH) -> None:
     out_path.write_text(json.dumps(_clean(output), separators=(",", ":"), ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
     records = ledger.load(ledger_path)
-    public_ledger_path.write_text(json.dumps({"generated_at": output["generated_at"], "entries": len(records),
+    public_ledger_path.write_text(json.dumps({"license": "CC-BY-4.0", "generated_at": output["generated_at"],
+                                              "entries": len(records),
                                               "head_hash": records[-1]["hash"] if records else None, "records": records},
                                              indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
