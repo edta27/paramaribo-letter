@@ -680,7 +680,7 @@ def emily_score_row(label: str, score_or_bench: dict, alarms: bool = False) -> l
     if boot and boot[0] is not None:
         bits.append(f"bootstrap {num(boot[0])} to {num(boot[1])}")
     if perm is not None:
-        bits.append(f"permutation p = {num(perm)}")
+        bits.append(f"permutation p = {num(perm, 3)}")
     if alarms and score_or_bench.get("test_alarms"):
         a = score_or_bench["test_alarms"]
         bits.append(f"amber false-alarm rate {pct(a.get('false_alarm_rate'), 0)}")
