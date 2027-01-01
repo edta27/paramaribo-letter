@@ -8,6 +8,19 @@ Human-readable page: [https://www.paramariboletter.com/research-data](https://ww
 
 Field lists below were taken from the files committed on 31 December 2026. Re-read the live JSON before relying on a field that a later build may have added.
 
+## License and citation
+
+These public research files are content and data. They are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The repository [LICENSE-CONTENT](../LICENSE-CONTENT) file links the CC BY 4.0 legal code, lists covered paths, and states the attribution rules. Source code remains under the MIT License in [LICENSE](../LICENSE).
+
+Covered research-data paths include `public/issues/`, `research/`, the `public/*.json` data exports, chart and case JSON, `docs/`, and this documentation.
+
+Preferred citation:
+
+- Issue: `The Paramaribo Letter. "{issue title}." {YYYY-MM-DD}. https://www.paramariboletter.com/issue?id={issue-id}`
+- Dataset or ledger export: `The Paramaribo Letter. {dataset or file name}. Retrieved {YYYY-MM-DD}. {canonical URL}`
+
+Name CC BY 4.0, link to https://creativecommons.org/licenses/by/4.0/, and indicate modifications. Where a JSON export has a metadata object, that object may carry `"license": "CC-BY-4.0"`. Ledger `records` stay hash-chained and are not edited to add that field. `catalog.json` remains the issue index described below.
+
 ## Open item: no authoritative research API schema
 
 The owner has ruled that an authoritative schema must first be established from the existing ledger, data structures, and API architecture. Until that work is done, these static files are the public data surface. This document is a description of those files. It is not a schema announcement, a versioned API, or a promise that field names will remain frozen.
@@ -45,7 +58,7 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - URL: https://www.paramariboletter.com/forecast-intelligence.json
 - Purpose: Latest Forecast Intelligence snapshot used by `/forecast-intelligence`.
 - Cadence: GitHub Action **Forecast Intelligence**, after Emily, currently scheduled at 15:13 and 20:53 UTC. On `main` the same run may append ledger records.
-- Top-level fields in the 31 December 2026 file: `schema_version`, `model_version`, `generated_at`, `mode`, `mode_note`, `status`, `executive`, `emily`, `regimes`, `liquidity`, `cycle`, `technicals`, `volume`, `correlations`, `crises`, `forecasts`, `scenarios`, `crypto`, `challenger`, `invalidation`, `ledger`, `backtest`, `evidence`, `institutions`, `emily_hypotheses`, `assumptions`, `rules`, `manifest`, `systemic_monitor`.
+- Top-level fields in the 31 December 2026 file: `schema_version`, `model_version`, `generated_at`, `mode`, `mode_note`, `status`, `executive`, `emily`, `regimes`, `liquidity`, `cycle`, `technicals`, `volume`, `correlations`, `crises`, `forecasts`, `scenarios`, `crypto`, `challenger`, `invalidation`, `ledger`, `backtest`, `evidence`, `institutions`, `emily_hypotheses`, `assumptions`, `rules`, `manifest`, `systemic_monitor`. Later builds also include `license` (`CC-BY-4.0`).
 - `executive` includes `headline`, `confidence_grade`, `data_quality`, `facts`, `interpretation`, `contrary_evidence`, `scenario_summary`, `missing_evidence`.
 - `forecasts.BTC` and `forecasts.PENGU` include model inputs, events, ranges, timing, and scenarios. Probabilities are model-implied.
 - Integrity: `generated_at` should match `public/forecast-ledger.json` after a publish run. The audit script warns if those timestamps differ.
@@ -57,7 +70,7 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - Canonical chain: `research/forecast-intelligence/ledger.jsonl` (not deployed).
 - Purpose: Public export of the Forecast Intelligence hash chain.
 - Cadence: rewritten by the Forecast Intelligence publish run when records are appended. The export `generated_at` is the snapshot time.
-- Top-level fields: `generated_at`, `entries`, `head_hash`, `records`.
+- Top-level fields: `generated_at`, `entries`, `head_hash`, `records`. Later exports also include `license` (`CC-BY-4.0`) on the wrapper. The `records` array is the hash chain and is not rewritten to add license metadata.
 - Record fields: `seq`, `type`, `recorded_at`, `payload`, `prev_hash`, `hash`.
 - Current `type` values in the file: `issue`, `resolution`. The loader also allows `revision` and `note`.
 - Issue payload fields observed on the first record include `forecast_id`, `forecast_type`, `asset`, `issued_at`, `probability`, `probability_kind`, `event`, `batch_id`, `model_version`, `price_source`, `confidence_grade`, `assumptions`, `invalidation`, `supporting_evidence`, `challenger_review`.
@@ -71,7 +84,7 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - Canonical chain: `research/editorial-forecast-ledger/ledger.jsonl`.
 - Purpose: Prospective editorial forecast ledger, separate from Forecast Intelligence.
 - Cadence: appended by `scripts/publish_letter.py` when a new issue is published, and rewritten when editorial ledger tools export or resolve the public file. Historical issues are not backfilled.
-- Fields: `ledger`, `ledger_version`, `separate_from`, `generated_at`, `entries`, `head_hash`, `hash_rule`, `issued_forecasts`, `score_summary`, `records`.
+- Fields: `ledger`, `ledger_version`, `separate_from`, `generated_at`, `entries`, `head_hash`, `hash_rule`, `issued_forecasts`, `score_summary`, `records`. Later exports also include `license` (`CC-BY-4.0`) on the wrapper. The `records` array is the hash chain and is not rewritten to add license metadata.
 - `score_summary` includes `n_resolved`, `n_pending`, `n_unscorable`, `n_data_gap`, Brier and log-score fields, baseline fields, and a `note`.
 - Integrity: same hash rule as the FI ledger. Verify with `PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify`.
 - Limitations: as of 31 December 2026 the chain contains one `note` record (`ledger_opened`) and zero issued forecasts. Field definitions for future issue records are in [editorial-forecast-ledger.md](editorial-forecast-ledger.md).
@@ -81,7 +94,7 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - URL: https://www.paramariboletter.com/editorial-forecast-legacy-register.json
 - Purpose: Quotes of historical editorial forecasts extracted from issue HTML. Not part of the live chain.
 - Cadence: produced by `extract-legacy`. Not a live scoring feed.
-- Top-level fields: `register`, `purpose`, `live_ledger`, `issue_count`, `issues_with_extracted_forecasts`, `issues`.
+- Top-level fields: `register`, `purpose`, `live_ledger`, `issue_count`, `issues_with_extracted_forecasts`, `issues`. Later exports also include `license` (`CC-BY-4.0`).
 - Issue fields include `issue_id`, `issue_slug`, `issue_date`, `kicker`, `title`, `source_page`, `source_body`, `horizon_quotes`, `extracted_forecasts`, `extraction`, `status`, `outcomes_assigned`, `scores_assigned`.
 - Extracted forecast objects include `kind`, `quote`, and `status`. Some include `published_probability_pct`.
 - Integrity: quotes should be checked against the cited issue HTML. There is no hash chain on this register.

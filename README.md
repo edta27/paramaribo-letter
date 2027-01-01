@@ -6,7 +6,18 @@ Canonical site: [https://www.paramariboletter.com](https://www.paramariboletter.
 
 Production `*.vercel.app` hosts 308-redirect to that canonical domain. This repository is the source for the static site in `public/`.
 
-There is no root `LICENSE` file. License choice is reserved for the owner.
+## License
+
+Source code in this repository is licensed under the MIT License. See [LICENSE](LICENSE). Copyright 2026 The Paramaribo Letter.
+
+Newsletter issues, research data, ledgers, reports, documentation, and other published content are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE-CONTENT](LICENSE-CONTENT) for the legal-code links, the covered paths, and the attribution rules.
+
+Preferred citation:
+
+- Issue: `The Paramaribo Letter. "{issue title}." {YYYY-MM-DD}. https://www.paramariboletter.com/issue?id={issue-id}`
+- Dataset or ledger export: `The Paramaribo Letter. {dataset or file name}. Retrieved {YYYY-MM-DD}. {canonical URL}`
+
+Name CC BY 4.0, link to https://creativecommons.org/licenses/by/4.0/, and say if you changed the material. Third-party market data and quoted sources remain under their original terms.
 
 ## What the publication contains
 

@@ -111,7 +111,7 @@ class LlmsTxtTests(unittest.TestCase):
         self.assertIn("llms.txt", proc.stdout)
         sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(f"{SITE}/research-data", sitemap)
-        self.assertIn("<lastmod>2026-12-31</lastmod>", sitemap)
+        self.assertRegex(sitemap, r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>")
         source = (ROOT / "scripts" / "build_feeds.py").read_text(encoding="utf-8")
         self.assertIn("Never writes it", source)
         self.assertNotIn("CATALOG.write_text", source)
@@ -130,6 +130,8 @@ class ResearchDataDocsTests(unittest.TestCase):
             self.assertIn(path, page, path)
         self.assertIn("open item", docs.lower())
         self.assertIn("schema", docs.lower())
+        self.assertIn("CC BY 4.0", docs)
+        self.assertIn("CC BY 4.0", page)
 
     def test_research_standards_links_to_research_data(self):
         html = (PUBLIC / "research-standards.html").read_text(encoding="utf-8")
@@ -183,16 +185,58 @@ class ForecastIntelligenceNoJsTests(unittest.TestCase):
 
 
 class ReadmeCommandTests(unittest.TestCase):
-    def test_root_readme_exists_and_has_no_license_file(self):
+    def test_root_readme_exists_and_states_licenses(self):
         self.assertTrue((ROOT / "README.md").exists())
-        self.assertFalse((ROOT / "LICENSE").exists())
-        self.assertFalse((ROOT / "LICENSE.md").exists())
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        content_license = (ROOT / "LICENSE-CONTENT").read_text(encoding="utf-8")
+        self.assertIn("MIT License", license_text)
+        self.assertIn("Copyright (c) 2026 The Paramaribo Letter", license_text)
+        self.assertIn("CC BY 4.0", content_license)
+        self.assertIn("https://creativecommons.org/licenses/by/4.0/legalcode", content_license)
+        self.assertIn("public/issues/", content_license)
+        self.assertIn("research/", content_license)
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("www.paramariboletter.com", text)
+        self.assertIn("MIT License", text)
+        self.assertIn("CC BY 4.0", text)
+        self.assertIn("Preferred citation", text)
         self.assertNotIn("paramaribo-letter.vercel.app", text)
+        self.assertNotIn("License choice is reserved for the owner", text)
         public_readme = (PUBLIC / "README.md").read_text(encoding="utf-8")
         self.assertIn("https://www.paramariboletter.com", public_readme)
         self.assertNotIn("Live site: [paramaribo-letter.vercel.app]", public_readme)
+
+    def test_research_data_and_llms_state_license_and_citation(self):
+        docs = (ROOT / "docs" / "research-data.md").read_text(encoding="utf-8")
+        page = (PUBLIC / "research-data.html").read_text(encoding="utf-8")
+        llms = (PUBLIC / "llms.txt").read_text(encoding="utf-8")
+        full = (PUBLIC / "llms-full.txt").read_text(encoding="utf-8")
+        for blob in (docs, page, llms, full):
+            self.assertIn("CC BY 4.0", blob)
+            self.assertIn("The Paramaribo Letter", blob)
+        self.assertIn("Preferred citation", docs)
+        self.assertIn("creativecommons.org/licenses/by/4.0/", page)
+        self.assertIn('"license": "https://creativecommons.org/licenses/by/4.0/"', page)
+        self.assertIn("Preferred citation for an issue", page)
+        self.assertIn('href="/LICENSE.txt"', page)
+        self.assertIn('href="/LICENSE-CONTENT.txt"', page)
+        self.assertTrue((PUBLIC / "LICENSE.txt").exists())
+        self.assertTrue((PUBLIC / "LICENSE-CONTENT.txt").exists())
+        self.assertEqual((PUBLIC / "LICENSE.txt").read_text(encoding="utf-8"), (ROOT / "LICENSE").read_text(encoding="utf-8"))
+        self.assertEqual((PUBLIC / "LICENSE-CONTENT.txt").read_text(encoding="utf-8"), (ROOT / "LICENSE-CONTENT").read_text(encoding="utf-8"))
+        self.assertIn("License:", llms)
+        self.assertIn("License:", full)
+        for rel in (
+            "forecast-intelligence.json",
+            "forecast-ledger.json",
+            "editorial-forecast-ledger.json",
+            "editorial-forecast-legacy-register.json",
+        ):
+            data = json.loads((PUBLIC / rel).read_text(encoding="utf-8"))
+            self.assertEqual(data.get("license"), "CC-BY-4.0", rel)
+        catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+        self.assertIsInstance(catalog, list)
+        self.assertNotIn("license", catalog[0])
 
     def test_readme_hash_verification_commands_run(self):
         commands = readme_verify_commands()

@@ -1,4 +1,5 @@
 {
+  "license": "CC-BY-4.0",
   "register": "editorial-forecast-legacy",
   "purpose": "Published editorial forecasts quoted from repository issue HTML. These records were not entered in the prospective ledger at publication. No horizon was invented. No outcome or score is assigned.",
   "live_ledger": "research/editorial-forecast-ledger/ledger.jsonl",
