@@ -101,8 +101,13 @@ def td(value, css: str = "") -> str:
     return f"<td{attr}>{esc(value)}</td>"
 
 
-def table(headers: list[str], rows: list[list[str]], small: bool = False) -> str:
-    cls = ' class="small"' if small else ""
+def table(headers: list[str], rows: list[list[str]], small: bool = False, wrap: bool = False) -> str:
+    classes = []
+    if small:
+        classes.append("small")
+    if wrap:
+        classes.append("wrap")
+    cls = f' class="{" ".join(classes)}"' if classes else ""
     head = "".join(f"<th>{esc(h)}</th>" for h in headers)
     body = []
     for row in rows:
@@ -167,8 +172,11 @@ def page_shell(
     .weekly-audit .study .caption {{ font-size: 14px; color: var(--mute); }}
     .weekly-audit .study aside {{ padding: 15px 20px; border-left: 3px solid #c66123; background: color-mix(in srgb, #cf7827 10%, var(--base)); }}
     .weekly-audit .scroll {{ overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--stroke); background: var(--base); }}
-    .weekly-audit table {{ font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; font-size: 14px; }}
-    .weekly-audit td, .weekly-audit th {{ text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--stroke); vertical-align: top; white-space: normal; }}
+    .weekly-audit table {{ font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; white-space: nowrap; font-size: 14px; }}
+    .weekly-audit td, .weekly-audit th {{ text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--stroke); vertical-align: top; }}
+    .weekly-audit table.wrap {{ white-space: normal; }}
+    .weekly-audit table.wrap td, .weekly-audit table.wrap th {{ text-align: left; }}
+    .weekly-audit table.wrap td:first-child, .weekly-audit table.wrap th:first-child {{ min-width: 10ch; }}
     .weekly-audit th {{ font-size: 13px; background: var(--raised); }}
     .weekly-audit td:first-child, .weekly-audit th:first-child {{ text-align: left; }}
     .weekly-audit tbody tr:last-child td {{ border: none; }}
@@ -603,6 +611,7 @@ def tail_page(data: dict) -> str:
                   ["Uncertainty", "Wilson 95% intervals for rates. Moving-block bootstrap, block = 8 weekly origins, 1,000 draws, seed 20261231. Weekly windows overlap, so the origin count is not an independent sample size."],
                   ["Untuned live parameters", "FI blend weights, EWMA λ, FHS window minima, and the audit's 90-day window were copied from published rules. They were not re-fit on the test period."],
               ],
+              wrap=True,
           )}
           <p>A data-quality screen was added after development diagnostics found one Coinbase BTC-USD bad tick: 2017-04-15 low 0.06 against a Bitstamp low of 1165. A bar is unusable if its low is below 5% of the session body. That screen is not a model parameter. BTC development origin counts exclude the contaminated week.</p>
           <p>The published weekly-low audit uses geometric Brownian motion with zero expected price growth, so the log drift is -σ²/2. Live FI-LN-1 remains zero log-return drift, matching the live forecast code. Those are different published rules.</p>
@@ -760,6 +769,7 @@ def emily_page(data: dict) -> str:
                   ["Consumer exhaustion", "10", "Real spending versus income, saving rate, Michigan sentiment"],
                   ["Equity-rates divergence", "8", "Nasdaq versus 10-year, growth leadership, VIX/HY calm"],
               ],
+              wrap=True,
           )}
 
           <h2>Key results: published scores</h2>
@@ -808,6 +818,7 @@ def emily_page(data: dict) -> str:
                   ["Probability map", "Univariate logistic fit on development origins only."],
                   ["Uncertainty", "Wilson 95% intervals. Moving-block bootstrap, block = 14 days, 1,000 draws, seed 20261231. Daily 7-day and 30-day windows overlap, so origin counts are not independent sample sizes."],
               ],
+              wrap=True,
           )}
           <p>Not reconstructable here without inventing values: CoinPaprika breadth, dominance, market cap, and volume-to-cap; OKX and CoinMarketCap funding, open interest, and liquidations; ETF flows; CPI. FRED daily prints are lagged one day. Monthly consumer series use the live updater's 45-day FRED window. HY OAS on FRED currently starts 2023-12-31, so the reconstruction starts 2024-02-15. FRED and DefiLlama files are current vintages, not ALFRED real-time vintages. That is a remaining look-ahead risk.</p>
 

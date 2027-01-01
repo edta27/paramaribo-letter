@@ -23,6 +23,8 @@ REQUIRED_PATHS = (
     "/charts",
     "/forecast-intelligence",
     "/btc-pengu-forecast-audit",
+    "/controller-tail-risk-oos",
+    "/emily-vulnerability-index-eval",
     "/research-standards",
     "/research-data",
     "/market-data-downloader",
@@ -38,6 +40,8 @@ PAGE_CANONICALS = {
     "charts.html": f"{SITE}/charts",
     "forecast-intelligence.html": f"{SITE}/forecast-intelligence",
     "btc-pengu-forecast-audit.html": f"{SITE}/btc-pengu-forecast-audit",
+    "controller-tail-risk-oos.html": f"{SITE}/controller-tail-risk-oos",
+    "emily-vulnerability-index-eval.html": f"{SITE}/emily-vulnerability-index-eval",
     "research-standards.html": f"{SITE}/research-standards",
     "research-data.html": f"{SITE}/research-data",
     "market-data-downloader.html": f"{SITE}/market-data-downloader",
@@ -98,6 +102,8 @@ class SitemapTests(unittest.TestCase):
         latest = catalog[0]
         self.assertEqual(by_loc[f"{SITE}/issue?id={latest['id']}"], latest["date"])
         self.assertTrue(by_loc[f"{SITE}/btc-pengu-forecast-audit"])
+        self.assertTrue(by_loc[f"{SITE}/controller-tail-risk-oos"])
+        self.assertTrue(by_loc[f"{SITE}/emily-vulnerability-index-eval"])
         self.assertTrue(by_loc[f"{SITE}/forecast-intelligence"])
 
     def test_git_lastmod_uses_file_history_and_ignores_shallow_head_dates(self):
@@ -156,6 +162,8 @@ class RobotsTests(unittest.TestCase):
         self.assertIn("Allow: /", robots)
         self.assertNotIn("Disallow: /issue?", robots)
         self.assertNotIn("Disallow: /btc-pengu-forecast-audit", robots)
+        self.assertNotIn("Disallow: /controller-tail-risk-oos", robots)
+        self.assertNotIn("Disallow: /emily-vulnerability-index-eval", robots)
         self.assertNotIn("Disallow: /agents", robots)
         self.assertIn("Disallow: /issue-pages/", robots)
 

@@ -17,6 +17,8 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 - [Research standards](https://www.paramariboletter.com/research-standards): Evaluation rules, limitations and disclosures.
 - [Forecast Intelligence](https://www.paramariboletter.com/forecast-intelligence): Live evidence, regimes, Challenger findings and ledger summary.
 - [BTC and PENGU forecast audit](https://www.paramariboletter.com/btc-pengu-forecast-audit): 48-week retrospective weekly-low reconstruction.
+- [Controller tail-risk evaluation](https://www.paramariboletter.com/controller-tail-risk-oos): Out-of-sample weekly-low and Controller tail-risk scores. PENGU crash-week reconstruction missed 9/9 weeks.
+- [Emily vulnerability index evaluation](https://www.paramariboletter.com/emily-vulnerability-index-eval): Historical stress evaluation. The index has no published outcome or horizon. Held-out 7-day AUC 0.31.
 - [Research data](https://www.paramariboletter.com/research-data): Human-readable notes on the public JSON and feed endpoints.
 - [Emily](https://www.paramariboletter.com/emily): Daily market snapshot, panic vulnerability and active panic.
 - [Charts](https://www.paramariboletter.com/charts): Chart desk packs and the long-horizon atlas.
@@ -43,6 +45,8 @@ Key limits: Forecast Intelligence probabilities are model-implied and uncalibrat
 - [Editorial forecast ledger](https://www.paramariboletter.com/editorial-forecast-ledger.json): Prospective editorial ledger. Separate from Forecast Intelligence.
 - [Editorial legacy register](https://www.paramariboletter.com/editorial-forecast-legacy-register.json): Quoted historical editorial forecasts. Unscorable.
 - [Emily history](https://www.paramariboletter.com/emily-history.json): Daily Emily snapshot rows.
+- [Controller tail-risk results](https://www.paramariboletter.com/controller-tail-risk-oos-results.json): Machine-readable out-of-sample tail-risk evaluation.
+- [Emily vulnerability evaluation results](https://www.paramariboletter.com/emily-vulnerability-index-eval-results.json): Machine-readable vulnerability-index evaluation.
 - [Chart catalog](https://www.paramariboletter.com/charts/catalog.json): Chart desk pack index.
 - [Chart atlas](https://www.paramariboletter.com/charts/atlas.json): Long-horizon chart briefs.
 - [Case catalog](https://www.paramariboletter.com/cases/catalog.json): Case study index.

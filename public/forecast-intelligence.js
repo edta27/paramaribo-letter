@@ -563,7 +563,13 @@
       }).join("") + "</div>";
     var audit = '<a class="emily-fi-link" href="/btc-pengu-forecast-audit">' +
       '<span>Weekly low audit · December 15, 2026</span>' +
-      '<strong>How close were the BTC and PENGU estimates? Compare three methods across 48 weeks. This backtest is separate from the live record. →</strong></a>';
+      '<strong>How close were the BTC and PENGU estimates? Compare three methods across 48 weeks. This backtest is separate from the live record. →</strong></a>' +
+      '<a class="emily-fi-link" href="/controller-tail-risk-oos">' +
+      '<span>Controller tail-risk evaluation · December 31, 2026</span>' +
+      '<strong>Out-of-sample weekly-low scores. The Coinbase reconstruction missed 9/9 PENGU crash weeks. →</strong></a>' +
+      '<a class="emily-fi-link" href="/emily-vulnerability-index-eval">' +
+      '<span>Emily vulnerability evaluation · December 31, 2026</span>' +
+      '<strong>The index has no published outcome or horizon. Held-out 7-day AUC 0.31. →</strong></a>';
     var body = audit + summary + '<div class="note"><strong>' + esc(cs.statement) + "</strong> " + esc(cs.rule) + " " + esc(L.policy) + "</div>" +
       (L.head_hash ? '<p class="emily-updated">Ledger head hash <code>' + esc(L.head_hash.slice(0, 16)) + '…</code> · <a href="/forecast-ledger.json">full ledger (JSON)</a></p>' : "") +
       '<div class="emily-grid">' + panel("Recorded forecasts", "Most recent first", table(["Forecast", "Event", "Probability", "Regime at issue", "Outcome"], recent, "emily-table--compact"), true) +

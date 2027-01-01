@@ -47,6 +47,12 @@ DOCUMENTED_ENDPOINTS = (
     "/robots.txt",
     "/llms.txt",
     "/llms-full.txt",
+    "/controller-tail-risk-oos-results.json",
+    "/emily-vulnerability-index-eval-results.json",
+    "/controller-tail-risk-oos-crash-weeks.csv",
+    "/controller-tail-risk-oos-weekly-scores.csv",
+    "/controller-tail-risk-oos-controller-horizons.csv",
+    "/emily-vulnerability-index-eval-scores.csv",
 )
 
 
@@ -88,7 +94,11 @@ class LlmsTxtTests(unittest.TestCase):
             "/agents",
             "/forecast-intelligence",
             "/btc-pengu-forecast-audit",
+            "/controller-tail-risk-oos",
+            "/emily-vulnerability-index-eval",
             "/research-data",
+            "/controller-tail-risk-oos-results.json",
+            "/emily-vulnerability-index-eval-results.json",
             "/catalog.json",
             "/forecast-ledger.json",
             "/feed.xml",
@@ -134,6 +144,8 @@ class LlmsTxtTests(unittest.TestCase):
         self.assertIn("llms.txt", proc.stdout)
         sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(research_loc, sitemap)
+        self.assertIn(f"{SITE}/controller-tail-risk-oos", sitemap)
+        self.assertIn(f"{SITE}/emily-vulnerability-index-eval", sitemap)
         lastmod = sitemap_lastmod_for(research_loc)
         self.assertIsNotNone(expected)
         self.assertEqual(lastmod, expected)

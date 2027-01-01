@@ -22,6 +22,8 @@ on:
       - 'public/forecast-intelligence.html'
       - 'public/llms.txt'
       - 'public/research-data.html'
+      - 'public/controller-tail-risk-oos.html'
+      - 'public/emily-vulnerability-index-eval.html'
       - 'docs/research-data.md'
       - 'README.md'
 permissions:
