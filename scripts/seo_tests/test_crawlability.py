@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -95,6 +99,47 @@ class SitemapTests(unittest.TestCase):
         self.assertEqual(by_loc[f"{SITE}/issue?id={latest['id']}"], latest["date"])
         self.assertTrue(by_loc[f"{SITE}/btc-pengu-forecast-audit"])
         self.assertTrue(by_loc[f"{SITE}/forecast-intelligence"])
+
+    def test_git_lastmod_uses_file_history_and_ignores_shallow_head_dates(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_feeds
+
+        rel = "public/research-data.html"
+        if build_feeds.git_history_is_shallow():
+            self.assertIsNone(build_feeds.git_lastmod(rel))
+        else:
+            expected = subprocess.check_output(
+                ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", rel],
+                text=True,
+            ).strip()
+            self.assertEqual(build_feeds.git_lastmod(rel), expected)
+
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shallow = tmp / "repo"
+            subprocess.check_call(
+                ["git", "clone", "--depth", "1", f"file://{ROOT}", str(shallow)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            naive = subprocess.check_output(
+                ["git", "-C", str(shallow), "log", "-1", "--format=%cs", "--", rel],
+                text=True,
+            ).strip()
+            head_day = subprocess.check_output(
+                ["git", "-C", str(shallow), "log", "-1", "--format=%cs"],
+                text=True,
+            ).strip()
+            self.assertEqual(naive, head_day)
+            original_root = build_feeds.ROOT
+            try:
+                build_feeds.ROOT = shallow
+                self.assertTrue(build_feeds.git_history_is_shallow())
+                self.assertIsNone(build_feeds.git_lastmod(rel))
+            finally:
+                build_feeds.ROOT = original_root
+        finally:
+            shutil.rmtree(tmp)
 
     def test_json_exports_are_linked_from_forecast_intelligence_html(self):
         html = (PUBLIC / "forecast-intelligence.html").read_text()
