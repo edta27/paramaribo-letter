@@ -1,38 +1,45 @@
 {
   "ticker": "CLSK",
-  "updated_at": "2026-12-31T23:28:47Z",
-  "price": null,
+  "updated_at": "2027-01-01T17:59:38Z",
+  "price": 4.66,
   "filings": [
+    {
+      "form": "4",
+      "filing_date": "2026-12-31",
+      "accession": "0001193125-26-516576",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526516576/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-31",
+      "accession": "0001193125-26-516575",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526516575/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-31",
+      "accession": "0001193125-26-516574",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526516574/xslF345X06/ownership.xml"
+    },
+    {
+      "form": "4",
+      "filing_date": "2026-12-31",
+      "accession": "0001193125-26-516572",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526516572/xslF345X06/ownership.xml"
+    },
     {
       "form": "4",
       "filing_date": "2026-12-04",
       "accession": "0001193125-26-488683",
       "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488683/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-04",
-      "accession": "0001193125-26-488682",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488682/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-04",
-      "accession": "0001193125-26-488680",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488680/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "4",
-      "filing_date": "2026-12-04",
-      "accession": "0001193125-26-488678",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488678/xslF345X06/ownership.xml"
-    },
-    {
-      "form": "10-K",
-      "filing_date": "2026-11-24",
-      "accession": "0001193125-26-476040",
-      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm"
     }
   ],
-  "error": "quote missing"
+  "error": null,
+  "prev_close": 4.97,
+  "change": -0.31,
+  "change_pct": -6.237,
+  "currency": "USD",
+  "exchange": "NCM",
+  "volume": 15102598,
+  "quote_source": "yahoo-v8"
 }
