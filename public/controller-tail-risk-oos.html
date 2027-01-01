@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controller tail-risk out-of-sample evaluation · The Paramaribo Letter</title>
+  <meta name="description" content="Out-of-sample evaluation of Controller and weekly-low tail-risk misses. PENGU crash-week reconstruction missed 9/9 weeks with drops over 20%." />
+  <link rel="canonical" href="https://www.paramariboletter.com/controller-tail-risk-oos" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Paramaribo Letter" />
+  <meta property="og:title" content="Controller tail-risk out-of-sample evaluation · The Paramaribo Letter" />
+  <meta property="og:description" content="PENGU crash-week misses: 9/9. Held-out tail coverage and live Controller close-range scores." />
+  <meta property="og:url" content="https://www.paramariboletter.com/controller-tail-risk-oos" />
+  <meta property="og:image" content="https://www.paramariboletter.com/images/masthead.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("paramaribo-theme");
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/clarity.js"></script>
+  <style>
+    .weekly-audit { max-width: 960px; line-height: 1.58; font-size: 16px; }
+    .weekly-audit .chart-jump-nav { flex-wrap: wrap; max-width: 100%; }
+    .weekly-audit .emily-hero .lede { margin-bottom: 0; }
+    .weekly-audit .study h2 { font: 600 clamp(23px, 4vw, 31px)/1.2 var(--serif); letter-spacing: -.025em; margin: 32px 0 12px; }
+    .weekly-audit .study h3 { font: 600 20px/1.3 var(--serif); margin: 22px 0 10px; }
+    .weekly-audit .study p, .weekly-audit .study li { margin: 10px 0 16px; max-width: 80ch; color: var(--text-2); }
+    .weekly-audit .study .caption { font-size: 14px; color: var(--mute); }
+    .weekly-audit .study aside { padding: 15px 20px; border-left: 3px solid #c66123; background: color-mix(in srgb, #cf7827 10%, var(--base)); }
+    .weekly-audit .scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--stroke); background: var(--base); }
+    .weekly-audit table { font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; font-size: 14px; }
+    .weekly-audit td, .weekly-audit th { text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--stroke); vertical-align: top; white-space: normal; }
+    .weekly-audit th { font-size: 13px; background: var(--raised); }
+    .weekly-audit td:first-child, .weekly-audit th:first-child { text-align: left; }
+    .weekly-audit tbody tr:last-child td { border: none; }
+    .weekly-audit td.miss { color: #ffbc8b; background: #462b1a; }
+    [data-theme="light"] .weekly-audit td.miss { color: #933a0b; background: #fff1de; }
+    .weekly-audit .small td { font-size: 13px; padding: 7px 10px; }
+    .weekly-audit ol, .weekly-audit ul { padding-inline-start: 22px; max-width: 80ch; }
+    .weekly-audit li { margin-bottom: 10px; }
+    .weekly-audit .study footer { border-top: 1px solid var(--stroke); margin-top: 20px; padding: 20px 0; }
+    .weekly-audit .study a { color: var(--accent); text-underline-offset: 3px; }
+    .weekly-audit code { font-size: 0.92em; }
+    @media (max-width: 650px) {
+      .weekly-audit td, .weekly-audit th { padding: 8px; }
+      .weekly-audit .study { font-size: 15px; }
+      .weekly-audit .small td { padding: 6px; }
+    }
+    @media print {
+      .portal-side, .portal-top, .weekly-audit nav, .site { display: none !important; }
+      .is-portal .portal-stage { margin: 0; width: 100%; padding: 0; }
+      .weekly-audit .scroll { overflow: visible; }
+      .weekly-audit table :is(td,th) { font-size: 9pt; padding: 3px; }
+      .weekly-audit :is(tr,aside) { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="emily-page-shell" data-nav="emily">
+  <div class="portal-stage wrap">
+    <main class="emily-page weekly-audit">
+      <nav class="chart-jump-nav emily-jump-nav" aria-label="Forecast research">
+        <a href="/forecast-intelligence#fi-ledger">← Forecast Intelligence</a> <a href="/btc-pengu-forecast-audit">48-week audit</a> <a href="/emily-vulnerability-index-eval">Emily evaluation</a>
+      </nav>
+      <article>
+        
+        <header class="emily-hero">
+          <div class="thesis-eyebrow">Controller · Tail-risk evaluation · <time datetime="2026-12-31">December 31, 2026</time></div>
+          <h1>The weekly-low model missed every PENGU crash week.</h1>
+          <p class="lede">A Coinbase reconstruction of the published 48-week calendar found 9/9 PENGU weeks with drops over 20%. The median forecast was too high in all nine weeks, and the 20th percentile was also breached in all nine.</p>
+        </header>
+        <div class="study">
+          <aside><strong>PENGU crash-week misses: 9/9.</strong> Mean signed error 22.4%. Maximum signed error 31.9%. The 20th-percentile level was breached in 9/9 of those weeks. This evaluation did not change the live Controller, Forecast Intelligence issuance, Challenger controls, ledger records, or any published forecast.</aside>
+
+          <h2>What was scored</h2>
+          <p>Two different objects are easy to mix up. The live Forecast Intelligence Controller publishes 30-day and 90-day BTC and PENGU forecasts. The 48-week BTC/PENGU weekly-low audit is a retrospective reconstruction. This page reports the 31 December 2026 out-of-sample evaluation of those tail-risk misses. Protocol <code>controller-tail-risk-oos-2026-12-31</code> was frozen on 2026-12-31 before held-out test scores were computed.</p>
+          <p>The published 48-week audit already reported that when PENGU fell more than 20% from the reference close, the volatility model's estimated low was too high in all nine such weeks. This evaluation reconstructs that rule on Coinbase OHLC, then scores the same model families and simple benchmarks on chronological out-of-sample windows.</p>
+          <p class="caption">PENGU 2026 is chronological out-of-sample for these frozen rules. It is not a virgin sample relative to the published 48-week audit, which already examined those weeks.</p>
+
+          <h2>Key results</h2>
+          <h3>48-week Coinbase reconstruction</h3>
+          <p class="caption">The reconstruction uses Coinbase OHLC, not the Equibles feed named on the published audit. Price levels will not match the published table exactly. The question is whether the same rule still misses large PENGU drawdowns.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Reconstruction on Coinbase</th><th>PENGU</th><th>BTC</th></tr></thead><tbody><tr><td>Weeks scored</td><td>48</td><td>48</td></tr><tr><td>Weeks with &gt;20% drop from Monday close</td><td>9</td><td>2</td></tr><tr class="miss-row"><td>Median forecast too high in those weeks</td><td class="miss">9 / 9</td><td class="miss">2 / 2</td></tr><tr><td>Mean signed error in those weeks</td><td>22.4%</td><td>32.9%</td></tr><tr><td>Maximum signed error</td><td>31.9%</td><td>40.1%</td></tr><tr class="miss-row"><td>20th-percentile level also breached</td><td class="miss">9 / 9</td><td class="miss">2 / 2</td></tr><tr><td>Mean absolute error in the other weeks</td><td>5.2%</td><td>3.8%</td></tr></tbody></table></div>
+          <p>The first reconstruction used zero log-return drift and reported 23.1% average and 32.6% maximum PENGU crash-week error. After correcting to the published zero-expected-price-growth rule, those figures are 22.4% and 31.9%. The 9/9 miss and the 9/9 breach of the 20th percentile did not change.</p>
+
+          <h3>PENGU crash weeks on Coinbase</h3>
+          <div class="scroll" tabindex="0"><table class="small"><thead><tr><th>Week starts</th><th>Monday close</th><th>Model median</th><th>Actual low</th><th>Drop</th><th>Signed error</th><th>20% level breached</th><th>Window vol / 90-day vol</th></tr></thead><tbody><tr class="miss-row"><td>2026-01-28</td><td>0.009637</td><td>0.008490</td><td>0.007000</td><td>-27.4%</td><td class="miss">21.3%</td><td class="miss">yes</td><td>0.94</td></tr><tr class="miss-row"><td>2026-02-04</td><td>0.007802</td><td>0.006890</td><td>0.005279</td><td>-32.3%</td><td class="miss">30.5%</td><td class="miss">yes</td><td>1.43</td></tr><tr class="miss-row"><td>2026-05-13</td><td>0.010225</td><td>0.009274</td><td>0.008071</td><td>-21.1%</td><td class="miss">14.9%</td><td class="miss">yes</td><td>0.75</td></tr><tr class="miss-row"><td>2026-05-27</td><td>0.008815</td><td>0.008058</td><td>0.006700</td><td>-24.0%</td><td class="miss">20.3%</td><td class="miss">yes</td><td>0.88</td></tr><tr class="miss-row"><td>2026-06-03</td><td>0.007576</td><td>0.006944</td><td>0.005828</td><td>-23.1%</td><td class="miss">19.2%</td><td class="miss">yes</td><td>1.51</td></tr><tr class="miss-row"><td>2026-09-09</td><td>0.008450</td><td>0.007736</td><td>0.006666</td><td>-21.1%</td><td class="miss">16.1%</td><td class="miss">yes</td><td>0.55</td></tr><tr class="miss-row"><td>2026-10-07</td><td>0.009668</td><td>0.008755</td><td>0.007306</td><td>-24.4%</td><td class="miss">19.8%</td><td class="miss">yes</td><td>0.98</td></tr><tr class="miss-row"><td>2026-11-11</td><td>0.006312</td><td>0.005664</td><td>0.004448</td><td>-29.5%</td><td class="miss">27.3%</td><td class="miss">yes</td><td>1.46</td></tr><tr class="miss-row"><td>2026-12-02</td><td>0.004476</td><td>0.004060</td><td>0.003078</td><td>-31.2%</td><td class="miss">31.9%</td><td class="miss">yes</td><td>1.36</td></tr></tbody></table></div>
+
+          <h3>BTC crash weeks on Coinbase</h3>
+          <div class="scroll" tabindex="0"><table class="small"><thead><tr><th>Week starts</th><th>Monday close</th><th>Model median</th><th>Actual low</th><th>Drop</th><th>Signed error</th><th>20% level breached</th><th>Window vol / 90-day vol</th></tr></thead><tbody><tr class="miss-row"><td>2026-02-04</td><td>78666.85</td><td>75426.20</td><td>60001.00</td><td>-23.7%</td><td class="miss">25.7%</td><td class="miss">yes</td><td>3.41</td></tr><tr class="miss-row"><td>2026-12-02</td><td>59539.50</td><td>57153.32</td><td>40787.96</td><td>-31.5%</td><td class="miss">40.1%</td><td class="miss">yes</td><td>3.47</td></tr></tbody></table></div>
+
+          <h3>Held-out BTC intraday weekly lows</h3>
+          <p class="caption">Test origins 2022-01-03 to 2026-12-21. n = 260 overlapping Monday windows. About 8 of those weeks dropped more than 20% from the Monday close. The 20% drop base rate was 3.1%. Coverage is the share of weeks whose realized weekly low stayed at or above the predicted quantile. For a calibrated 5% quantile the nominal coverage is 95%. Intervals are moving-block bootstrap 95% intervals.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Method</th><th>Point MAE</th><th>5% quantile coverage</th><th>20% quantile coverage</th><th>5% pinball</th><th>Mean P(drop ≥ 20%)</th><th>Brier</th></tr></thead><tbody><tr><td>Audit 90-day GBM median / quantiles</td><td>4.07% [3.33, 4.71]</td><td>90.8% [86.9%, 94.6%]</td><td>80.4% [75.0%, 86.2%]</td><td>0.0107 [0.0072, 0.0134]</td><td>0.5%</td><td>0.0304</td></tr><tr><td>FI-LN-1 blended vol</td><td>4.03% [3.27, 4.67]</td><td>90.8% [87.3%, 94.6%]</td><td>80.0% [75.0%, 85.4%]</td><td>0.0107 [0.0073, 0.0134]</td><td>0.6%</td><td>0.0302</td></tr><tr><td>FI-FHS-1 close-path minima</td><td>4.44% [3.51, 5.28]</td><td>91.5% [88.1%, 95.4%]</td><td>71.5% [66.2%, 77.7%]</td><td>0.0108 [0.0074, 0.0132]</td><td>2.0%</td><td>0.0298</td></tr><tr><td>FI ensemble</td><td>4.07% [3.23, 4.81]</td><td>91.2% [87.7%, 95.0%]</td><td>77.7% [72.7%, 83.1%]</td><td>0.0107 [0.0073, 0.0132]</td><td>1.3%</td><td>0.0299</td></tr><tr><td>Historical simulation, 365 days</td><td>4.08% [3.31, 4.76]</td><td>92.7% [89.2%, 95.4%]</td><td>80.4% [73.8%, 86.5%]</td><td>0.0095 [0.0073, 0.0113]</td><td>3.0%</td><td>0.0296</td></tr><tr><td>EWMA normal</td><td>4.06% [3.26, 4.72]</td><td>90.0% [86.9%, 94.2%]</td><td>80.4% [75.8%, 85.4%]</td><td>0.0112 [0.0075, 0.0140]</td><td>0.7%</td><td>0.0300</td></tr><tr><td>Student-t, df = 5</td><td>4.22% [3.33, 5.01]</td><td>87.7% [83.8%, 92.3%]</td><td>75.4% [69.6%, 81.5%]</td><td>0.0115 [0.0076, 0.0145]</td><td>0.5%</td><td>0.0303</td></tr><tr><td>Naive last 12-week worst drop</td><td>11.90% [9.79, 13.63]</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr></tbody></table></div>
+          <p>On BTC intraday lows, the normal models' 5% weekly-low quantile covered about 90% to 91% of weeks, below the 95% nominal rate. Historical simulation over 365 days was closer to nominal coverage and had the lowest 5% pinball loss. The pinball intervals overlap, so this is not a sharp ranking. The clearer miss is probability: FI-LN-1 assigned a mean 0.6% chance to a 20% weekly-low drop, against a 3.1% realized rate. Historical simulation assigned 3.0%.</p>
+          <p>FI-FHS-1 is estimated on closes. After restoring the live mirrored pool, its 20% weekly-low quantile covered 71.5% of BTC test weeks against intraday lows, up from 64.6% in the unmirrored reconstruction. That is still below the 80% nominal rate. Part of the remaining gap is the close-versus-low mismatch.</p>
+
+          <h3>Held-out BTC close weekly minima</h3>
+          <p class="caption">n = 260. Five weeks had a close-to-close weekly minimum more than 20% below the Monday close.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Method</th><th>Point MAE</th><th>5% quantile coverage</th><th>5% pinball</th></tr></thead><tbody><tr><td>FI-LN-1</td><td>4.26% [3.64, 4.74]</td><td>94.6% [91.9%, 97.3%]</td><td>0.0090 [0.0067, 0.0108]</td></tr><tr><td>FI-FHS-1</td><td>3.82% [3.18, 4.36]</td><td>94.2% [91.5%, 97.3%]</td><td>0.0095 [0.0071, 0.0112]</td></tr><tr><td>FI ensemble</td><td>3.90% [3.27, 4.39]</td><td>94.6% [91.9%, 97.3%]</td><td>0.0092 [0.0069, 0.0110]</td></tr><tr><td>Historical simulation, 365 days</td><td>3.89% [3.23, 4.43]</td><td>93.5% [90.4%, 96.2%]</td><td>0.0087 [0.0066, 0.0104]</td></tr><tr><td>Student-t, df = 5</td><td>3.84% [3.19, 4.36]</td><td>93.1% [90.4%, 96.2%]</td><td>0.0091 [0.0064, 0.0110]</td></tr></tbody></table></div>
+          <p>On closes, BTC 5% weekly-low coverage is near nominal for the lognormal model. The live Controller's close definition is easier than the audit's traded-low definition. That does not repair the 30-day close-range result below.</p>
+
+          <h3>Held-out PENGU intraday weekly lows</h3>
+          <p class="caption">Test origins 2026-01-05 to 2026-12-21. n = 51 overlapping Monday windows. Seven weeks dropped more than 20% from the Monday close. The 20% drop base rate was 13.7%. Development n = 32, which is too small for a stable tail ranking.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Method</th><th>Point MAE</th><th>5% quantile coverage</th><th>20% quantile coverage</th><th>5% pinball</th><th>Mean P(drop ≥ 20%)</th><th>Brier</th></tr></thead><tbody><tr><td>Audit 90-day GBM median / quantiles</td><td>7.62% [5.49, 9.23]</td><td>92.2% [86.3%, 98.0%]</td><td>76.5% [66.7%, 90.2%]</td><td>0.0123 [0.0082, 0.0151]</td><td>11.4%</td><td>0.1202</td></tr><tr><td>FI-LN-1 blended vol</td><td>7.77% [5.46, 9.41]</td><td>90.2% [82.4%, 98.0%]</td><td>72.5% [64.7%, 84.3%]</td><td>0.0131 [0.0086, 0.0169]</td><td>11.0%</td><td>0.1210</td></tr><tr><td>FI-FHS-1 close-path minima</td><td>8.89% [5.79, 10.91]</td><td>90.2% [82.4%, 98.0%]</td><td>64.7% [52.9%, 74.5%]</td><td>0.0131 [0.0080, 0.0173]</td><td>7.1%</td><td>0.1242</td></tr><tr><td>FI ensemble</td><td>8.04% [5.20, 9.87]</td><td>90.2% [82.4%, 98.0%]</td><td>66.7% [54.9%, 78.4%]</td><td>0.0131 [0.0082, 0.0170]</td><td>9.1%</td><td>0.1220</td></tr><tr><td>Historical simulation, 365 days</td><td>7.78% [6.11, 9.16]</td><td>94.1% [88.2%, 100.0%]</td><td>82.4% [74.5%, 94.1%]</td><td>0.0139 [0.0121, 0.0152]</td><td>19.7%</td><td>0.1262</td></tr><tr><td>EWMA normal</td><td>7.67% [5.16, 9.36]</td><td>90.2% [82.4%, 98.0%]</td><td>70.6% [62.7%, 80.4%]</td><td>0.0137 [0.0079, 0.0179]</td><td>9.5%</td><td>0.1251</td></tr><tr><td>Student-t, df = 5</td><td>8.74% [5.64, 10.78]</td><td>88.2% [80.4%, 96.1%]</td><td>66.7% [54.9%, 78.4%]</td><td>0.0147 [0.0080, 0.0199]</td><td>7.1%</td><td>0.1234</td></tr><tr><td>Naive last 12-week worst drop</td><td>16.75% [13.05, 20.92]</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr></tbody></table></div>
+          <p>PENGU test intervals are wide. Historical simulation covered the 5% and 20% weekly-low quantiles more often than FI-LN-1. It also over-predicted 20% drops (mean probability 19.7% versus a 13.7% base rate) and did not win on Brier score. The audit GBM median remained about 23% too high in the seven test weeks with >20% drops. Fifty-one overlapping weeks cannot support a model switch.</p>
+          <p>PENGU close weekly minima, same test origins: FI-LN-1 5% coverage was 96.1%. Close-based PENGU weekly lows were less hostile to the lognormal model than traded lows.</p>
+
+          <h3>Live Controller 30-day and 90-day close ranges</h3>
+          <p class="caption">Coverage is the share of origins whose horizon-end close stayed at or above the 5% quantile. Path minima are used only for the 20% touch columns. The first version of this evaluation compared terminal-close 5% quantiles with path minima and reported BTC 30-day FI-LN-1 coverage of 87.2%. That comparison was invalid. After scoring the horizon-end close, BTC 30-day FI-LN-1 5% coverage is 91.1%.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Asset</th><th>Horizon</th><th>n</th><th>FI-LN-1 5% coverage</th><th>FI-FHS-1 5% coverage</th><th>Realized 20% close-touch rate</th><th>FI-LN-1 mean touch probability</th></tr></thead><tbody><tr class="miss-row"><td>BTC</td><td>30 days</td><td>257</td><td class="miss">91.1%</td><td>95.7%</td><td>12.5%</td><td>10.1%</td></tr><tr class="miss-row"><td>BTC</td><td>90 days</td><td>248</td><td class="miss">94.0%</td><td>99.6%</td><td>31.5%</td><td>32.6%</td></tr><tr class="miss-row"><td>PENGU</td><td>30 days</td><td>48</td><td class="miss">87.5%</td><td>95.8%</td><td>47.9%</td><td>37.3%</td></tr><tr class="miss-row"><td>PENGU</td><td>90 days</td><td>39</td><td class="miss">92.3%</td><td>94.9%</td><td>48.7%</td><td>60.7%</td></tr></tbody></table></div>
+          <p>FI-LN-1 30-day lower-tail coverage is still below 95% for both assets. FI-FHS-1 is closer to nominal or wider. PENGU 90-day samples are small, and overlapping 90-day windows are strongly dependent.</p>
+
+          <h2>Methodology</h2>
+          <p>Declared in <code>scripts/tail_risk_eval/protocol.py</code> before test scoring.</p>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Data</td><td>Free public daily OHLC. Primary venue Coinbase (BTC-USD, PENGU-USD). Backup fixtures: OKX and Bitstamp. Incomplete 31 December 2026 UTC day excluded. Last complete day: 30 December 2026.</td></tr><tr><td>Origin</td><td>Each Monday UTC close. Forecast uses only bars dated on or before that Monday.</td></tr><tr><td>Weekly window</td><td>Next 7 UTC days. Primary outcome: minimum daily low. Secondary outcome: minimum daily close, matching the live Controller&#x27;s close definition.</td></tr><tr><td>BTC split</td><td>Development origins 2016-01-01 through 2021-12-31. Test origins 2022-01-01 through 2026-12-30. A development window that would finish after 2021-12-31 is purged.</td></tr><tr><td>PENGU split</td><td>Coinbase PENGU-USD starts 2025-02-13. First Monday with 90 prior bars is 2025-05-19. Development through 2025-12-31. Test 2026-01-01 through 2026-12-30.</td></tr><tr><td>Metrics</td><td>Weekly-low coverage at quantiles 0.05, 0.10, 0.20, 0.50; pinball loss on log weekly lows; exceedance rates for 10/20/30% drops; Brier score and mean probability for a 20% weekly-low drop.</td></tr><tr><td>Uncertainty</td><td>Wilson 95% intervals for rates. Moving-block bootstrap, block = 8 weekly origins, 1,000 draws, seed 20261231. Weekly windows overlap, so the origin count is not an independent sample size.</td></tr><tr><td>Untuned live parameters</td><td>FI blend weights, EWMA λ, FHS window minima, and the audit&#x27;s 90-day window were copied from published rules. They were not re-fit on the test period.</td></tr></tbody></table></div>
+          <p>A data-quality screen was added after development diagnostics found one Coinbase BTC-USD bad tick: 2017-04-15 low 0.06 against a Bitstamp low of 1165. A bar is unusable if its low is below 5% of the session body. That screen is not a model parameter. BTC development origin counts exclude the contaminated week.</p>
+          <p>The published weekly-low audit uses geometric Brownian motion with zero expected price growth, so the log drift is -σ²/2. Live FI-LN-1 remains zero log-return drift, matching the live forecast code. Those are different published rules.</p>
+
+          <h2>What the evidence supports</h2>
+          <ul>
+            <li>The 9/9 PENGU miss is real on a second public venue. It is produced by scoring a median weekly-low forecast, from a normal model, against crash-week traded lows.</li>
+            <li>The same normal model's 20th percentile also failed in those crash weeks. The miss is not only a point-forecast labelling problem.</li>
+            <li>BTC crash weeks show volatility lag and near-zero normal-model tail probabilities. PENGU crash weeks more often look like jumps that a 90-day normal window does not price.</li>
+            <li>Live FI-LN-1 30-day terminal-close 5% coverage is below 95% on the held-out weekly origins (BTC 91.1%, PENGU 87.5%). The earlier path-minimum comparison overstated that gap.</li>
+            <li>Live FI-FHS-1 is wider on terminal-close ranges. Its mirrored weekly-low quantiles are still too shallow when scored against traded weekly lows.</li>
+            <li>The live ledger still cannot calibrate these probabilities. Four correlated PENGU resolutions are not a tail sample.</li>
+          </ul>
+
+          <h2>What the evidence does not support</h2>
+          <ul>
+            <li>It does not support replacing the live ensemble with historical simulation, Student-t, or a worst-drop rule.</li>
+            <li>It does not support a claim that any method here is calibrated. Overlapping windows, one venue, and a short PENGU history all cut the effective sample.</li>
+            <li>It does not rehabilitate the 48-week audit as a live track record. The audit remains a retrospective reconstruction whose comparison rules were chosen after seeing history.</li>
+            <li>It does not show that PENGU tail risk is fully described by BTC beta or by Emily's vulnerability index. Those are separate objects.</li>
+          </ul>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li>Coinbase OHLC is not the Equibles feed named on the published audit.</li>
+            <li>Coinbase PENGU history starts 2025-02-13. OKX PENGU-USDT starts 2024-12-17 and was stored as a backup fixture, not used for scoring.</li>
+            <li>One Coinbase BTC bad tick was screened after it was found. The screen is disclosed above.</li>
+            <li>Weekly origins overlap. Block bootstrap reduces, and does not remove, that dependence.</li>
+            <li>Student-t weekly minima were simulated on closes. Normal weekly minima used the continuous-minimum formula. Those two constructions are not identical.</li>
+            <li>GARCH(1,1) was not separately estimated. EWMA with λ = 0.94 is the RiskMetrics special case already used by FI-FHS-1.</li>
+            <li>No paid data, no Equibles re-download, and no live ledger writes.</li>
+          </ul>
+          <p>Until a pre-registered forward test exists, the honest public statement is the current one: the weekly-low audit missed the crash weeks, the live sample is too small, and the lognormal tail is too thin for traded-low crash risk. This page does not change live issuance.</p>
+
+          <h2>Sources and downloads</h2>
+          <p>Full write-up: <a href="https://github.com/edta27/paramaribo-letter/blob/main/docs/audits/controller-tail-risk-oos.md">docs/audits/controller-tail-risk-oos.md</a>. Evaluation scripts: <a href="https://github.com/edta27/paramaribo-letter/tree/main/scripts/tail_risk_eval">scripts/tail_risk_eval</a>. Reproduce with fixtures only: <code>PYTHONPATH=scripts python3 -m tail_risk_eval</code>.</p>
+          <ul>
+            <li><a href="/controller-tail-risk-oos-results.json">controller-tail-risk-oos-results.json</a> · <a href="https://github.com/edta27/paramaribo-letter/blob/main/docs/audits/controller-tail-risk-oos-results.json">GitHub copy</a></li>
+            <li><a href="/controller-tail-risk-oos-crash-weeks.csv">controller-tail-risk-oos-crash-weeks.csv</a></li>
+            <li><a href="/controller-tail-risk-oos-weekly-scores.csv">controller-tail-risk-oos-weekly-scores.csv</a></li>
+            <li><a href="/controller-tail-risk-oos-controller-horizons.csv">controller-tail-risk-oos-controller-horizons.csv</a></li>
+            <li><a href="/btc-pengu-forecast-audit">48-week BTC and PENGU forecast audit</a></li>
+            <li><a href="/emily-vulnerability-index-eval">Emily vulnerability index evaluation</a></li>
+          </ul>
+          <footer class="caption">Evaluation date 31 December 2026. Scope: evaluation only. Live Controller rules, Forecast Intelligence issuance, Challenger controls, ledger records, public/catalog.json, and newsletter issues were not changed. No forecasts were appended.</footer>
+        </div>
+    
+      </article>
+      <p class="disclaimer">For educational purposes only. These evaluation results are uncertain and do not constitute financial advice. No live model, score, or forecast was changed.</p>
+    </main>
+    <footer class="site">
+      <div>© The Paramaribo Letter</div>
+      <div><a href="/">Research</a> · <a href="/emily">Emily</a> · <a href="/forecast-intelligence">Forecast Intelligence</a> · <a href="/research-data">Research data</a></div>
+    </footer>
+  </div>
+  <script src="/shell.js"></script>
+</body>
+</html>
