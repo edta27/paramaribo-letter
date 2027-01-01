@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">From 24 December to 31 December, Bitcoin was flat and equities fell.</title>
+<desc id="desc">Percent change from the 24 December close to the 31 December close. Bitcoin rose 0.27 percent. The S&amp;P 500, the Nasdaq, and HYG fell.</desc>
+<rect width="1200" height="740" fill="#0e1721"/>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:28px;font-weight:700;fill:#e6edf3}.sub{font-size:15px;fill:#9eb0c1}.axis{font-size:13px;fill:#9eb0c1}.note{font-size:12px;fill:#9eb0c1}.label{font-size:13px;font-weight:600;fill:#e6edf3}</style>
+<text x="56" y="48" class="title">From 24 December to 31 December, Bitcoin was flat and equities fell.</text>
+<text x="56" y="76" class="sub">Close to close · 24 Dec to 31 Dec 2026 · 1 Jan is a US cash holiday</text>
+<rect x="110.0" y="108.0" width="980.0" height="510.0" rx="8" fill="#122131" stroke="#2a3b4d"/>
+<line x1="110.0" y1="533.0" x2="1090.0" y2="533.0" stroke="#2a3b4d"/>
+<text x="98.0" y="537.0" class="axis" text-anchor="end">-3%</text>
+<line x1="110.0" y1="448.0" x2="1090.0" y2="448.0" stroke="#2a3b4d"/>
+<text x="98.0" y="452.0" class="axis" text-anchor="end">-2%</text>
+<line x1="110.0" y1="363.0" x2="1090.0" y2="363.0" stroke="#2a3b4d"/>
+<text x="98.0" y="367.0" class="axis" text-anchor="end">-1%</text>
+<line x1="110.0" y1="278.0" x2="1090.0" y2="278.0" stroke="#2a3b4d"/>
+<text x="98.0" y="282.0" class="axis" text-anchor="end">0%</text>
+<line x1="110.0" y1="193.0" x2="1090.0" y2="193.0" stroke="#2a3b4d"/>
+<text x="98.0" y="197.0" class="axis" text-anchor="end">1%</text>
+<line x1="110.0" y1="278.0" x2="1090.0" y2="278.0" stroke="#e6edf3" stroke-width="1.2"/>
+<rect x="266.0" y="255.1" width="80" height="22.9" fill="#79d3a3" opacity="0.9"/>
+<text x="306.0" y="646.0" class="axis" text-anchor="middle">Bitcoin</text>
+<text x="306.0" y="245.1" class="label" text-anchor="middle">+0.27%</text>
+<rect x="462.0" y="278.0" width="80" height="188.7" fill="#ef8d8d" opacity="0.9"/>
+<text x="502.0" y="646.0" class="axis" text-anchor="middle">S&amp;P 500</text>
+<text x="502.0" y="484.7" class="label" text-anchor="middle">-2.22%</text>
+<rect x="658.0" y="278.0" width="80" height="234.6" fill="#ef8d8d" opacity="0.9"/>
+<text x="698.0" y="646.0" class="axis" text-anchor="middle">Nasdaq</text>
+<text x="698.0" y="530.6" class="label" text-anchor="middle">-2.76%</text>
+<rect x="854.0" y="278.0" width="80" height="87.6" fill="#ef8d8d" opacity="0.9"/>
+<text x="894.0" y="646.0" class="axis" text-anchor="middle">HYG</text>
+<text x="894.0" y="383.6" class="label" text-anchor="middle">-1.03%</text>
+<text x="120.0" y="693" class="note">Bitcoin +0.27%. S&amp;P 500 −2.22%. Nasdaq −2.76%. HYG −1.03%. VIX is a level and is not plotted as a return.</text>
+<text x="1090.0" y="718" class="note" text-anchor="end">Source: Coinbase and Yahoo Finance · retrieved 1 Jan 2027 · 8:01 a.m. CT / 14:01 UTC</text>
+</svg>

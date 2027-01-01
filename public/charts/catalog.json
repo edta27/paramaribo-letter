@@ -1,5 +1,27 @@
 [
   {
+    "id": "2027-01-01-the-wick-came-back",
+    "date": "2027-01-01",
+    "kicker": "Chart Desk \u00b7 Issue 41",
+    "title": "The wick came back. The close did not.",
+    "dek": "Seven closes after 24 December stayed under $50,000. 31 December traded $51,657 and closed at $49,316. High-yield OAS printed 3.56% on 30 December.",
+    "asOf": "2027-01-01T14:01:11Z",
+    "cadence": "follow-up",
+    "thesis": "The wick came back. The close did not.",
+    "stakes": "BTC ~$49.5k. Seven closes under $50,000. 31 Dec close $49,316. HY OAS 3.56% on 30 Dec. 1 Jan is not a close. WAIT.",
+    "levels": [
+      "$57.7k",
+      "$50.0k",
+      "$49.3k close"
+    ],
+    "letterId": "2027-01-01-the-wick-came-back",
+    "letterUrl": "/issue?id=2027-01-01-the-wick-came-back",
+    "letterLabel": "Vol. 1 \u00b7 Issue 41",
+    "subscribeHook": "A UTC close back above $50,000 would reopen the round number. A wick is not that close. A close under the 5 December low would be a different sentence. That low is not a door. Charts stay free here; the call moves by email.",
+    "sourceNote": "Issue 41 charts use Coinbase Exchange UTC candles for 24\u201331 December 2026, the 24 December and 31 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and FRED BAMLH0A0HYM2 for 23\u201324 December and 28\u201330 December. 25\u201327 December are absent from the spread file. 31 December is not in that file. 1 January is a partial UTC day and is not plotted. Educational scenario research; no leverage.",
+    "packUrl": "/charts/packs/2027-01-01-the-wick-came-back.json"
+  },
+  {
     "id": "2026-12-25-the-fifty-thousand-wick-printed",
     "date": "2026-12-25",
     "kicker": "Chart Desk \u00b7 Issue 40",
