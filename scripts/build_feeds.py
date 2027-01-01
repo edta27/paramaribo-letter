@@ -54,7 +54,27 @@ def iso_day(value: str | None) -> str | None:
     return day
 
 
+def git_history_is_shallow() -> bool:
+    """True when git cannot see a path's real last commit.
+
+    actions/checkout defaults to fetch-depth 1. In that shallow clone,
+    `git log -1 -- path` reports HEAD's commit date for every file, which
+    would stamp the build day onto pages that did not change.
+    """
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip().lower()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return out == "true"
+
+
 def git_lastmod(rel: str) -> str | None:
+    if git_history_is_shallow():
+        return None
     try:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", rel],
@@ -84,9 +104,13 @@ def json_day(path: Path, *keys: str) -> str | None:
     return None
 
 
-def page_lastmod(rel: str, *json_days: str | None) -> str | None:
-    days = [d for d in (git_lastmod(rel), *json_days) if d]
+def newest_day(*values: str | None) -> str | None:
+    days = [d for d in values if d]
     return max(days) if days else None
+
+
+def page_lastmod(rel: str, *json_days: str | None) -> str | None:
+    return newest_day(git_lastmod(rel), *json_days)
 
 
 def existing_sitemap_lastmods() -> dict[str, str]:
@@ -114,9 +138,7 @@ def write_sitemap(issues: list[dict]) -> None:
     previous = existing_sitemap_lastmods()
 
     def add(loc: str, lastmod: str | None = None, priority: str = "0.5") -> None:
-        kept = previous.get(loc)
-        days = [d for d in (lastmod, kept) if d]
-        chosen = max(days) if days else None
+        chosen = newest_day(lastmod, previous.get(loc))
         url = ET.SubElement(urlset, "url")
         ET.SubElement(url, "loc").text = loc
         if chosen:

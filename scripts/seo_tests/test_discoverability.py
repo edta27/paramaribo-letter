@@ -6,7 +6,9 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -14,6 +16,18 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 SITE = "https://www.paramariboletter.com"
 CATALOG = PUBLIC / "catalog.json"
+SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+def sitemap_lastmod_for(loc: str) -> str | None:
+    tree = ET.parse(PUBLIC / "sitemap.xml")
+    for url in tree.findall("s:url", SITEMAP_NS):
+        found = url.find("s:loc", SITEMAP_NS)
+        lastmod = url.find("s:lastmod", SITEMAP_NS)
+        if found is not None and found.text == loc:
+            return lastmod.text if lastmod is not None else None
+    return None
+
 
 DOCUMENTED_ENDPOINTS = (
     "/catalog.json",
@@ -99,6 +113,15 @@ class LlmsTxtTests(unittest.TestCase):
         self.assertNotIn("vercel.app", full)
 
     def test_build_feeds_reads_catalog_and_does_not_write_it(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_feeds
+
+        research_loc = f"{SITE}/research-data"
+        previous = build_feeds.existing_sitemap_lastmods()
+        expected = build_feeds.newest_day(
+            build_feeds.page_lastmod("public/research-data.html"),
+            previous.get(research_loc),
+        )
         before = catalog_sha256()
         proc = subprocess.run(
             ["python3", str(ROOT / "scripts" / "build_feeds.py")],
@@ -110,8 +133,11 @@ class LlmsTxtTests(unittest.TestCase):
         self.assertEqual(catalog_sha256(), before)
         self.assertIn("llms.txt", proc.stdout)
         sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(f"{SITE}/research-data", sitemap)
-        self.assertIn("<lastmod>2026-12-31</lastmod>", sitemap)
+        self.assertIn(research_loc, sitemap)
+        lastmod = sitemap_lastmod_for(research_loc)
+        self.assertIsNotNone(expected)
+        self.assertEqual(lastmod, expected)
+        self.assertRegex(lastmod or "", r"^\d{4}-\d{2}-\d{2}$")
         source = (ROOT / "scripts" / "build_feeds.py").read_text(encoding="utf-8")
         self.assertIn("Never writes it", source)
         self.assertNotIn("CATALOG.write_text", source)
