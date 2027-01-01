@@ -413,9 +413,16 @@ def write_emily_csv(data: dict) -> None:
                     ]
                 )
             for bench_name, bench in (node.get("benchmarks") or {}).items():
-                test = bench.get("test") or {}
-                if not isinstance(test, dict):
-                    continue
+                test = bench.get("test")
+                if isinstance(test, dict):
+                    auc = test.get("roc_auc")
+                    ap = test.get("average_precision")
+                    brier = test.get("brier")
+                else:
+                    # constant_base_rate stores the held-out Brier as test_brier.
+                    auc = None
+                    ap = None
+                    brier = bench.get("test_brier")
                 rows.append(
                     [
                         sample,
@@ -425,11 +432,11 @@ def write_emily_csv(data: dict) -> None:
                         node.get("development_n"),
                         node.get("test_n"),
                         (node.get("test_event_rate") or {}).get("events"),
-                        test.get("roc_auc"),
+                        auc,
                         None,
                         None,
-                        test.get("average_precision"),
-                        test.get("brier"),
+                        ap,
+                        brier,
                         None,
                         None,
                         None,

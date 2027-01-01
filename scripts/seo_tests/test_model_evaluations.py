@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -96,6 +97,16 @@ class ModelEvaluationPageTests(unittest.TestCase):
         for path in ("/controller-tail-risk-oos", "/emily-vulnerability-index-eval"):
             self.assertIn(f"{SITE}{path}", llms)
             self.assertIn(f"{SITE}{path}", full)
+
+    def test_emily_csv_includes_constant_base_rate_brier(self):
+        path = PUBLIC / "emily-vulnerability-index-eval-scores.csv"
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        base = [row for row in rows if row["score"] == "constant_base_rate"]
+        self.assertGreaterEqual(len(base), 1)
+        for row in base:
+            self.assertTrue(row["brier"], row)
+            float(row["brier"])
 
 
 if __name__ == "__main__":
