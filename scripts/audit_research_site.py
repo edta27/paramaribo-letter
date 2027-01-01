@@ -109,6 +109,8 @@ def audit():
             "cases",
             "desk",
             "btc-pengu-forecast-audit",
+            "controller-tail-risk-oos",
+            "emily-vulnerability-index-eval",
             "research-data",
         ):
             if SITE + "/" + slug not in urls:

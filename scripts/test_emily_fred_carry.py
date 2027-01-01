@@ -200,8 +200,17 @@ class FredCarryTests(unittest.TestCase):
         self.public = Path(self.tmp.name)
         self.live = self.public / "emily-live.js"
         self.history = self.public / "emily-history.json"
+        self.html = self.public / "emily.html"
         self.history.write_text(json.dumps(history_seed(), indent=2) + "\n", encoding="utf-8")
         write_live(self.live, published_snapshot("2026-12-30T12:00:00Z"))
+        self.html.write_text(
+            "<html><body>\n"
+            f"{EMILY.FALLBACK_START}\n"
+            "<section id=\"emily-stale-fallback\"><p>placeholder</p></section>\n"
+            f"{EMILY.FALLBACK_END}\n"
+            "</body></html>\n",
+            encoding="utf-8",
+        )
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -209,6 +218,7 @@ class FredCarryTests(unittest.TestCase):
     def bind(self, module) -> None:
         module.LIVE_PATH = self.live
         module.HISTORY_PATH = self.history
+        module.HTML_PATH = self.html
         module.PUBLIC = self.public
 
     def patch_runtime(self, module, fetch_impl):
@@ -281,6 +291,10 @@ class FredCarryTests(unittest.TestCase):
         self.assertEqual(today["fred_carry"]["macro"]["vix"]["observation_date"], "2026-12-29")
         self.assertTrue(today["fred_carry"]["macro"]["vix"]["stale"])
         self.assertEqual(today["fred_carry"]["consumer"]["observation_date"], "2026-11-01")
+        fallback = self.html.read_text(encoding="utf-8")
+        self.assertIn("Some macro inputs are stale", fallback)
+        self.assertIn("stale — last observed 2026-12-29 (FRED outage)", fallback)
+        self.assertIn("stale — last observed 2026-11-01 (FRED outage)", fallback)
 
     def test_partial_outage_carries_only_missing_series(self) -> None:
         overrides = {
@@ -373,6 +387,36 @@ class FredCarryTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(branch_history.read_text(encoding="utf-8"))[0], history_seed()[0])
         self.assertEqual(json.loads(branch_history.read_text(encoding="utf-8"))[1], history_seed()[1])
+        fallback = self.html.read_text(encoding="utf-8")
+        self.assertNotIn("Some macro inputs are stale", fallback)
+        self.assertNotIn("FRED outage", fallback)
+        self.assertIn("Current macro inputs", fallback)
+
+    def test_fresh_html_fallback_omits_stale_notice(self) -> None:
+        snapshot = published_snapshot("2026-12-31T12:00:00Z")
+        html = EMILY.render_stale_fallback(snapshot)
+        self.assertIn("Current macro inputs", html)
+        self.assertNotIn("Some macro inputs are stale", html)
+        self.assertNotIn("FRED outage", html)
+
+    def test_fi_static_summary_notice_tracks_emily_stale_state(self) -> None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_feeds", ROOT / "scripts" / "build_feeds.py")
+        feeds = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(feeds)
+        fresh = feeds._emily_stale_notice_html(published_snapshot("2026-12-31T12:00:00Z"))
+        self.assertEqual(fresh, "")
+        stale = feeds._emily_stale_notice_html(published_snapshot("2026-12-31T12:00:00Z", stale=True))
+        self.assertIn("Some macro inputs are stale", stale)
+        self.assertIn("stale — last observed 2026-12-29 (FRED outage)", stale)
+
+    def test_stale_html_fallback_shows_badge_and_notice(self) -> None:
+        snapshot = published_snapshot("2026-12-31T12:00:00Z", stale=True)
+        html = EMILY.render_stale_fallback(snapshot)
+        self.assertIn("Some macro inputs are stale", html)
+        self.assertIn('class="emily-stale-badge"', html)
+        self.assertIn("stale — last observed 2026-12-29 (FRED outage)", html)
+        self.assertIn("stale — last observed 2026-11-01 (FRED outage)", html)
 
 
 if __name__ == "__main__":

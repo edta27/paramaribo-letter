@@ -50,8 +50,10 @@ CC BY 4.0 covers the publication's content and data, including:
 - Documentation and reports: `docs/`
 - Human-readable research pages that present that work, including
   `public/research-data.html`, `public/research-standards.html`,
-  `public/forecast-intelligence.html`, and
-  `public/btc-pengu-forecast-audit.html`
+  `public/forecast-intelligence.html`,
+  `public/btc-pengu-forecast-audit.html`,
+  `public/controller-tail-risk-oos.html`, and
+  `public/emily-vulnerability-index-eval.html`
 
 The MIT License in LICENSE covers source code and software, including
 `scripts/`, `api/`, `middleware.js`, tests, and related program files.

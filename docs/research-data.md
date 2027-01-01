@@ -145,6 +145,26 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 - Case document fields include those plus `subtitle`, `summaryHtml`, `toc`, `timeline`, `figures`, `bodyHtml`, `sources`, `disclaimer`.
 - Limitations: five cases in the current catalog. These are research notes, not forecast-ledger records.
 
+## `/controller-tail-risk-oos-results.json`
+
+- URL: https://www.paramariboletter.com/controller-tail-risk-oos-results.json
+- Source: `docs/audits/controller-tail-risk-oos-results.json`
+- Human page: https://www.paramariboletter.com/controller-tail-risk-oos
+- Purpose: Machine-readable results of the 31 December 2026 Controller tail-risk out-of-sample evaluation.
+- CSV tables: https://www.paramariboletter.com/controller-tail-risk-oos-crash-weeks.csv, https://www.paramariboletter.com/controller-tail-risk-oos-weekly-scores.csv, https://www.paramariboletter.com/controller-tail-risk-oos-controller-horizons.csv
+- Paths: `/controller-tail-risk-oos-results.json`, `/controller-tail-risk-oos-crash-weeks.csv`, `/controller-tail-risk-oos-weekly-scores.csv`, `/controller-tail-risk-oos-controller-horizons.csv`
+- Limitations: evaluation only. Live forecasts and ledger records were not changed. JSON exports stay out of the sitemap.
+
+## `/emily-vulnerability-index-eval-results.json`
+
+- URL: https://www.paramariboletter.com/emily-vulnerability-index-eval-results.json
+- Source: `docs/audits/emily-vulnerability-index-eval-results.json`
+- Human page: https://www.paramariboletter.com/emily-vulnerability-index-eval
+- Purpose: Machine-readable results of the 31 December 2026 Emily vulnerability-index evaluation.
+- CSV table: https://www.paramariboletter.com/emily-vulnerability-index-eval-scores.csv
+- Paths: `/emily-vulnerability-index-eval-results.json`, `/emily-vulnerability-index-eval-scores.csv`
+- Limitations: the live index has no published outcome or horizon. Evaluation targets were defined by the protocol. Published Emily scores were not changed. JSON exports stay out of the sitemap.
+
 ## `/feed.xml`
 
 - URL: https://www.paramariboletter.com/feed.xml

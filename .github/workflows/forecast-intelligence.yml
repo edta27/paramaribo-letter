@@ -34,6 +34,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -61,7 +63,7 @@ jobs:
           git config user.name "forecast-intelligence-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 scripts/build_feeds.py
-          git add public/forecast-intelligence.json public/forecast-ledger.json public/forecast-intelligence.html public/llms.txt public/llms-full.txt public/sitemap.xml public/feed.xml research/forecast-intelligence
+          git add public/forecast-intelligence.json public/forecast-ledger.json public/forecast-intelligence.html public/emily.html public/llms.txt public/llms-full.txt public/sitemap.xml public/feed.xml research/forecast-intelligence
           if git diff --staged --quiet; then
             echo "No Forecast Intelligence changes"
             exit 0

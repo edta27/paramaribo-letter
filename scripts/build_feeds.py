@@ -27,6 +27,8 @@ STATIC_PAGES = (
     ("/charts", "public/charts.html", "0.75"),
     ("/forecast-intelligence", "public/forecast-intelligence.html", "0.8"),
     ("/btc-pengu-forecast-audit", "public/btc-pengu-forecast-audit.html", "0.8"),
+    ("/controller-tail-risk-oos", "public/controller-tail-risk-oos.html", "0.8"),
+    ("/emily-vulnerability-index-eval", "public/emily-vulnerability-index-eval.html", "0.8"),
     ("/research-standards", "public/research-standards.html", "0.8"),
     ("/research-data", "public/research-data.html", "0.75"),
     ("/market-data-downloader", "public/market-data-downloader.html", "0.7"),
@@ -54,7 +56,27 @@ def iso_day(value: str | None) -> str | None:
     return day
 
 
+def git_history_is_shallow() -> bool:
+    """True when git cannot see a path's real last commit.
+
+    actions/checkout defaults to fetch-depth 1. In that shallow clone,
+    `git log -1 -- path` reports HEAD's commit date for every file, which
+    would stamp the build day onto pages that did not change.
+    """
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip().lower()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return out == "true"
+
+
 def git_lastmod(rel: str) -> str | None:
+    if git_history_is_shallow():
+        return None
     try:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", rel],
@@ -84,9 +106,13 @@ def json_day(path: Path, *keys: str) -> str | None:
     return None
 
 
-def page_lastmod(rel: str, *json_days: str | None) -> str | None:
-    days = [d for d in (git_lastmod(rel), *json_days) if d]
+def newest_day(*values: str | None) -> str | None:
+    days = [d for d in values if d]
     return max(days) if days else None
+
+
+def page_lastmod(rel: str, *json_days: str | None) -> str | None:
+    return newest_day(git_lastmod(rel), *json_days)
 
 
 def existing_sitemap_lastmods() -> dict[str, str]:
@@ -114,9 +140,7 @@ def write_sitemap(issues: list[dict]) -> None:
     previous = existing_sitemap_lastmods()
 
     def add(loc: str, lastmod: str | None = None, priority: str = "0.5") -> None:
-        kept = previous.get(loc)
-        days = [d for d in (lastmod, kept) if d]
-        chosen = max(days) if days else None
+        chosen = newest_day(lastmod, previous.get(loc))
         url = ET.SubElement(urlset, "url")
         ET.SubElement(url, "loc").text = loc
         if chosen:
@@ -247,6 +271,8 @@ License: source code is MIT. Newsletter issues, research data, ledgers, reports,
 - [Research standards]({SITE}/research-standards): Evaluation rules, limitations and disclosures.
 - [Forecast Intelligence]({SITE}/forecast-intelligence): Live evidence, regimes, Challenger findings and ledger summary.
 - [BTC and PENGU forecast audit]({SITE}/btc-pengu-forecast-audit): 48-week retrospective weekly-low reconstruction.
+- [Controller tail-risk evaluation]({SITE}/controller-tail-risk-oos): Out-of-sample weekly-low and Controller tail-risk scores. PENGU crash-week reconstruction missed 9/9 weeks.
+- [Emily vulnerability index evaluation]({SITE}/emily-vulnerability-index-eval): Historical stress evaluation. The index has no published outcome or horizon. Held-out 7-day AUC 0.31.
 - [Research data]({SITE}/research-data): Human-readable notes on the public JSON and feed endpoints, including CC BY 4.0 licensing and citation.
 - [Emily]({SITE}/emily): Daily market snapshot, panic vulnerability and active panic.
 - [Charts]({SITE}/charts): Chart desk packs and the long-horizon atlas.
@@ -266,6 +292,8 @@ License: source code is MIT. Newsletter issues, research data, ledgers, reports,
 - [Editorial forecast ledger]({SITE}/editorial-forecast-ledger.json): Prospective editorial ledger. Separate from Forecast Intelligence.
 - [Editorial legacy register]({SITE}/editorial-forecast-legacy-register.json): Quoted historical editorial forecasts. Unscorable.
 - [Emily history]({SITE}/emily-history.json): Daily Emily snapshot rows.
+- [Controller tail-risk results]({SITE}/controller-tail-risk-oos-results.json): Machine-readable out-of-sample tail-risk evaluation.
+- [Emily vulnerability evaluation results]({SITE}/emily-vulnerability-index-eval-results.json): Machine-readable vulnerability-index evaluation.
 - [Chart catalog]({SITE}/charts/catalog.json): Chart desk pack index.
 - [Chart atlas]({SITE}/charts/atlas.json): Long-horizon chart briefs.
 - [Case catalog]({SITE}/cases/catalog.json): Case study index.
@@ -339,6 +367,79 @@ def _ledger_counts(path: Path) -> dict[str, int]:
     }
 
 
+def _emily_live_snapshot() -> dict:
+    path = PUBLIC / "emily-live.js"
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    if "window.EMILY_LIVE=" not in text:
+        return {}
+    payload = text.split("window.EMILY_LIVE=", 1)[1].strip()
+    if payload.endswith(";"):
+        payload = payload[:-1]
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _emily_stale_notice_html(snapshot: dict) -> str:
+    items: list[str] = []
+    labels = {
+        "vix": "VIX", "ten_year": "US 10-year yield", "hy": "High-yield spread", "oil": "WTI oil",
+        "dollar": "Broad dollar", "sp500": "S&P 500", "nasdaq": "Nasdaq",
+    }
+    macro = snapshot.get("macro") or {}
+    if isinstance(macro, dict):
+        for key, row in macro.items():
+            if isinstance(row, dict) and row.get("stale"):
+                date = row.get("observation_date") or row.get("date") or "unknown"
+                items.append(f"{html.escape(labels.get(str(key), str(key)))} last observed {html.escape(str(date))}")
+    consumer = snapshot.get("consumer")
+    if isinstance(consumer, dict) and consumer.get("stale"):
+        date = consumer.get("observation_date") or consumer.get("date") or "unknown"
+        items.append(f"Consumer exhaustion last observed {html.escape(str(date))}")
+    equity = snapshot.get("equity_rates")
+    if isinstance(equity, dict) and equity.get("stale"):
+        date = equity.get("observation_date") or equity.get("latest_date") or equity.get("date") or "unknown"
+        items.append(f"Equity–rates divergence last observed {html.escape(str(date))}")
+    if not items:
+        return ""
+    badges = []
+    for key, row in (macro.items() if isinstance(macro, dict) else []):
+        if isinstance(row, dict) and row.get("stale"):
+            date = html.escape(str(row.get("observation_date") or row.get("date") or "unknown"))
+            badges.append(
+                f"{html.escape(labels.get(str(key), str(key)))} {html.escape(str(row.get('value', '—')))} "
+                f'<span class="emily-stale-badge">stale — last observed {date} (FRED outage)</span>'
+            )
+    extra = (" Carried Emily inputs: " + " · ".join(badges) + ".") if badges else ""
+    return (
+        '<div class="note emily-stale-notice" role="status">'
+        "<strong>Some macro inputs are stale.</strong> "
+        "FRED did not refresh, so Emily is carrying the last verified print. "
+        + " · ".join(items)
+        + "."
+        + extra
+        + "</div>"
+    )
+
+
+def write_emily_stale_fallback() -> None:
+    """Refresh Emily's no-JS macro table from the published snapshot. Does not write catalog.json."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("update_emily", ROOT / "scripts" / "update_emily.py")
+    if spec is None or spec.loader is None:
+        raise SystemExit("could not load scripts/update_emily.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    snapshot = _emily_live_snapshot()
+    if snapshot:
+        module.write_stale_fallback(snapshot)
+        print(f"wrote Emily no-JS fallback in {(PUBLIC / 'emily.html').relative_to(ROOT)}")
+
+
 def write_fi_static_summary() -> None:
     html_text = FI_HTML.read_text(encoding="utf-8")
     fi = json.loads((PUBLIC / "forecast-intelligence.json").read_text(encoding="utf-8"))
@@ -359,9 +460,10 @@ def write_fi_static_summary() -> None:
           <h1>Forecast Intelligence</h1>
           <p class="lede">{html.escape(headline)}</p>
           <p class="note">Last updated {html.escape(str(generated))}. Ledger records: {fi_counts["entries"]}. Issued forecasts: {fi_counts["issued"]}. Resolved: {fi_counts["resolved"]}. Still open: {fi_counts["open"]}. Editorial ledger issued forecasts: {int(ed.get("issued_forecasts") or 0)}.{html.escape(block_note)} Probabilities are model-implied and uncalibrated. This summary is in the first HTML response; charts and tables still load from the JSON file.</p>
+          {_emily_stale_notice_html(_emily_live_snapshot())}
         </section>
         <noscript><p class="note">JavaScript renders the full evidence tables. The same snapshot is at <a href="/forecast-intelligence.json">/forecast-intelligence.json</a>.</p></noscript>
-        <p class="note">Machine-readable data: <a href="/forecast-intelligence.json">forecast-intelligence.json</a> · <a href="/forecast-ledger.json">forecast-ledger.json</a> · <a href="/editorial-forecast-ledger.json">editorial-forecast-ledger.json</a> · <a href="/research-data">research data documentation</a> · <a href="/btc-pengu-forecast-audit">48-week forecast audit</a>.</p>
+        <p class="note">Machine-readable data: <a href="/forecast-intelligence.json">forecast-intelligence.json</a> · <a href="/forecast-ledger.json">forecast-ledger.json</a> · <a href="/editorial-forecast-ledger.json">editorial-forecast-ledger.json</a> · <a href="/research-data">research data documentation</a> · <a href="/btc-pengu-forecast-audit">48-week forecast audit</a> · <a href="/controller-tail-risk-oos">Controller tail-risk evaluation</a> · <a href="/emily-vulnerability-index-eval">Emily vulnerability evaluation</a>.</p>
         {FI_SUMMARY_END}"""
     if FI_SUMMARY_START in html_text and FI_SUMMARY_END in html_text:
         before, rest = html_text.split(FI_SUMMARY_START, 1)
@@ -384,6 +486,7 @@ def main() -> int:
     write_rss(issues)
     write_llms(issues)
     write_fi_static_summary()
+    write_emily_stale_fallback()
     return 0
 
 

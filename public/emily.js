@@ -4,6 +4,8 @@
   const data = window.EMILY_LIVE;
   const root = document.getElementById("emily-live-root");
   if (!data || !root) return;
+  const fallback = document.getElementById("emily-stale-fallback");
+  if (fallback) fallback.hidden = true;
 
   const esc = (value) => String(value == null ? "—" : value)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -134,16 +136,32 @@
     ? `<p class="emily-sources"><strong>Unavailable today:</strong> ${esc(model.missing.join(" · "))}</p>`
     : `<p class="emily-sources"><strong>Coverage:</strong> all configured free feeds returned usable observations.</p>`) + staleCoverage;
 
-  const staleNote = (row) => (row && row.stale
-    ? ` · stale, original observation ${esc(row.observation_date || row.date)}`
+  const observationDate = (row) => (row && (row.observation_date || row.date || row.latest_date)) || "";
+  const staleBadge = (row) => (row && row.stale
+    ? ` <span class="emily-stale-badge">stale — last observed ${esc(observationDate(row) || "unknown")} (FRED outage)</span>`
     : "");
-  const vix = m.vix ? `${n(m.vix.value, 2)}${staleNote(m.vix)}` : "unknown";
-  const ten = m.ten_year ? `${n(m.ten_year.value, 2)}%${staleNote(m.ten_year)}` : "unknown";
-  const hy = m.hy ? `${n(m.hy.value, 2)}%${staleNote(m.hy)}` : "unknown";
-  const oil = m.oil ? `$${n(m.oil.value, 2)}${staleNote(m.oil)}` : "unknown";
-  const sp = m.sp500 ? `${signed(m.sp500.change_5obs_pct)}${staleNote(m.sp500)}` : "unknown";
-  const dollar = m.dollar ? `${signed(m.dollar.change_5obs_pct)}${staleNote(m.dollar)}` : "unknown";
+  const withBadge = (text, row) => `${esc(text)}${staleBadge(row)}`;
+  const vix = m.vix ? withBadge(n(m.vix.value, 2), m.vix) : "unknown";
+  const ten = m.ten_year ? withBadge(`${n(m.ten_year.value, 2)}%`, m.ten_year) : "unknown";
+  const hy = m.hy ? withBadge(`${n(m.hy.value, 2)}%`, m.hy) : "unknown";
+  const oil = m.oil ? withBadge(`$${n(m.oil.value, 2)}`, m.oil) : "unknown";
+  const sp = m.sp500 ? withBadge(signed(m.sp500.change_5obs_pct), m.sp500) : "unknown";
+  const dollar = m.dollar ? withBadge(signed(m.dollar.change_5obs_pct), m.dollar) : "unknown";
+  const nasdaq = m.nasdaq ? withBadge(signed(m.nasdaq.change_5obs_pct), m.nasdaq) : "unknown";
   const staleMacro = Object.entries(m).filter(([, row]) => row && row.stale);
+  const staleLabels = {
+    vix: "VIX", ten_year: "US 10-year yield", hy: "High-yield spread", oil: "WTI oil",
+    dollar: "Broad dollar", sp500: "S&P 500", nasdaq: "Nasdaq", consumer: "Consumer exhaustion",
+    "equity-rates": "Equity–rates divergence",
+  };
+  const staleInputs = [
+    ...staleMacro.map(([key, row]) => ({ name: staleLabels[key] || key, date: observationDate(row) })),
+    ...(consumer.stale ? [{ name: staleLabels.consumer, date: observationDate(consumer) }] : []),
+    ...(equityRates.stale ? [{ name: staleLabels["equity-rates"], date: observationDate(equityRates) }] : []),
+  ];
+  const staleNotice = staleInputs.length
+    ? `<div class="note emily-stale-notice" role="status"><strong>Some macro inputs are stale.</strong> FRED did not refresh, so Emily is carrying the last verified print. ${staleInputs.map((item) => `${esc(item.name)} last observed ${esc(item.date || "unknown")}`).join(" · ")}.</div>`
+    : "";
   const treasuryTotal = Number.isFinite(Number(treasury.total_holdings_btc))
     ? `${(Number(treasury.total_holdings_btc) / 1e6).toFixed(2)}M BTC`
     : "Awaiting snapshot";
@@ -168,6 +186,7 @@
       <h1>${esc(data.headline)}</h1>
       <p class="lede">${esc(data.summary)}</p>
       <p class="emily-updated">Updated <time datetime="${esc(data.updated_at)}">${esc(when(data.updated_at))}</time> · ${esc(data.quality)} · Decision: <span class="emily-call">${esc(data.decision)}</span></p>
+      ${staleNotice}
     </section>
 
     <section class="emily-status-grid" aria-label="Emily's market meters">
@@ -189,6 +208,11 @@
     <a class="emily-fi-link" href="/btc-pengu-forecast-audit">
       <span>Forecast audit · December 15, 2026</span>
       <strong>BTC and PENGU weekly lows · Explore the 48-week backtest →</strong>
+    </a>
+
+    <a class="emily-fi-link" href="/emily-vulnerability-index-eval">
+      <span>Vulnerability index evaluation · December 31, 2026</span>
+      <strong>No published outcome or horizon. Held-out 7-day AUC 0.31. Amber false-alarm rate 89%. →</strong>
     </a>
 
     <section class="emily-change" aria-labelledby="emily-change-title">
@@ -249,23 +273,23 @@
       <details class="emily-panel emily-panel--wide emily-disclosure">
         <summary>
           <span><small>Consumer exhaustion</small><strong>Are households spending beyond their income support?</strong></span>
-          <span class="emily-disclosure-status">${esc(consumer.score)} / 100 · ${esc(consumer.band)}</span>
+          <span class="emily-disclosure-status">${esc(consumer.score)} / 100 · ${esc(consumer.band)}${staleBadge(consumer)}</span>
         </summary>
         <div class="emily-disclosure-body">
         <div class="emily-table-wrap">
           <table class="emily-table">
             <thead><tr><th>Evidence</th><th>Latest reading</th><th>Interpretation</th></tr></thead>
             <tbody>
-              <tr><td>Real consumer spending</td><td>${signed(consumer.real_spending_change_3obs_pct)}</td><td>Three-observation change in inflation-adjusted spending.</td></tr>
-              <tr><td>Real disposable income</td><td>${signed(consumer.real_income_change_3obs_pct)}</td><td>The income available to sustain that spending.</td></tr>
-              <tr><td>Spending minus income</td><td>${signed(consumer.spending_income_gap_3obs_pp, " pp")}</td><td>A persistent positive gap can signal reliance on saving or credit.</td></tr>
-              <tr><td>Personal saving rate</td><td>${n(consumer.saving_rate_pct, 1)}%</td><td>A thinner household buffer raises sensitivity to a labor or price shock.</td></tr>
-              <tr><td>Consumer sentiment</td><td>${n(consumer.sentiment_index, 1)}</td><td>Soft data can weaken before hard spending rolls over.</td></tr>
+              <tr><td>Real consumer spending</td><td>${withBadge(signed(consumer.real_spending_change_3obs_pct), consumer)}</td><td>Three-observation change in inflation-adjusted spending.</td></tr>
+              <tr><td>Real disposable income</td><td>${withBadge(signed(consumer.real_income_change_3obs_pct), consumer)}</td><td>The income available to sustain that spending.</td></tr>
+              <tr><td>Spending minus income</td><td>${withBadge(signed(consumer.spending_income_gap_3obs_pp, " pp"), consumer)}</td><td>A persistent positive gap can signal reliance on saving or credit.</td></tr>
+              <tr><td>Personal saving rate</td><td>${withBadge(`${n(consumer.saving_rate_pct, 1)}%`, consumer)}</td><td>A thinner household buffer raises sensitivity to a labor or price shock.</td></tr>
+              <tr><td>Consumer sentiment</td><td>${withBadge(n(consumer.sentiment_index, 1), consumer)}</td><td>Soft data can weaken before hard spending rolls over.</td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>Consumer Exhaustion score:</strong> ${esc(consumer.score)} / 100 · ${esc(consumer.band)}. It raises panic vulnerability only when spending-income divergence, low saving and weak sentiment agree.</p>
-        <p class="emily-updated">Latest monthly observation set through ${esc(consumer.observation_date || consumer.date)}.${consumer.stale ? ` Stale carry-forward of the last verified print from ${esc(consumer.observation_date || consumer.date)}.` : ""} This is a slow-moving vulnerability signal, not evidence of active panic.</p>
+        <p class="emily-updated">Latest monthly observation set through ${esc(consumer.observation_date || consumer.date)}.${staleBadge(consumer)} This is a slow-moving vulnerability signal, not evidence of active panic.</p>
         </div>
       </details>
 
@@ -292,30 +316,30 @@
       <details class="emily-panel emily-panel--wide emily-disclosure">
         <summary>
           <span><small>Equity–rates divergence</small><strong>Are growth equities ignoring expensive money?</strong></span>
-          <span class="emily-disclosure-status">${esc(equityRates.score)} / 100 · ${esc(equityRates.band)}</span>
+          <span class="emily-disclosure-status">${esc(equityRates.score)} / 100 · ${esc(equityRates.band)}${staleBadge(equityRates)}</span>
         </summary>
         <div class="emily-disclosure-body">
         <div class="emily-table-wrap">
           <table class="emily-table">
             <thead><tr><th>Evidence</th><th>Latest reading</th><th>Interpretation</th></tr></thead>
             <tbody>
-              <tr><td>Nasdaq momentum</td><td>${signed(equityRates.nasdaq_change_5obs_pct)}</td><td>Strong growth-stock momentum can conceal weakening participation elsewhere.</td></tr>
-              <tr><td>Distance from 45-day high</td><td>${signed(equityRates.nasdaq_distance_from_45d_high_pct)}</td><td>A reading near zero means the Nasdaq remains close to its recent high.</td></tr>
-              <tr><td>10-year Treasury</td><td>${n(equityRates.ten_year_yield_pct, 2)}% · ${signed(equityRates.ten_year_change_5obs_bp, " bp", 0)}</td><td>High or rising long yields increase the discount rate applied to future earnings.</td></tr>
-              <tr><td>Nasdaq minus S&amp;P 500</td><td>${signed(equityRates.nasdaq_vs_sp500_5obs_pp, " pp")}</td><td>A leadership proxy—not a full breadth measure—for whether growth stocks are doing most of the lifting.</td></tr>
-              <tr><td>Shock pricing</td><td>VIX ${n(equityRates.vix, 2)} · HY ${n(equityRates.hy_spread_pct, 2)}%</td><td>Calm volatility and credit alongside expensive money can indicate latent complacency.</td></tr>
+              <tr><td>Nasdaq momentum</td><td>${withBadge(signed(equityRates.nasdaq_change_5obs_pct), m.nasdaq)}</td><td>Strong growth-stock momentum can conceal weakening participation elsewhere.</td></tr>
+              <tr><td>Distance from 45-day high</td><td>${withBadge(signed(equityRates.nasdaq_distance_from_45d_high_pct), m.nasdaq)}</td><td>A reading near zero means the Nasdaq remains close to its recent high.</td></tr>
+              <tr><td>10-year Treasury</td><td>${withBadge(`${n(equityRates.ten_year_yield_pct, 2)}% · ${signed(equityRates.ten_year_change_5obs_bp, " bp", 0)}`, m.ten_year)}</td><td>High or rising long yields increase the discount rate applied to future earnings.</td></tr>
+              <tr><td>Nasdaq minus S&amp;P 500</td><td>${withBadge(signed(equityRates.nasdaq_vs_sp500_5obs_pp, " pp"), (m.nasdaq && m.nasdaq.stale) ? m.nasdaq : m.sp500)}</td><td>A leadership proxy—not a full breadth measure—for whether growth stocks are doing most of the lifting.</td></tr>
+              <tr><td>Shock pricing</td><td>VIX ${withBadge(n(equityRates.vix, 2), m.vix)} · HY ${withBadge(`${n(equityRates.hy_spread_pct, 2)}%`, m.hy)}</td><td>Calm volatility and credit alongside expensive money can indicate latent complacency.</td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>Equity–Rates Divergence score:</strong> ${esc(equityRates.score)} / 100 · ${esc(equityRates.band)}. ${esc(equityRates.interpretation)}</p>
-        <p class="emily-updated">Latest available observation: ${esc(equityRates.latest_date)}.${equityRates.stale ? ` FRED did not refresh, so this score reuses the last verified print from ${esc(equityRates.latest_date)}.` : ""} This module contributes to panic vulnerability but never raises active panic by itself.</p>
+        <p class="emily-updated">Latest available observation: ${esc(equityRates.latest_date)}.${staleBadge(equityRates)} This module contributes to panic vulnerability but never raises active panic by itself.</p>
         </div>
       </details>
 
       <details class="emily-panel emily-panel--wide emily-disclosure">
         <summary>
           <span><small>Surrounding markets</small><strong>Is stress synchronizing?</strong></span>
-          <span class="emily-disclosure-status">VIX ${esc(vix)} · HY ${esc(hy)}</span>
+          <span class="emily-disclosure-status">VIX ${vix} · HY ${hy}</span>
         </summary>
         <div class="emily-disclosure-body">
         <div class="emily-table-wrap">
@@ -327,11 +351,12 @@
               <tr><td>Rates</td><td>10-year ${ten}</td><td>High long yields tighten financial conditions.</td></tr>
               <tr><td>Energy</td><td>WTI ${oil}</td><td>An oil shock can revive inflation and policy stress.</td></tr>
               <tr><td>Equities</td><td>Five-observation move ${sp}</td><td>Confirms or rejects broad risk-off transmission.</td></tr>
+              <tr><td>Nasdaq</td><td>Five-observation move ${nasdaq}</td><td>Growth-equity momentum used by the equity–rates module.</td></tr>
               <tr><td>Dollar</td><td>Five-observation move ${dollar}</td><td>A fast dollar rise can drain global liquidity.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="emily-updated">Latest available macro date: ${esc(model.latest_macro_date)}. ${staleMacro.length ? `FRED did not refresh. Carried stale prints: ${staleMacro.map(([key, row]) => `${esc(key)} from ${esc(row.observation_date || row.date)}`).join(" · ")}.` : "Traditional-market feeds naturally lag on weekends and holidays."}</p>
+        <p class="emily-updated">Latest available macro date: ${esc(model.latest_macro_date)}. ${staleMacro.length ? `FRED did not refresh. ${staleMacro.map(([key, row]) => `${esc(key)}${staleBadge(row)}`).join(" · ")}.` : "Traditional-market feeds naturally lag on weekends and holidays."}</p>
         </div>
       </details>
 
