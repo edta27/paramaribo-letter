@@ -359,6 +359,79 @@ def _ledger_counts(path: Path) -> dict[str, int]:
     }
 
 
+def _emily_live_snapshot() -> dict:
+    path = PUBLIC / "emily-live.js"
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    if "window.EMILY_LIVE=" not in text:
+        return {}
+    payload = text.split("window.EMILY_LIVE=", 1)[1].strip()
+    if payload.endswith(";"):
+        payload = payload[:-1]
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _emily_stale_notice_html(snapshot: dict) -> str:
+    items: list[str] = []
+    labels = {
+        "vix": "VIX", "ten_year": "US 10-year yield", "hy": "High-yield spread", "oil": "WTI oil",
+        "dollar": "Broad dollar", "sp500": "S&P 500", "nasdaq": "Nasdaq",
+    }
+    macro = snapshot.get("macro") or {}
+    if isinstance(macro, dict):
+        for key, row in macro.items():
+            if isinstance(row, dict) and row.get("stale"):
+                date = row.get("observation_date") or row.get("date") or "unknown"
+                items.append(f"{html.escape(labels.get(str(key), str(key)))} last observed {html.escape(str(date))}")
+    consumer = snapshot.get("consumer")
+    if isinstance(consumer, dict) and consumer.get("stale"):
+        date = consumer.get("observation_date") or consumer.get("date") or "unknown"
+        items.append(f"Consumer exhaustion last observed {html.escape(str(date))}")
+    equity = snapshot.get("equity_rates")
+    if isinstance(equity, dict) and equity.get("stale"):
+        date = equity.get("observation_date") or equity.get("latest_date") or equity.get("date") or "unknown"
+        items.append(f"Equity–rates divergence last observed {html.escape(str(date))}")
+    if not items:
+        return ""
+    badges = []
+    for key, row in (macro.items() if isinstance(macro, dict) else []):
+        if isinstance(row, dict) and row.get("stale"):
+            date = html.escape(str(row.get("observation_date") or row.get("date") or "unknown"))
+            badges.append(
+                f"{html.escape(labels.get(str(key), str(key)))} {html.escape(str(row.get('value', '—')))} "
+                f'<span class="emily-stale-badge">stale — last observed {date} (FRED outage)</span>'
+            )
+    extra = (" Carried Emily inputs: " + " · ".join(badges) + ".") if badges else ""
+    return (
+        '<div class="note emily-stale-notice" role="status">'
+        "<strong>Some macro inputs are stale.</strong> "
+        "FRED did not refresh, so Emily is carrying the last verified print. "
+        + " · ".join(items)
+        + "."
+        + extra
+        + "</div>"
+    )
+
+
+def write_emily_stale_fallback() -> None:
+    """Refresh Emily's no-JS macro table from the published snapshot. Does not write catalog.json."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("update_emily", ROOT / "scripts" / "update_emily.py")
+    if spec is None or spec.loader is None:
+        raise SystemExit("could not load scripts/update_emily.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    snapshot = _emily_live_snapshot()
+    if snapshot:
+        module.write_stale_fallback(snapshot)
+        print(f"wrote Emily no-JS fallback in {(PUBLIC / 'emily.html').relative_to(ROOT)}")
+
+
 def write_fi_static_summary() -> None:
     html_text = FI_HTML.read_text(encoding="utf-8")
     fi = json.loads((PUBLIC / "forecast-intelligence.json").read_text(encoding="utf-8"))
@@ -379,6 +452,7 @@ def write_fi_static_summary() -> None:
           <h1>Forecast Intelligence</h1>
           <p class="lede">{html.escape(headline)}</p>
           <p class="note">Last updated {html.escape(str(generated))}. Ledger records: {fi_counts["entries"]}. Issued forecasts: {fi_counts["issued"]}. Resolved: {fi_counts["resolved"]}. Still open: {fi_counts["open"]}. Editorial ledger issued forecasts: {int(ed.get("issued_forecasts") or 0)}.{html.escape(block_note)} Probabilities are model-implied and uncalibrated. This summary is in the first HTML response; charts and tables still load from the JSON file.</p>
+          {_emily_stale_notice_html(_emily_live_snapshot())}
         </section>
         <noscript><p class="note">JavaScript renders the full evidence tables. The same snapshot is at <a href="/forecast-intelligence.json">/forecast-intelligence.json</a>.</p></noscript>
         <p class="note">Machine-readable data: <a href="/forecast-intelligence.json">forecast-intelligence.json</a> · <a href="/forecast-ledger.json">forecast-ledger.json</a> · <a href="/editorial-forecast-ledger.json">editorial-forecast-ledger.json</a> · <a href="/research-data">research data documentation</a> · <a href="/btc-pengu-forecast-audit">48-week forecast audit</a>.</p>
@@ -404,6 +478,7 @@ def main() -> int:
     write_rss(issues)
     write_llms(issues)
     write_fi_static_summary()
+    write_emily_stale_fallback()
     return 0
 
 

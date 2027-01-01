@@ -53,6 +53,40 @@
     ).format(d);
   };
   var chip = function (text, tone) { return '<span class="fi-chip fi-chip--' + esc(tone || "neutral") + '">' + esc(text) + "</span>"; };
+  var emilySnapshot = function () {
+    if (root && root.EMILY_LIVE) return root.EMILY_LIVE;
+    if (typeof globalThis !== "undefined" && globalThis.EMILY_LIVE) return globalThis.EMILY_LIVE;
+    return null;
+  };
+  var observationDate = function (row) {
+    return (row && (row.observation_date || row.date || row.latest_date)) || "";
+  };
+  var staleBadge = function (row) {
+    if (!row || !row.stale) return "";
+    return ' <span class="emily-stale-badge">stale — last observed ' + esc(observationDate(row) || "unknown") + " (FRED outage)</span>";
+  };
+  var emilyStaleInputs = function (emily) {
+    if (!emily) return [];
+    var items = [];
+    var macro = emily.macro || {};
+    var labels = { vix: "VIX", ten_year: "US 10-year yield", hy: "High-yield spread", oil: "WTI oil", dollar: "Broad dollar", sp500: "S&P 500", nasdaq: "Nasdaq" };
+    Object.keys(macro).forEach(function (key) {
+      var row = macro[key];
+      if (row && row.stale) items.push({ name: labels[key] || key, date: observationDate(row), row: row });
+    });
+    if (emily.consumer && emily.consumer.stale) items.push({ name: "Consumer exhaustion", date: observationDate(emily.consumer), row: emily.consumer });
+    if (emily.equity_rates && emily.equity_rates.stale) items.push({ name: "Equity–rates divergence", date: observationDate(emily.equity_rates), row: emily.equity_rates });
+    return items;
+  };
+  var emilyStaleNotice = function (emily) {
+    var items = emilyStaleInputs(emily);
+    if (!items.length) return "";
+    return '<div class="note emily-stale-notice" role="status"><strong>Some macro inputs are stale.</strong> FRED did not refresh, so Emily is carrying the last verified print. ' +
+      items.map(function (item) { return esc(item.name) + " last observed " + esc(item.date || "unknown"); }).join(" · ") + ".</div>";
+  };
+  var emilyMacroRow = function (emily, key) {
+    return emily && emily.macro ? emily.macro[key] : null;
+  };
   var freshTone = { fresh: "good", delayed: "watch", stale: "risk", missing: "risk", unknown_time: "watch", static: "neutral", future_dated: "risk" };
   var sevTone = { high: "risk", medium: "watch", low: "neutral", info: "neutral" };
   var statusTone = function (s) {
@@ -148,7 +182,7 @@
       '<section class="emily-hero" id="fi-top"><div class="thesis-eyebrow">Emily · Forecast Intelligence</div><h1>' + esc(ex.headline) +
       '</h1><p class="lede">An evidence ledger, regime engine and forecast record that scores itself. Every number links to its source; every forecast stays on the record whether it works or not.</p>' +
       '<p class="emily-updated">Built <time datetime="' + esc(d.generated_at) + '">' + when(d.generated_at) + "</time> · Model " + esc(d.model_version) +
-      " · Data quality " + esc(ex.data_quality) + " · Confidence " + esc(ex.confidence_grade) + " · " + mode + '</p><div class="note fi-mode-note">' + esc(d.mode_note) + "</div></section>" +
+      " · Data quality " + esc(ex.data_quality) + " · Confidence " + esc(ex.confidence_grade) + " · " + mode + '</p>' + emilyStaleNotice(emilySnapshot()) + '<div class="note fi-mode-note">' + esc(d.mode_note) + "</div></section>" +
       '<div class="fi-status">' + Object.keys(d.status || {}).map(function (k) {
         return '<span class="fi-status-item"><small>' + esc(k.replace(/_/g, " ")) + "</small>" + chip(d.status[k], statusTone(d.status[k])) + "</span>";
       }).join("") + "</div>";
@@ -347,7 +381,9 @@
       var s = scores[k];
       return "<h3>" + esc(s.name) + ": " + (isNum(s.score) ? s.score + " / 100" : "withheld (" + esc(s.withheld_reason) + ")") + " · coverage " + pct(s.coverage) + "</h3>" +
         table(["Component", "Evidence", "Risk", "Weight"], s.components.map(function (c) {
-          return tr([esc(c.name), esc(c.evidence), isNum(c.risk) ? c.risk + "/100" : chip("missing", "watch"), esc(c.weight)]);
+          var evidence = esc(c.evidence);
+          if (/Emily/i.test(c.name || "") && /dollar/i.test(c.name || "")) evidence += staleBadge(emilyMacroRow(emilySnapshot(), "dollar"));
+          return tr([esc(c.name), evidence, isNum(c.risk) ? c.risk + "/100" : chip("missing", "watch"), esc(c.weight)]);
         }), "emily-table--compact");
     }).join("");
     var body = table(["Indicator", "Latest", "Change", "1y pct", "As of", "Source", "Status"], rows, "fi-liq-table") +
@@ -594,6 +630,8 @@
     var e = d.evidence || {};
     var rows = (e.records || []).filter(function (r) { return r.kind !== "hypothesis"; }).map(function (r) {
       var value = isNum(r.value) ? (Math.abs(r.value) >= 1e6 ? usd(r.value) : num(r.value, Math.abs(r.value) < 10 ? 4 : 2)) + " " + esc(r.unit === "USD" ? "" : r.unit) : "—";
+      var emilyKey = r.id === "emily:oil" ? "oil" : r.id === "emily:dollar" ? "dollar" : null;
+      value += staleBadge(emilyKey ? emilyMacroRow(emilySnapshot(), emilyKey) : null);
       return '<tr id="src-' + esc(r.id.replace(/[^a-z0-9]/gi, "-")) + '"><td><strong>' + esc(r.label) + "</strong><small>" + esc(r.id) + "</small></td><td>" + value + "</td><td>" +
         (r.source_url ? '<a href="' + esc(r.source_url) + '">' + esc(r.source_label) + "</a>" : esc(r.source_label)) + " <small>tier " + esc(r.tier) + "</small></td><td>" + when(r.observed_at) +
         (isNum(r.age_hours) ? "<small>" + Math.round(r.age_hours) + " h old</small>" : "") + "</td><td>" + chip(/^unavailable:/.test(r.id) ? "unavailable" : r.freshness, /^unavailable:/.test(r.id) ? "neutral" : freshTone[r.freshness]) +
@@ -643,7 +681,7 @@
     update();
   }
 
-  var api = { systemicState: systemicState, render: render, usd: usd, esc: esc };
+  var api = { systemicState: systemicState, render: render, usd: usd, esc: esc, emilyStaleNotice: emilyStaleNotice, staleBadge: staleBadge };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var el = document.getElementById("fi-root");

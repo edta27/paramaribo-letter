@@ -30,6 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 LIVE_PATH = PUBLIC / "emily-live.js"
 HISTORY_PATH = PUBLIC / "emily-history.json"
+HTML_PATH = PUBLIC / "emily.html"
+FALLBACK_START = "<!-- emily-stale-fallback:start -->"
+FALLBACK_END = "<!-- emily-stale-fallback:end -->"
+STALE_BADGE_TEXT = "stale — last observed {date} (FRED outage)"
 USER_AGENT = "Paramaribo-Letter-Emily/1.0 (+https://www.paramariboletter.com/emily)"
 FRED_CARRY_MAX_AGE = timedelta(days=7)
 FRED_CARRY_SOURCE = "Last verified FRED print (maximum 7-day carry)"
@@ -241,6 +245,141 @@ def mark_stale(detail: list[dict[str, Any]], name: str) -> None:
         if item["name"] == name:
             item["stale"] = True
             item["source"] = FRED_CARRY_SOURCE
+
+
+def observation_date(row: dict[str, Any] | None) -> str:
+    if not isinstance(row, dict):
+        return ""
+    return str(row.get("observation_date") or row.get("date") or row.get("latest_date") or "")
+
+
+def stale_badge_html(row: dict[str, Any] | None) -> str:
+    if not isinstance(row, dict) or not row.get("stale"):
+        return ""
+    date = observation_date(row) or "unknown"
+    return f'<span class="emily-stale-badge">{html.escape(STALE_BADGE_TEXT.format(date=date))}</span>'
+
+
+def collect_stale_inputs(snapshot: dict[str, Any]) -> list[tuple[str, str]]:
+    items: list[tuple[str, str]] = []
+    macro = snapshot.get("macro") or {}
+    for key, _series_id, label in MACRO_SERIES:
+        row = macro.get(key)
+        if isinstance(row, dict) and row.get("stale"):
+            items.append((label, observation_date(row)))
+    consumer = snapshot.get("consumer")
+    if isinstance(consumer, dict) and consumer.get("stale"):
+        items.append(("Consumer exhaustion", observation_date(consumer)))
+    equity = snapshot.get("equity_rates")
+    if isinstance(equity, dict) and equity.get("stale"):
+        items.append(("Equity–rates divergence", observation_date(equity)))
+    return items
+
+
+def _fmt_number(value: Any, digits: int = 2) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "—"
+    if not math.isfinite(number):
+        return "—"
+    return f"{number:.{digits}f}"
+
+
+def _fmt_signed(value: Any, suffix: str = "%") -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "—"
+    if not math.isfinite(number):
+        return "—"
+    return f"{number:+.{1}f}{suffix}"
+
+
+def render_stale_fallback(snapshot: dict[str, Any]) -> str:
+    """Server-rendered macro table and stale notice for no-JS readers."""
+    macro = snapshot.get("macro") or {}
+    consumer = snapshot.get("consumer") if isinstance(snapshot.get("consumer"), dict) else {}
+    equity = snapshot.get("equity_rates") if isinstance(snapshot.get("equity_rates"), dict) else {}
+    stale_items = collect_stale_inputs(snapshot)
+    notice = ""
+    if stale_items:
+        listed = " · ".join(
+            f"{html.escape(name)} last observed {html.escape(date or 'unknown')}"
+            for name, date in stale_items
+        )
+        notice = (
+            '<div class="note emily-stale-notice" role="status">'
+            "<strong>Some macro inputs are stale.</strong> "
+            "FRED did not refresh, so Emily is carrying the last verified print. "
+            f"{listed}."
+            "</div>"
+        )
+
+    def cell(text: str, row: dict[str, Any] | None) -> str:
+        badge = stale_badge_html(row)
+        return f"{html.escape(text)}{(' ' + badge) if badge else ''}"
+
+    vix = macro.get("vix") if isinstance(macro.get("vix"), dict) else None
+    hy = macro.get("hy") if isinstance(macro.get("hy"), dict) else None
+    ten = macro.get("ten_year") if isinstance(macro.get("ten_year"), dict) else None
+    oil = macro.get("oil") if isinstance(macro.get("oil"), dict) else None
+    sp = macro.get("sp500") if isinstance(macro.get("sp500"), dict) else None
+    dollar = macro.get("dollar") if isinstance(macro.get("dollar"), dict) else None
+    nasdaq = macro.get("nasdaq") if isinstance(macro.get("nasdaq"), dict) else None
+    rows = [
+        ("VIX", cell(_fmt_number(vix.get("value") if vix else None), vix)),
+        ("High-yield spread", cell((_fmt_number(hy.get("value") if hy else None) + "%") if hy else "—", hy)),
+        ("US 10-year yield", cell((_fmt_number(ten.get("value") if ten else None) + "%") if ten else "—", ten)),
+        ("WTI oil", cell(("$" + _fmt_number(oil.get("value") if oil else None)) if oil else "—", oil)),
+        ("S&amp;P 500 five-observation move", cell(_fmt_signed(sp.get("change_5obs_pct") if sp else None), sp)),
+        ("Broad dollar five-observation move", cell(_fmt_signed(dollar.get("change_5obs_pct") if dollar else None), dollar)),
+        ("Nasdaq five-observation move", cell(_fmt_signed(nasdaq.get("change_5obs_pct") if nasdaq else None), nasdaq)),
+        (
+            "Consumer exhaustion",
+            cell(
+                f"{consumer.get('score', '—')} / 100 · {consumer.get('band', '—')}" if consumer else "—",
+                consumer or None,
+            ),
+        ),
+        (
+            "Equity–rates divergence",
+            cell(
+                f"{equity.get('score', '—')} / 100 · {equity.get('band', '—')}" if equity else "—",
+                equity or None,
+            ),
+        ),
+    ]
+    body = "".join(f"<tr><td>{label}</td><td>{value}</td></tr>" for label, value in rows)
+    updated = html.escape(str(snapshot.get("updated_at") or "unknown"))
+    return (
+        f"{FALLBACK_START}\n"
+        f'      <section class="emily-panel emily-panel--wide" id="emily-stale-fallback" aria-labelledby="emily-fallback-title">\n'
+        f'        <div class="feed-kicker">Published snapshot · no JavaScript</div>\n'
+        f'        <h2 id="emily-fallback-title">Current macro inputs</h2>\n'
+        f"        {notice}\n"
+        f'        <p class="emily-updated">Snapshot <time datetime="{updated}">{updated}</time>. '
+        f"JavaScript replaces this table with the full live desk.</p>\n"
+        f'        <div class="emily-table-wrap"><table class="emily-table">'
+        f"<thead><tr><th>Input</th><th>Latest reading</th></tr></thead><tbody>{body}</tbody></table></div>\n"
+        f"      </section>\n"
+        f"      {FALLBACK_END}"
+    )
+
+
+def write_stale_fallback(snapshot: dict[str, Any], path: Path | None = None) -> None:
+    target = path or HTML_PATH
+    if not target.exists():
+        return
+    html_text = target.read_text(encoding="utf-8")
+    block = render_stale_fallback(snapshot)
+    if FALLBACK_START in html_text and FALLBACK_END in html_text:
+        before, rest = html_text.split(FALLBACK_START, 1)
+        _, after = rest.split(FALLBACK_END, 1)
+        html_text = before + block + after
+    else:
+        raise RuntimeError(f"{target} is missing emily-stale-fallback markers")
+    target.write_text(html_text, encoding="utf-8")
 
 
 def save_history(row: dict[str, Any]) -> None:
@@ -1406,6 +1545,7 @@ def main() -> None:
                 "stale": True,
             }
     save_history(history_row)
+    write_stale_fallback(snapshot)
     print(
         f"Emily updated {snapshot['updated_at']} {quality} "
         f"rotation={rotation} vulnerability={vulnerability} active={active}"
