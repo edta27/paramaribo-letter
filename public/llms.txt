@@ -14,7 +14,7 @@ License: source code is MIT. Newsletter issues, research data, ledgers, reports,
 
 - [Home](https://www.paramariboletter.com/): Current issue and archive.
 - [Latest issues](https://www.paramariboletter.com/feed.xml): RSS of recent letters. HTML archive is the homepage.
-- [Latest issue](https://www.paramariboletter.com/issue?id=2027-01-01-the-wick-came-back): The Wick Came Back. The Close Did Not.
+- [Latest issue](https://www.paramariboletter.com/issue?id=2027-01-01-the-wick-came-back): Bitcoin Touched $50,000 but Never Closed Above It
 - [Methodology and agents](https://www.paramariboletter.com/agents): How Emily, specialists, the Controller and the Challenger produce a forecast.
 - [Research standards](https://www.paramariboletter.com/research-standards): Evaluation rules, limitations and disclosures.
 - [Forecast Intelligence](https://www.paramariboletter.com/forecast-intelligence): Live evidence, regimes, Challenger findings and ledger summary.
@@ -29,7 +29,7 @@ License: source code is MIT. Newsletter issues, research data, ledgers, reports,
 
 ## Latest issues
 
-- [The Wick Came Back. The Close Did Not.](https://www.paramariboletter.com/issue?id=2027-01-01-the-wick-came-back): 2027-01-01 Vol. 1 · Issue 41. Seven closes after 24 December stayed under $50,000. 31 December traded $51,657 and closed at $49,316. High-yield OAS printed 3.56% on 30 December.
+- [Bitcoin Touched $50,000 but Never Closed Above It](https://www.paramariboletter.com/issue?id=2027-01-01-the-wick-came-back): 2027-01-01 Vol. 1 · Issue 41. Bitcoin briefly traded above $50,000, including $51,656.60 on 31 December, but seven completed closes stayed under it. Stance: WAIT.
 - [The $50,000 Wick Printed. The Close Did Not.](https://www.paramariboletter.com/issue?id=2026-12-25-the-fifty-thousand-wick-printed): 2026-12-25 Vol. 1 · Issue 40. Seven closes after 17 December stayed under $50,000. 24 December closed at $49,181. 25 December traded $50,681 and has not closed. High-yield OAS printed 3.55% on 23 December.
 - [The $50,000 Close Was Not Reclaimed. Credit Went Through.](https://www.paramariboletter.com/issue?id=2026-12-18-the-fifty-thousand-close-was-not-reclaimed): 2026-12-18 Vol. 1 · Issue 39. Seven closes stayed under $50,000. 17 December closed at $44,771. High-yield OAS printed 3.89% on 16 December.
 - [The July Low Was Not Reclaimed. Credit Widened.](https://www.paramariboletter.com/issue?id=2026-12-11-the-july-low-was-not-reclaimed): 2026-12-11 Vol. 1 · Issue 38. Seven closes stayed under $57,717.55. 9 December closed at $50,439. 10 December closed at $46,884. High-yield OAS printed 3.65% on 9 December.
