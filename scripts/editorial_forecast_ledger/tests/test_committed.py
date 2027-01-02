@@ -25,7 +25,14 @@ class CommittedLedgerTests(unittest.TestCase):
             path for path in (ROOT / "public" / "issues").glob("*.json")
             if not path.name.endswith(".forecasts.json")
         ]
-        self.assertEqual(len(issue_meta), 40)
+        self.assertEqual(len(issue_meta), 41)
+        self.assertTrue(
+            (ROOT / "public" / "issues" / "2027-01-01-the-wick-came-back.json").exists()
+        )
+        self.assertNotIn(
+            "2027-01-01-the-wick-came-back",
+            {issue["issue_slug"] for issue in data["issues"]},
+        )
         for issue in data["issues"]:
             self.assertFalse(issue["outcomes_assigned"])
             self.assertFalse(issue["scores_assigned"])

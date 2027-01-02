@@ -1,0 +1,33 @@
+{
+  "method": "HS-365",
+  "probability_label": "model-derived (HS-365), no editorial adjustment",
+  "sample_end": "2027-01-01",
+  "sample_days": 365,
+  "start_close": 47320.01,
+  "start_close_date": "2027-01-01",
+  "gap_day": "2027-01-02",
+  "q1": {
+    "id": "q1-close-above-50k",
+    "n_paths": 358,
+    "hits": 74,
+    "raw_probability": 0.20670391061452514,
+    "published_probability_pct": 21,
+    "threshold": 50000.0,
+    "resolution_first": "2027-01-03",
+    "resolution_last": "2027-01-09"
+  },
+  "q2": {
+    "id": "q2-trade-below-40810",
+    "n_paths": 336,
+    "hits": 116,
+    "raw_probability": 0.34523809523809523,
+    "published_probability_pct": 35,
+    "threshold": 40810.66,
+    "resolution_first": "2027-01-03",
+    "resolution_last": "2027-01-31"
+  },
+  "input_csv": "research/2027-01-01-the-wick-came-back-hs365-input.csv",
+  "output_csv": "research/2027-01-01-the-wick-came-back-hs365-output.csv",
+  "prior_close_for_first_return": 88738.34,
+  "computed_at": "2027-01-02T04:23:29Z"
+}

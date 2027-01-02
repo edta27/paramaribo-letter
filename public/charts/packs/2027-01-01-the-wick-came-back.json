@@ -1,0 +1,187 @@
+{
+  "id": "2027-01-01-the-wick-came-back",
+  "date": "2027-01-01",
+  "kicker": "Chart Desk \u00b7 Issue 41",
+  "title": "The wick came back. The close did not.",
+  "dek": "Seven closes after 24 December stayed under $50,000. 31 December traded $51,657 and closed at $49,316. High-yield OAS printed 3.56% on 30 December.",
+  "asOf": "2027-01-01T14:01:11Z",
+  "cadence": "follow-up",
+  "thesis": "The wick came back. The close did not.",
+  "stakes": "BTC ~$49.5k. Seven closes under $50,000. 31 Dec close $49,316. HY OAS 3.56% on 30 Dec. 1 Jan is not a close. WAIT.",
+  "levels": [
+    "$57.7k",
+    "$50.0k",
+    "$49.3k close"
+  ],
+  "letterId": "2027-01-01-the-wick-came-back",
+  "letterUrl": "/issue?id=2027-01-01-the-wick-came-back",
+  "letterLabel": "Vol. 1 \u00b7 Issue 41",
+  "subscribeHook": "A UTC close back above $50,000 would reopen the round number. A wick is not that close. A close under the 5 December low would be a different sentence. That low is not a door. Charts stay free here; the call moves by email.",
+  "sourceNote": "Issue 41 charts use Coinbase Exchange UTC candles for 24\u201331 December 2026, the 24 December and 31 December closes from Yahoo Finance for the S&P 500, the Nasdaq, and HYG, and FRED BAMLH0A0HYM2 for 23\u201324 December and 28\u201330 December. 25\u201327 December are absent from the spread file. 31 December is not in that file. 1 January is a partial UTC day and is not plotted. Educational scenario research; no leverage.",
+  "briefs": [
+    {
+      "id": "btc-wick-came-back-path",
+      "asset": "BTC",
+      "headline": "The wick came back. The close did not.",
+      "lede": "Seven completed closes from 25 December through 31 December finished under $50,000. The highest close was 30 December, at $49,949.",
+      "bodyHtml": "<p><strong>Fact.</strong> The reclaim test Issue 40 wrote down did not print. Five of those seven days traded $50,000. None closed above it.</p><p><strong>Read.</strong> 31 December traded $51,657 and closed at $49,316. That high is not a close. The 5 December low is not a door.</p>",
+      "charts": [
+        {
+          "title": "BTC daily range [USD] vs close",
+          "bars": {
+            "label": "Daily high\u2013low range [USD]",
+            "unsigned": true,
+            "data": [
+              [
+                1798070400000,
+                3076.29
+              ],
+              [
+                1798156800000,
+                1627.43
+              ],
+              [
+                1798243200000,
+                1485.87
+              ],
+              [
+                1798329600000,
+                1462.34
+              ],
+              [
+                1798416000000,
+                1757.2
+              ],
+              [
+                1798502400000,
+                1564.0
+              ],
+              [
+                1798588800000,
+                2487.59
+              ],
+              [
+                1798675200000,
+                2856.6
+              ]
+            ]
+          },
+          "line": {
+            "label": "BTC-USD close [USD]",
+            "data": [
+              [
+                1798070400000,
+                49181.35
+              ],
+              [
+                1798156800000,
+                49873.28
+              ],
+              [
+                1798243200000,
+                49303.86
+              ],
+              [
+                1798329600000,
+                49249.08
+              ],
+              [
+                1798416000000,
+                48964.52
+              ],
+              [
+                1798502400000,
+                48029.25
+              ],
+              [
+                1798588800000,
+                49949.03
+              ],
+              [
+                1798675200000,
+                49315.76
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-wick-came-back-cross",
+      "asset": "CROSS",
+      "headline": "Bitcoin was flat. Equities fell.",
+      "lede": "From the 24 December close to the 31 December close, Bitcoin rose 0.27% and the S&P 500 fell 2.22%.",
+      "bodyHtml": "<p><strong>Fact.</strong> HYG fell 1.03%. The VIX cash close rose from 14.82 to 17.69.</p><p><strong>Read.</strong> The spread stayed inside 3.76%. The cash indexes, over this window, did not stay with Bitcoin.</p>",
+      "charts": [
+        {
+          "title": "24 Dec close to 31 Dec close [%]",
+          "xMode": "categories",
+          "bars": {
+            "label": "Change from the 24 Dec close to the 31 Dec close [%]",
+            "names": [
+              "Bitcoin",
+              "S&P 500",
+              "Nasdaq",
+              "HYG"
+            ],
+            "data": [
+              [
+                1798675200000,
+                0.27
+              ],
+              [
+                1798678800000,
+                -2.22
+              ],
+              [
+                1798682400000,
+                -2.76
+              ],
+              [
+                1798686000000,
+                -1.03
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-wick-came-back-oas",
+      "asset": "HY OAS",
+      "headline": "High-yield OAS stayed inside 3.76%.",
+      "lede": "23 December printed 3.55%. 29 December printed 3.51%. 30 December printed 3.56%. 31 December is not in the file.",
+      "bodyHtml": "<p><strong>Fact.</strong> The 24 December row Issue 40 was missing is now in the file, inside 3.76%.</p><p><strong>Read.</strong> The 30 December row widened 5 basis points from 29 December and stayed inside 3.76%. A missing 31 December row is not a wider print.</p>",
+      "charts": [
+        {
+          "title": "US high-yield OAS [%]",
+          "line": {
+            "label": "ICE BofA US HY OAS [%]",
+            "data": [
+              [
+                1797984000000,
+                3.55
+              ],
+              [
+                1798070400000,
+                3.53
+              ],
+              [
+                1798416000000,
+                3.52
+              ],
+              [
+                1798502400000,
+                3.51
+              ],
+              [
+                1798588800000,
+                3.56
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

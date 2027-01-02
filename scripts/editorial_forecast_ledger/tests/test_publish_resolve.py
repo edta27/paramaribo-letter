@@ -18,7 +18,11 @@ from editorial_forecast_ledger.common import (
     ROOT,
 )
 from editorial_forecast_ledger.ledger import load
-from editorial_forecast_ledger.publish import PublishLedgerError, record_published_issues
+from editorial_forecast_ledger.publish import (
+    PublishLedgerError,
+    record_published_issues,
+    refuse_sidecar_probability_gaps,
+)
 from editorial_forecast_ledger.resolve_write import write_resolutions
 from editorial_forecast_ledger.tests.fixtures import AFTER, binary_forecast, mece_forecast, week_prices
 
@@ -84,7 +88,19 @@ class PublishResolveTests(unittest.TestCase):
 
     def test_historical_issues_are_not_backfilled(self):
         result = record_published_issues(dry_run=True)
-        self.assertEqual(result["planned"], [])
+        planned_ids = [item["payload"].get("issue_id") for item in result["planned"]]
+        self.assertTrue(planned_ids)
+        self.assertEqual(set(planned_ids), {"2027-01-01-the-wick-came-back"})
+        self.assertEqual(
+            [item["payload"].get("forecast_id") for item in result["planned"]],
+            ["q1-close-above-50k", "q2-trade-below-40810"],
+        )
+        for item in result["planned"]:
+            self.assertEqual(item["recorded_at"], "2027-01-02T04:22:53Z")
+            self.assertEqual(item["payload"]["issued_at"], "2027-01-02T04:22:53Z")
+            self.assertEqual(item["payload"]["research_data_cutoff"], "2027-01-02T00:00:00Z")
+            self.assertEqual(item["payload"]["freeze_at"], "2027-01-01T14:01:11Z")
+            self.assertEqual(item["payload"]["horizon"]["start"], "2027-01-03T00:00:00Z")
         self.assertEqual(len(result["skipped_historical"]), 40)
         self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
 
@@ -93,9 +109,9 @@ class PublishResolveTests(unittest.TestCase):
         forecast = mece_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-FIXTURE-1")
         self._write_issue(
             issue_id,
-            "<p>As of 2 January 2027, 14:05:00 UTC. Structured fixture.</p>",
-            meta_extra={"freeze_at": "2027-01-02T14:05:00Z"},
-            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+            "<p>As of 31 December 2026, 14:05:00 UTC. Structured fixture.</p>",
+            meta_extra={"freeze_at": "2026-12-31T14:05:00Z"},
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
         )
         dry = self._record(dry_run=True, issue_ids=[issue_id])
         self.assertEqual(len(dry["planned"]), 1)
@@ -107,7 +123,7 @@ class PublishResolveTests(unittest.TestCase):
         recs = load(self.ledger)
         self.assertEqual(recs[0]["payload"]["kind"], "ledger_opened")
         self.assertEqual(recs[1]["type"], "issue")
-        self.assertEqual(recs[1]["recorded_at"], "2027-01-02T14:05:00Z")
+        self.assertEqual(recs[1]["recorded_at"], "2026-12-31T14:05:00Z")
         self.assertEqual(recs[1]["payload"]["forecast_id"], "ED-FIXTURE-1")
         public = json.loads(self.public.read_text(encoding="utf-8"))
         self.assertEqual(public["issued_forecasts"], 1)
@@ -162,7 +178,7 @@ class PublishResolveTests(unittest.TestCase):
         self._write_issue(
             issue_id,
             "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
-            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
         )
         result = self._record(issue_ids=[issue_id])
         self.assertEqual(result["written"], 1)
@@ -189,6 +205,125 @@ class PublishResolveTests(unittest.TestCase):
         self.assertNotIn("horizon", rec["payload"])
         self.assertEqual(result["written"], 1)
 
+    def test_missing_probability_fails_closed(self):
+        issue_id = "2027-01-02-missing-prob"
+        forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-MISS-P")
+        del forecast["outcomes"][0]["published_probability_pct"]
+        del forecast["outcomes"][0]["probability"]
+        self._write_issue(
+            issue_id,
+            "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("missing numeric probability", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+
+    def test_non_numeric_probability_fails_closed(self):
+        issue_id = "2027-01-02-text-prob"
+        forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-TEXT-P")
+        forecast["outcomes"][0]["published_probability_pct"] = "thirty"
+        forecast["outcomes"][0]["probability"] = "0.30x"
+        self._write_issue(
+            issue_id,
+            "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("not numeric", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+        sidecar = self.issues / f"{issue_id}.forecasts.json"
+        with self.assertRaises(PublishLedgerError):
+            refuse_sidecar_probability_gaps(self.issues)
+        self.assertTrue(sidecar.exists())
+
+    def test_late_forecast_records_real_issue_clocks_not_the_freeze(self):
+        issue_id = "2027-01-02-late-clocks"
+        forecast = binary_forecast(
+            issue_id=issue_id,
+            issue_slug=issue_id,
+            forecast_id="ED-LATE-1",
+            issued_at="2027-01-02T04:22:53Z",
+            research_data_cutoff="2027-01-02T00:00:00Z",
+            forecast_recorded_at="2027-01-02T04:22:53Z",
+            data_used_through="2027-01-02T00:00:00Z",
+            horizon={"start": "2027-01-03T00:00:00Z", "end": "2027-01-09T23:59:59Z"},
+        )
+        self._write_issue(
+            issue_id,
+            "<p>As of 1 January 2027, 14:01:11 UTC.</p>",
+            forecasts={
+                "freeze_at": "2027-01-01T14:01:11Z",
+                "forecast_recorded_at": "2027-01-02T04:22:53Z",
+                "data_used_through": "2027-01-02T00:00:00Z",
+                "forecasts": [forecast],
+            },
+        )
+        written = self._record(issue_ids=[issue_id])
+        self.assertEqual(written["written"], 1)
+        rec = load(self.ledger)[1]
+        self.assertEqual(rec["recorded_at"], "2027-01-02T04:22:53Z")
+        self.assertEqual(rec["payload"]["issued_at"], "2027-01-02T04:22:53Z")
+        self.assertEqual(rec["payload"]["research_data_cutoff"], "2027-01-02T00:00:00Z")
+        self.assertEqual(rec["payload"]["freeze_at"], "2027-01-01T14:01:11Z")
+        self.assertNotEqual(rec["recorded_at"], rec["payload"]["freeze_at"])
+
+    def test_cutoff_after_issued_at_fails_closed(self):
+        issue_id = "2027-01-02-cutoff-after-issue"
+        forecast = binary_forecast(
+            issue_id=issue_id,
+            issue_slug=issue_id,
+            forecast_id="ED-CUTOFF-1",
+            issued_at="2027-01-02T04:22:53Z",
+            research_data_cutoff="2027-01-02T05:00:00Z",
+            horizon={"start": "2027-01-03T00:00:00Z", "end": "2027-01-09T23:59:59Z"},
+        )
+        self._write_issue(
+            issue_id,
+            "<p>As of 1 January 2027, 14:01:11 UTC.</p>",
+            forecasts={"freeze_at": "2027-01-01T14:01:11Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("research_data_cutoff is after issued_at", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+
+    def test_issued_at_before_freeze_fails_closed(self):
+        issue_id = "2027-01-02-issued-before-freeze"
+        forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-EARLY-1")
+        self._write_issue(
+            issue_id,
+            "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
+            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("issued_at is before the issue freeze", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+
+    def test_cutoff_before_data_used_fails_closed(self):
+        issue_id = "2027-01-02-cutoff-before-data"
+        forecast = binary_forecast(
+            issue_id=issue_id,
+            issue_slug=issue_id,
+            forecast_id="ED-DATA-1",
+            issued_at="2027-01-02T04:22:53Z",
+            research_data_cutoff="2027-01-01T14:01:11Z",
+            data_used_through="2027-01-02T00:00:00Z",
+            horizon={"start": "2027-01-03T00:00:00Z", "end": "2027-01-09T23:59:59Z"},
+        )
+        self._write_issue(
+            issue_id,
+            "<p>As of 1 January 2027, 14:01:11 UTC.</p>",
+            forecasts={"freeze_at": "2027-01-01T14:01:11Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("research_data_cutoff is before the data actually used", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+
     def test_invalid_probabilities_fail_closed(self):
         issue_id = "2027-01-02-bad-issue"
         forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-BAD-1")
@@ -197,7 +332,7 @@ class PublishResolveTests(unittest.TestCase):
         self._write_issue(
             issue_id,
             "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
-            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
         )
         with self.assertRaises(PublishLedgerError):
             self._record(issue_ids=[issue_id])
@@ -209,7 +344,7 @@ class PublishResolveTests(unittest.TestCase):
         self._write_issue(
             issue_id,
             "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
-            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast, dict(forecast)]},
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast, dict(forecast)]},
         )
         with self.assertRaises(PublishLedgerError):
             self._record(issue_ids=[issue_id])
@@ -290,7 +425,7 @@ class PublishResolveTests(unittest.TestCase):
         self._write_issue(
             issue_id,
             "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
-            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+            forecasts={"freeze_at": "2026-12-31T14:05:00Z", "forecasts": [forecast]},
         )
         self._record(issue_ids=[issue_id])
         result = write_resolutions(
@@ -331,7 +466,9 @@ class PublishResolveTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("dry-run editorial ledger planned 0", proc.stdout)
+        self.assertIn("dry-run editorial ledger planned 2", proc.stdout)
+        self.assertIn("q1-close-above-50k", proc.stdout)
+        self.assertIn("q2-trade-below-40810", proc.stdout)
         self.assertEqual(_sha(CATALOG), self.catalog_before)
         self.assertEqual(LEDGER_PATH.read_text(encoding="utf-8"), self.prod_ledger_before)
 

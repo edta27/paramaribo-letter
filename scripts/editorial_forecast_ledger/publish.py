@@ -19,6 +19,7 @@ from .common import (
     LEDGER_OPENED_AT,
     LEDGER_PATH,
     PUBLIC_LEDGER_PATH,
+    finite,
     iso,
     is_utc_timestamp,
     parse_time,
@@ -117,6 +118,44 @@ def _load_issue_files(issues_dir: Path, issue_id: str) -> tuple[dict[str, Any], 
     return meta, body_path.read_text(encoding="utf-8")
 
 
+def require_numeric_probabilities(forecast: dict[str, Any], *, prefix: str = "") -> None:
+    """Refuse missing or non-numeric published probabilities. Fail closed."""
+    outcomes = forecast.get("outcomes")
+    if not isinstance(outcomes, list) or not outcomes:
+        raise PublishLedgerError(f"{prefix}missing outcomes with numeric probabilities")
+    for i, outcome in enumerate(outcomes):
+        op = f"{prefix}outcomes[{i}]"
+        if not isinstance(outcome, dict):
+            raise PublishLedgerError(f"{op} must be an object with a numeric probability")
+        pct = outcome.get("published_probability_pct")
+        prob = outcome.get("probability")
+        if pct is None and prob is None:
+            raise PublishLedgerError(f"{op} missing numeric probability")
+        if pct is not None and finite(pct) is None:
+            raise PublishLedgerError(f"{op} published_probability_pct is not numeric")
+        if prob is not None and finite(prob) is None:
+            raise PublishLedgerError(f"{op} probability is not numeric")
+
+
+def refuse_sidecar_probability_gaps(issues_dir: Path = ISSUES_DIR) -> None:
+    """Publisher guard: every structured sidecar outcome needs a numeric probability."""
+    if not issues_dir.exists():
+        return
+    for sidecar in sorted(issues_dir.glob("*.forecasts.json")):
+        raw = json.loads(sidecar.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and "forecasts" in raw:
+            forecasts = raw["forecasts"]
+        else:
+            forecasts = raw
+        if not isinstance(forecasts, list):
+            raise PublishLedgerError(f"{sidecar.name}: structured editorial forecasts must be a list")
+        for i, item in enumerate(forecasts):
+            if not isinstance(item, dict):
+                raise PublishLedgerError(f"{sidecar.name}: forecasts[{i}] must be an object")
+            fid = item.get("forecast_id") or f"forecasts[{i}]"
+            require_numeric_probabilities(item, prefix=f"{sidecar.name}: {fid}: ")
+
+
 def load_structured_forecasts(issues_dir: Path, issue_id: str, meta: dict[str, Any]) -> tuple[list[dict[str, Any]] | None, dict[str, Any]]:
     """Return structured forecasts if the issue supplied them, else None."""
     sidecar = issues_dir / f"{issue_id}.forecasts.json"
@@ -131,7 +170,20 @@ def load_structured_forecasts(issues_dir: Path, issue_id: str, meta: dict[str, A
         return None, envelope
 
     if isinstance(raw, dict) and "forecasts" in raw:
-        envelope = {**envelope, **{k: raw[k] for k in ("freeze_at", "issued_at", "research_data_cutoff") if k in raw}}
+        envelope = {
+            **envelope,
+            **{
+                k: raw[k]
+                for k in (
+                    "freeze_at",
+                    "issued_at",
+                    "research_data_cutoff",
+                    "forecast_recorded_at",
+                    "data_used_through",
+                )
+                if k in raw
+            },
+        }
         raw = raw["forecasts"]
     if not isinstance(raw, list):
         raise PublishLedgerError(f"{issue_id}: structured editorial forecasts must be a list")
@@ -200,7 +252,65 @@ def _bind_issue_fields(payload: dict[str, Any], issue_id: str, freeze_at: str) -
         bound["issued_at"] = freeze_at
     if not bound.get("research_data_cutoff"):
         bound["research_data_cutoff"] = freeze_at
+    bound["freeze_at"] = freeze_at
     return bound
+
+
+def resolve_forecast_recorded_at(payload: dict[str, Any], envelope: dict[str, Any], freeze_at: str) -> str:
+    """Ledger recorded_at is the forecast's real recording clock, not a backdated freeze."""
+    for source in (payload, envelope):
+        for key in ("forecast_recorded_at", "issued_at"):
+            value = source.get(key)
+            if is_utc_timestamp(value):
+                normalized = normalize_recorded_at(value)
+                if normalized:
+                    return normalized
+    return freeze_at
+
+
+def validate_forecast_publish_clocks(
+    payload: dict[str, Any],
+    *,
+    freeze_at: str,
+    recorded_at: str,
+    envelope: dict[str, Any] | None = None,
+) -> list[str]:
+    """Fail closed when issuance or the data cutoff is backdated or ahead of the write."""
+    problems: list[str] = []
+    envelope = envelope or {}
+    freeze = parse_time(freeze_at)
+    issued = parse_time(payload.get("issued_at"))
+    cutoff = parse_time(payload.get("research_data_cutoff"))
+    recorded = parse_time(recorded_at)
+    data_used = parse_time(payload.get("data_used_through") or envelope.get("data_used_through"))
+
+    if issued is None:
+        problems.append("issued_at must be a UTC ISO 8601 timestamp")
+    if cutoff is None:
+        problems.append("research_data_cutoff must be a UTC ISO 8601 timestamp")
+    if recorded is None:
+        problems.append("recorded_at must be a UTC ISO 8601 timestamp")
+    if freeze is None:
+        problems.append("freeze_at must be a UTC ISO 8601 timestamp")
+    if problems:
+        return problems
+
+    if issued < freeze:
+        problems.append("issued_at is before the issue freeze")
+    if cutoff > issued:
+        problems.append("research_data_cutoff is after issued_at")
+    if issued > recorded:
+        problems.append("issued_at is after the ledger write time")
+    if cutoff > recorded:
+        problems.append("research_data_cutoff is after the ledger write time")
+    if recorded < freeze:
+        problems.append("recorded_at is before the issue freeze")
+    if data_used is not None:
+        if cutoff < data_used:
+            problems.append("research_data_cutoff is before the data actually used")
+        if issued < data_used:
+            problems.append("issued_at is before the data actually used")
+    return problems
 
 
 def _flagged_payload(
@@ -278,11 +388,22 @@ def plan_issue_records(
                 raise PublishLedgerError(f"{issue_id}: duplicate forecast_id {forecast_id} in the issue draft")
             seen.add(forecast_id)
             bound = _bind_issue_fields({**item, "forecast_id": forecast_id}, issue_id, freeze_at)
+            if not bound.get("forecast_recorded_at") and envelope.get("forecast_recorded_at"):
+                bound["forecast_recorded_at"] = envelope["forecast_recorded_at"]
+            if not bound.get("data_used_through") and envelope.get("data_used_through"):
+                bound["data_used_through"] = envelope["data_used_through"]
+            recorded_at = resolve_forecast_recorded_at(bound, envelope, freeze_at)
+            require_numeric_probabilities(bound, prefix=f"{issue_id}: forecast {forecast_id}: ")
             problems = validate_forecast(bound)
             flaggable, fatal = classify_forecast_problems(problems)
+            clocks = validate_forecast_publish_clocks(
+                bound, freeze_at=freeze_at, recorded_at=recorded_at, envelope=envelope
+            )
+            if clocks:
+                raise PublishLedgerError(f"{issue_id}: forecast {forecast_id} clocks: " + "; ".join(clocks))
             if fatal:
                 raise PublishLedgerError(f"{issue_id}: invalid forecast {forecast_id}: " + "; ".join(fatal))
-            timing = validate_issue_timing(bound, freeze_at)
+            timing = validate_issue_timing(bound, recorded_at)
             if timing:
                 raise PublishLedgerError(f"{issue_id}: forecast {forecast_id} timing: " + "; ".join(timing))
             if flaggable:
@@ -299,9 +420,9 @@ def plan_issue_records(
                     raise PublishLedgerError(
                         f"{issue_id}: flagged forecast {forecast_id}: " + "; ".join(flagged_problems)
                     )
-                planned.append({"type": "flagged", "recorded_at": freeze_at, "payload": payload})
+                planned.append({"type": "flagged", "recorded_at": recorded_at, "payload": payload})
             else:
-                planned.append({"type": "issue", "recorded_at": freeze_at, "payload": bound})
+                planned.append({"type": "issue", "recorded_at": recorded_at, "payload": bound})
         return planned
 
     flags = list(html_problems)
