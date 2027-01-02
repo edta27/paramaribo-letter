@@ -19,6 +19,7 @@ from .common import (
     LEDGER_OPENED_AT,
     LEDGER_PATH,
     PUBLIC_LEDGER_PATH,
+    finite,
     iso,
     is_utc_timestamp,
     parse_time,
@@ -115,6 +116,44 @@ def _load_issue_files(issues_dir: Path, issue_id: str) -> tuple[dict[str, Any], 
     if not isinstance(meta, dict):
         raise PublishLedgerError(f"{meta_path.name} must be a JSON object")
     return meta, body_path.read_text(encoding="utf-8")
+
+
+def require_numeric_probabilities(forecast: dict[str, Any], *, prefix: str = "") -> None:
+    """Refuse missing or non-numeric published probabilities. Fail closed."""
+    outcomes = forecast.get("outcomes")
+    if not isinstance(outcomes, list) or not outcomes:
+        raise PublishLedgerError(f"{prefix}missing outcomes with numeric probabilities")
+    for i, outcome in enumerate(outcomes):
+        op = f"{prefix}outcomes[{i}]"
+        if not isinstance(outcome, dict):
+            raise PublishLedgerError(f"{op} must be an object with a numeric probability")
+        pct = outcome.get("published_probability_pct")
+        prob = outcome.get("probability")
+        if pct is None and prob is None:
+            raise PublishLedgerError(f"{op} missing numeric probability")
+        if pct is not None and finite(pct) is None:
+            raise PublishLedgerError(f"{op} published_probability_pct is not numeric")
+        if prob is not None and finite(prob) is None:
+            raise PublishLedgerError(f"{op} probability is not numeric")
+
+
+def refuse_sidecar_probability_gaps(issues_dir: Path = ISSUES_DIR) -> None:
+    """Publisher guard: every structured sidecar outcome needs a numeric probability."""
+    if not issues_dir.exists():
+        return
+    for sidecar in sorted(issues_dir.glob("*.forecasts.json")):
+        raw = json.loads(sidecar.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and "forecasts" in raw:
+            forecasts = raw["forecasts"]
+        else:
+            forecasts = raw
+        if not isinstance(forecasts, list):
+            raise PublishLedgerError(f"{sidecar.name}: structured editorial forecasts must be a list")
+        for i, item in enumerate(forecasts):
+            if not isinstance(item, dict):
+                raise PublishLedgerError(f"{sidecar.name}: forecasts[{i}] must be an object")
+            fid = item.get("forecast_id") or f"forecasts[{i}]"
+            require_numeric_probabilities(item, prefix=f"{sidecar.name}: {fid}: ")
 
 
 def load_structured_forecasts(issues_dir: Path, issue_id: str, meta: dict[str, Any]) -> tuple[list[dict[str, Any]] | None, dict[str, Any]]:
@@ -278,6 +317,7 @@ def plan_issue_records(
                 raise PublishLedgerError(f"{issue_id}: duplicate forecast_id {forecast_id} in the issue draft")
             seen.add(forecast_id)
             bound = _bind_issue_fields({**item, "forecast_id": forecast_id}, issue_id, freeze_at)
+            require_numeric_probabilities(bound, prefix=f"{issue_id}: forecast {forecast_id}: ")
             problems = validate_forecast(bound)
             flaggable, fatal = classify_forecast_problems(problems)
             if fatal:

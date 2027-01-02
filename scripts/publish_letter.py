@@ -137,7 +137,16 @@ def main() -> int:
     args = parser.parse_args()
     if args.notify and args.dry_run:
         raise SystemExit("refusing --notify during --dry-run")
-    from editorial_forecast_ledger.publish import PublishLedgerError, record_published_issues
+    from editorial_forecast_ledger.publish import (
+        PublishLedgerError,
+        record_published_issues,
+        refuse_sidecar_probability_gaps,
+    )
+
+    try:
+        refuse_sidecar_probability_gaps(ISSUES)
+    except PublishLedgerError as exc:
+        raise SystemExit(f"editorial forecast probability check failed: {exc}") from exc
 
     if args.dry_run:
         if args.title:

@@ -18,7 +18,11 @@ from editorial_forecast_ledger.common import (
     ROOT,
 )
 from editorial_forecast_ledger.ledger import load
-from editorial_forecast_ledger.publish import PublishLedgerError, record_published_issues
+from editorial_forecast_ledger.publish import (
+    PublishLedgerError,
+    record_published_issues,
+    refuse_sidecar_probability_gaps,
+)
 from editorial_forecast_ledger.resolve_write import write_resolutions
 from editorial_forecast_ledger.tests.fixtures import AFTER, binary_forecast, mece_forecast, week_prices
 
@@ -84,7 +88,13 @@ class PublishResolveTests(unittest.TestCase):
 
     def test_historical_issues_are_not_backfilled(self):
         result = record_published_issues(dry_run=True)
-        self.assertEqual(result["planned"], [])
+        planned_ids = [item["payload"].get("issue_id") for item in result["planned"]]
+        self.assertTrue(planned_ids)
+        self.assertEqual(set(planned_ids), {"2027-01-01-the-wick-came-back"})
+        self.assertEqual(
+            [item["payload"].get("forecast_id") for item in result["planned"]],
+            ["q1-close-above-50k", "q2-trade-below-40810"],
+        )
         self.assertEqual(len(result["skipped_historical"]), 40)
         self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
 
@@ -188,6 +198,40 @@ class PublishResolveTests(unittest.TestCase):
         self.assertTrue(rec["payload"]["flags"])
         self.assertNotIn("horizon", rec["payload"])
         self.assertEqual(result["written"], 1)
+
+    def test_missing_probability_fails_closed(self):
+        issue_id = "2027-01-02-missing-prob"
+        forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-MISS-P")
+        del forecast["outcomes"][0]["published_probability_pct"]
+        del forecast["outcomes"][0]["probability"]
+        self._write_issue(
+            issue_id,
+            "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
+            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("missing numeric probability", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+
+    def test_non_numeric_probability_fails_closed(self):
+        issue_id = "2027-01-02-text-prob"
+        forecast = binary_forecast(issue_id=issue_id, issue_slug=issue_id, forecast_id="ED-TEXT-P")
+        forecast["outcomes"][0]["published_probability_pct"] = "thirty"
+        forecast["outcomes"][0]["probability"] = "0.30x"
+        self._write_issue(
+            issue_id,
+            "<p>As of 2 January 2027, 14:05:00 UTC.</p>",
+            forecasts={"freeze_at": "2027-01-02T14:05:00Z", "forecasts": [forecast]},
+        )
+        with self.assertRaises(PublishLedgerError) as raised:
+            self._record(issue_ids=[issue_id])
+        self.assertIn("not numeric", str(raised.exception))
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.genesis)
+        sidecar = self.issues / f"{issue_id}.forecasts.json"
+        with self.assertRaises(PublishLedgerError):
+            refuse_sidecar_probability_gaps(self.issues)
+        self.assertTrue(sidecar.exists())
 
     def test_invalid_probabilities_fail_closed(self):
         issue_id = "2027-01-02-bad-issue"
@@ -331,7 +375,9 @@ class PublishResolveTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("dry-run editorial ledger planned 0", proc.stdout)
+        self.assertIn("dry-run editorial ledger planned 2", proc.stdout)
+        self.assertIn("q1-close-above-50k", proc.stdout)
+        self.assertIn("q2-trade-below-40810", proc.stdout)
         self.assertEqual(_sha(CATALOG), self.catalog_before)
         self.assertEqual(LEDGER_PATH.read_text(encoding="utf-8"), self.prod_ledger_before)
 

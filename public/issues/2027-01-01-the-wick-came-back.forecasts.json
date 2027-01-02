@@ -1,0 +1,135 @@
+{
+  "freeze_at": "2027-01-01T14:01:11Z",
+  "forecast_recorded_at": "2027-01-02T04:22:53Z",
+  "issue_id": "2027-01-01-the-wick-came-back",
+  "probability_label": "model-derived (HS-365), no editorial adjustment",
+  "method": {
+    "name": "HS-365",
+    "label": "model-derived (HS-365), no editorial adjustment",
+    "editorial_adjustment": false,
+    "source": "Coinbase Exchange BTC-USD daily candles (UTC)",
+    "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+    "sample": "365 completed UTC daily log returns ending with the last completed candle before recording, 2027-01-01. The unfinished 2027-01-02 candle is excluded.",
+    "paths": "All overlapping consecutive blocks of the window length inside that 365-day sample. Each path starts at the 2027-01-01 close of 47320.01. The gap day 2027-01-02 is included in the path and is not counted toward resolution.",
+    "q1_rule": "Hit if any simulated close on 2027-01-03 through 2027-01-09 is strictly above 50000.00.",
+    "q2_rule": "Hit if any simulated daily low on 2027-01-03 through 2027-01-31 is strictly below 40810.66. Daily lows are approximated as simulated open times the sampled day's historical low/open ratio. The event uses the path minimum of those lows, not the terminal close.",
+    "rounding": "hits / n_paths, nearest whole percent, half up. Complementary outcome is 100 minus that percent.",
+    "script": "research/compute_issue41_hs365.py",
+    "input_csv": "research/2027-01-01-the-wick-came-back-hs365-input.csv",
+    "output_csv": "research/2027-01-01-the-wick-came-back-hs365-output.csv",
+    "q1_raw": {"n_paths": 358, "hits": 74, "raw_probability": 0.20670391061452514},
+    "q2_raw": {"n_paths": 336, "hits": 116, "raw_probability": 0.34523809523809523}
+  },
+  "forecasts": [
+    {
+      "forecast_id": "q1-close-above-50k",
+      "issue_id": "2027-01-01-the-wick-came-back",
+      "issue_slug": "2027-01-01-the-wick-came-back",
+      "issued_at": "2027-01-01T14:01:11Z",
+      "research_data_cutoff": "2027-01-01T14:01:11Z",
+      "forecast_recorded_at": "2027-01-02T04:22:53Z",
+      "asset": "BTC",
+      "forecast_kind": "binary",
+      "calibration_label": "uncalibrated_model",
+      "mutually_exclusive": true,
+      "exhaustive": true,
+      "probability_label": "model-derived (HS-365), no editorial adjustment",
+      "question": "Will BTC-USD post a Coinbase UTC daily close strictly above $50,000.00 on any day from 2027-01-03 through 2027-01-09 (UTC)?",
+      "horizon": {
+        "start": "2027-01-03T00:00:00Z",
+        "end": "2027-01-09T23:59:59Z"
+      },
+      "resolution": {
+        "rule": "Yes if any completed Coinbase BTC-USD UTC daily close from 2027-01-03 through 2027-01-09 is strictly above 50000.00. No otherwise. A wick is not a close. Days before 2027-01-03 are outside the horizon.",
+        "data_source": "Coinbase Exchange BTC-USD daily candles (UTC), https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"
+      },
+      "outcomes": [
+        {
+          "outcome_id": "yes",
+          "label": "A Coinbase UTC daily close strictly above $50,000.00 on any day from 2027-01-03 through 2027-01-09",
+          "published_probability_pct": 21,
+          "probability": 0.21,
+          "probability_label": "model-derived (HS-365), no editorial adjustment",
+          "event": {
+            "source": "coinbase",
+            "product": "BTC-USD",
+            "reference_price_type": "completed_utc_daily_close",
+            "threshold": 50000.00,
+            "comparison": "gt",
+            "window": "any_in_horizon"
+          }
+        },
+        {
+          "outcome_id": "no",
+          "label": "No Coinbase UTC daily close strictly above $50,000.00 from 2027-01-03 through 2027-01-09",
+          "published_probability_pct": 79,
+          "probability": 0.79,
+          "probability_label": "model-derived (HS-365), no editorial adjustment",
+          "event": {
+            "source": "coinbase",
+            "product": "BTC-USD",
+            "reference_price_type": "completed_utc_daily_close",
+            "threshold": 50000.00,
+            "comparison": "lte",
+            "window": "all_in_horizon"
+          }
+        }
+      ]
+    },
+    {
+      "forecast_id": "q2-trade-below-40810",
+      "issue_id": "2027-01-01-the-wick-came-back",
+      "issue_slug": "2027-01-01-the-wick-came-back",
+      "issued_at": "2027-01-01T14:01:11Z",
+      "research_data_cutoff": "2027-01-01T14:01:11Z",
+      "forecast_recorded_at": "2027-01-02T04:22:53Z",
+      "asset": "BTC",
+      "forecast_kind": "binary",
+      "calibration_label": "uncalibrated_model",
+      "mutually_exclusive": true,
+      "exhaustive": true,
+      "probability_label": "model-derived (HS-365), no editorial adjustment",
+      "question": "Will BTC-USD print a Coinbase UTC daily low strictly below $40,810.66 on any day from 2027-01-03 through 2027-01-31 (UTC)?",
+      "horizon": {
+        "start": "2027-01-03T00:00:00Z",
+        "end": "2027-01-31T23:59:59Z"
+      },
+      "resolution": {
+        "rule": "Yes if any completed Coinbase BTC-USD UTC daily low from 2027-01-03 through 2027-01-31 is strictly below 40810.66. No otherwise. Days before 2027-01-03 are outside the horizon.",
+        "data_source": "Coinbase Exchange BTC-USD daily candles (UTC), https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"
+      },
+      "outcomes": [
+        {
+          "outcome_id": "yes",
+          "label": "A Coinbase UTC daily low strictly below $40,810.66 on any day from 2027-01-03 through 2027-01-31",
+          "published_probability_pct": 35,
+          "probability": 0.35,
+          "probability_label": "model-derived (HS-365), no editorial adjustment",
+          "event": {
+            "source": "coinbase",
+            "product": "BTC-USD",
+            "reference_price_type": "utc_daily_low",
+            "threshold": 40810.66,
+            "comparison": "lt",
+            "window": "any_in_horizon"
+          }
+        },
+        {
+          "outcome_id": "no",
+          "label": "No Coinbase UTC daily low strictly below $40,810.66 from 2027-01-03 through 2027-01-31",
+          "published_probability_pct": 65,
+          "probability": 0.65,
+          "probability_label": "model-derived (HS-365), no editorial adjustment",
+          "event": {
+            "source": "coinbase",
+            "product": "BTC-USD",
+            "reference_price_type": "utc_daily_low",
+            "threshold": 40810.66,
+            "comparison": "gte",
+            "window": "all_in_horizon"
+          }
+        }
+      ]
+    }
+  ]
+}
