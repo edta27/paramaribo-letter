@@ -69,8 +69,8 @@ PYTHONPATH=scripts python3 -m editorial_forecast_ledger verify
 |---|---|
 | `forecast_id` | Stable ID, unique in this ledger. Editorial IDs start with `ED-`. |
 | `issue_id` / `issue_slug` | Newsletter issue identifiers. |
-| `issued_at` | UTC ISO 8601 timestamp when the forecast was issued. |
-| `research_data_cutoff` | UTC ISO 8601 timestamp of the research freeze. Must not be after `issued_at`. |
+| `issued_at` | UTC ISO 8601 timestamp when the forecast was issued. Must not be before the issue freeze. |
+| `research_data_cutoff` | UTC ISO 8601 timestamp of the research data used. Must not be after `issued_at`, and must not be before `data_used_through` when that field is present. |
 | `asset` | Asset the forecast is about, for example `BTC`. |
 | `forecast_kind` | `binary` or `mece_categorical`. |
 | `mutually_exclusive` / `exhaustive` | Whether outcomes cannot co-occur and whether they cover every result. |
@@ -167,8 +167,13 @@ ledger `recorded_at` rule.
 When `scripts/publish_letter.py` publishes or rebuilds:
 
 1. Historical issue IDs are skipped. They stay in the legacy register only.
-2. Structured forecasts that validate are appended as `issue` records with
-   `recorded_at` equal to the freeze timestamp.
+2. Structured forecasts that validate are appended as `issue` records.
+   `recorded_at` is the forecast's `forecast_recorded_at` when present, otherwise
+   its `issued_at`, otherwise the issue freeze. A forecast issued after the
+   freeze keeps its own `issued_at` and `research_data_cutoff`. Publish fails
+   closed when `issued_at` is before the issue freeze, when
+   `research_data_cutoff` is after `issued_at`, when either clock is after the
+   ledger write time, or when the cutoff is before `data_used_through`.
 3. Forecasts that lack a measurable event, fixed horizon, or resolution source
    are appended as `flagged` records. The submitted draft is stored as published.
    Missing conditions are not filled in.
