@@ -1,7 +1,7 @@
 {
   "ticker": "IREN",
-  "updated_at": "2027-01-01T17:59:37Z",
-  "price": 12.63,
+  "updated_at": "2027-01-02T02:46:19Z",
+  "price": null,
   "filings": [
     {
       "form": "8-K",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/iren-20260827.htm"
     }
   ],
-  "error": null,
-  "prev_close": 12.65,
-  "change": -0.02,
-  "change_pct": -0.158,
-  "currency": "USD",
-  "exchange": "NMS",
-  "volume": 57321122,
-  "quote_source": "yahoo-v8"
+  "error": "quote missing"
 }

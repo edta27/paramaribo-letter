@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:59:42Z",
+  "updated_at": "2027-01-02T02:46:23Z",
   "mode": "auto-refresh",
   "disclaimer": "Educational quotes and EDGAR indexes only. Not advice. No trades. No email.",
   "watchlist": [
@@ -27,7 +27,7 @@
   "tickers": [
     {
       "ticker": "NVDA",
-      "updated_at": "2027-01-01T17:59:36Z",
+      "updated_at": "2027-01-02T02:46:18Z",
       "price": null,
       "filings": [
         {
@@ -65,8 +65,8 @@
     },
     {
       "ticker": "AVGO",
-      "updated_at": "2027-01-01T17:59:37Z",
-      "price": null,
+      "updated_at": "2027-01-02T02:46:19Z",
+      "price": 386.85,
       "filings": [
         {
           "form": "4",
@@ -99,11 +99,18 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000098/xslF345X06/wk-form4_1797550225.xml"
         }
       ],
-      "error": "quote missing"
+      "error": null,
+      "prev_close": 399.65,
+      "change": -12.8,
+      "change_pct": -3.203,
+      "currency": "USD",
+      "exchange": "NMS",
+      "volume": 14133989,
+      "quote_source": "yahoo-v8"
     },
     {
       "ticker": "TSM",
-      "updated_at": "2027-01-01T17:59:37Z",
+      "updated_at": "2027-01-02T02:46:19Z",
       "price": null,
       "filings": [
         {
@@ -141,7 +148,7 @@
     },
     {
       "ticker": "AMD",
-      "updated_at": "2027-01-01T17:59:37Z",
+      "updated_at": "2027-01-02T02:46:19Z",
       "price": null,
       "filings": [
         {
@@ -179,8 +186,8 @@
     },
     {
       "ticker": "IREN",
-      "updated_at": "2027-01-01T17:59:37Z",
-      "price": 12.63,
+      "updated_at": "2027-01-02T02:46:19Z",
+      "price": null,
       "filings": [
         {
           "form": "8-K",
@@ -213,19 +220,12 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000051/iren-20260827.htm"
         }
       ],
-      "error": null,
-      "prev_close": 12.65,
-      "change": -0.02,
-      "change_pct": -0.158,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 57321122,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "CLSK",
-      "updated_at": "2027-01-01T17:59:38Z",
-      "price": 4.66,
+      "updated_at": "2027-01-02T02:46:20Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -258,18 +258,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488683/xslF345X06/ownership.xml"
         }
       ],
-      "error": null,
-      "prev_close": 4.97,
-      "change": -0.31,
-      "change_pct": -6.237,
-      "currency": "USD",
-      "exchange": "NCM",
-      "volume": 15102598,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "WYFI",
-      "updated_at": "2027-01-01T17:59:38Z",
+      "updated_at": "2027-01-02T02:46:20Z",
       "price": null,
       "filings": [
         {
@@ -307,7 +300,7 @@
     },
     {
       "ticker": "KEEL",
-      "updated_at": "2027-01-01T17:59:38Z",
+      "updated_at": "2027-01-02T02:46:20Z",
       "price": null,
       "filings": [
         {
@@ -345,7 +338,7 @@
     },
     {
       "ticker": "NBIS",
-      "updated_at": "2027-01-01T17:59:39Z",
+      "updated_at": "2027-01-02T02:46:20Z",
       "price": null,
       "filings": [
         {
@@ -383,7 +376,7 @@
     },
     {
       "ticker": "AAOI",
-      "updated_at": "2027-01-01T17:59:39Z",
+      "updated_at": "2027-01-02T02:46:21Z",
       "price": null,
       "filings": [
         {
@@ -421,7 +414,7 @@
     },
     {
       "ticker": "WMT",
-      "updated_at": "2027-01-01T17:59:39Z",
+      "updated_at": "2027-01-02T02:46:21Z",
       "price": null,
       "filings": [
         {
@@ -459,7 +452,7 @@
     },
     {
       "ticker": "COIN",
-      "updated_at": "2027-01-01T17:59:40Z",
+      "updated_at": "2027-01-02T02:46:21Z",
       "price": null,
       "filings": [
         {
@@ -497,14 +490,14 @@
     },
     {
       "ticker": "SPY",
-      "updated_at": "2027-01-01T17:59:40Z",
+      "updated_at": "2027-01-02T02:46:21Z",
       "price": null,
       "filings": [],
       "error": "quote missing"
     },
     {
       "ticker": "QQQ",
-      "updated_at": "2027-01-01T17:59:40Z",
+      "updated_at": "2027-01-02T02:46:22Z",
       "price": null,
       "filings": [
         {
@@ -524,7 +517,7 @@
     },
     {
       "ticker": "DE",
-      "updated_at": "2027-01-01T17:59:40Z",
+      "updated_at": "2027-01-02T02:46:22Z",
       "price": null,
       "filings": [
         {
@@ -562,7 +555,7 @@
     },
     {
       "ticker": "MRNA",
-      "updated_at": "2027-01-01T17:59:41Z",
+      "updated_at": "2027-01-02T02:46:22Z",
       "price": null,
       "filings": [
         {
@@ -600,8 +593,8 @@
     },
     {
       "ticker": "AMZN",
-      "updated_at": "2027-01-01T17:59:41Z",
-      "price": 270.02,
+      "updated_at": "2027-01-02T02:46:22Z",
+      "price": null,
       "filings": [
         {
           "form": "8-K",
@@ -634,18 +627,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X06/wk-form4_1795563271.xml"
         }
       ],
-      "error": null,
-      "prev_close": 273.24,
-      "change": -3.22,
-      "change_pct": -1.178,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 24728419,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "MSFT",
-      "updated_at": "2027-01-01T17:59:41Z",
+      "updated_at": "2027-01-02T02:46:23Z",
       "price": null,
       "filings": [
         {
@@ -683,8 +669,8 @@
     },
     {
       "ticker": "GOOGL",
-      "updated_at": "2027-01-01T17:59:42Z",
-      "price": 281.25,
+      "updated_at": "2027-01-02T02:46:23Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -717,19 +703,12 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513820/xslF345X06/ownership.xml"
         }
       ],
-      "error": null,
-      "prev_close": 289.42,
-      "change": -8.17,
-      "change_pct": -2.823,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 20620335,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     },
     {
       "ticker": "META",
-      "updated_at": "2027-01-01T17:59:42Z",
-      "price": 703.13,
+      "updated_at": "2027-01-02T02:46:23Z",
+      "price": null,
       "filings": [
         {
           "form": "4",
@@ -762,14 +741,7 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
         }
       ],
-      "error": null,
-      "prev_close": 730.22,
-      "change": -27.09,
-      "change_pct": -3.71,
-      "currency": "USD",
-      "exchange": "NMS",
-      "volume": 14042412,
-      "quote_source": "yahoo-v8"
+      "error": "quote missing"
     }
   ],
   "flags": [
@@ -807,8 +779,8 @@
     {
       "ticker": "AVGO",
       "lane": "quotes",
-      "tag": "BIN",
-      "text": "quote missing",
+      "tag": "FLAG",
+      "text": "386.85 (-3.20%)",
       "severity": 2
     },
     {
@@ -940,16 +912,16 @@
     {
       "ticker": "IREN",
       "lane": "quotes",
-      "tag": "FLAG",
-      "text": "12.63 (-0.16%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
       "ticker": "CLSK",
       "lane": "quotes",
-      "tag": "FLAG",
-      "text": "4.66 (-6.24%)",
-      "severity": 4
+      "tag": "BIN",
+      "text": "quote missing",
+      "severity": 2
     },
     {
       "ticker": "CLSK",
@@ -1176,8 +1148,8 @@
     {
       "ticker": "AMZN",
       "lane": "quotes",
-      "tag": "FLAG",
-      "text": "270.02 (-1.18%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
@@ -1206,8 +1178,8 @@
     {
       "ticker": "GOOGL",
       "lane": "quotes",
-      "tag": "FLAG",
-      "text": "281.25 (-2.82%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
@@ -1253,8 +1225,8 @@
     {
       "ticker": "META",
       "lane": "quotes",
-      "tag": "FLAG",
-      "text": "703.13 (-3.71%)",
+      "tag": "BIN",
+      "text": "quote missing",
       "severity": 2
     },
     {
@@ -1284,8 +1256,8 @@
   ],
   "stats": {
     "tickers": 20,
-    "ok_quotes": 5,
+    "ok_quotes": 1,
     "filings_read": 92,
-    "errors": 15
+    "errors": 19
   }
 }

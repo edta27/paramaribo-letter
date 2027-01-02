@@ -1,7 +1,7 @@
 {
   "ticker": "CLSK",
-  "updated_at": "2027-01-01T17:59:38Z",
-  "price": 4.66,
+  "updated_at": "2027-01-02T02:46:20Z",
+  "price": null,
   "filings": [
     {
       "form": "4",
@@ -34,12 +34,5 @@
       "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526488683/xslF345X06/ownership.xml"
     }
   ],
-  "error": null,
-  "prev_close": 4.97,
-  "change": -0.31,
-  "change_pct": -6.237,
-  "currency": "USD",
-  "exchange": "NCM",
-  "volume": 15102598,
-  "quote_source": "yahoo-v8"
+  "error": "quote missing"
 }
